@@ -20,7 +20,370 @@ Loading local repository...                                                     
 Auto-selecting single ABI x86_64
 + export PATH=/home/runner/android-sdk/platform-tools:/home/runner/android-sdk/emulator:/snap/bin:/home/runner/.local/bin:/opt/pipx_bin:/home/runner/.cargo/bin:/home/runner/.config/composer/vendor/bin:/usr/local/.ghcup/bin:/home/runner/.dotnet/tools:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin
 + PATH=/home/runner/android-sdk/platform-tools:/home/runner/android-sdk/emulator:/snap/bin:/home/runner/.local/bin:/opt/pipx_bin:/home/runner/.cargo/bin:/home/runner/.config/composer/vendor/bin:/usr/local/.ghcup/bin:/home/runner/.dotnet/tools:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin
-+ adb wait-for-device
-+ /home/runner/android-sdk/emulator/emulator -avd solar -no-window -no-snapshot -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none -camera-front none -memory 3072 -no-metrics -partition-size 4096
++ sudo apt-get update -qq
++ sudo apt-get install -y -qq libgl1 libnss3 libxcomposite1 libxdamage1 libxrandr2 libgbm1 libglib2.0-0 libasound2t64 libpulse0
++ sudo apt-get install -y -qq libasound2 libgl1-mesa-glx
++ emulator -accel-check
+accel:
+0
+KVM (version 12) is installed and usable.
+accel
++ ls -l /dev/kvm
+crw-rw-rw- 1 root kvm 10, 232 Dec 15 19:34 /dev/kvm
++ echo 'emulator pid 2836'
+emulator pid 2836
++ timeout 420 adb wait-for-device
++ emulator -avd solar -no-window -no-snapshot -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none -camera-front none -memory 3072 -no-metrics -partition-size 4096 -verbose
 * daemon not running; starting now at tcp:5037
 * daemon started successfully
++ echo 'wait-for-device rc=124'
+wait-for-device rc=124
+++ adb shell getprop ro.product.cpu.abi
++ echo 'abi: '
+abi: 
+++ adb shell getprop ro.dalvik.vm.native.bridge
++ echo 'native bridge: '
+native bridge: 
++ boot=
+++ seq 1 54
++ for i in $(seq 1 54)
+++ adb shell getprop sys.boot_completed
+++ tr -d '\r'
++ boot=
++ '[' '' = 1 ']'
++ sleep 10
++ for i in $(seq 1 54)
+++ adb shell getprop sys.boot_completed
+++ tr -d '\r'
++ boot=
++ '[' '' = 1 ']'
++ sleep 10
++ for i in $(seq 1 54)
+++ adb shell getprop sys.boot_completed
+++ tr -d '\r'
++ boot=
++ '[' '' = 1 ']'
++ sleep 10
++ for i in $(seq 1 54)
+++ adb shell getprop sys.boot_completed
+++ tr -d '\r'
++ boot=
++ '[' '' = 1 ']'
++ sleep 10
++ for i in $(seq 1 54)
+++ adb shell getprop sys.boot_completed
+++ tr -d '\r'
++ boot=
++ '[' '' = 1 ']'
++ sleep 10
++ for i in $(seq 1 54)
+++ adb shell getprop sys.boot_completed
+++ tr -d '\r'
++ boot=
++ '[' '' = 1 ']'
++ sleep 10
++ for i in $(seq 1 54)
+++ adb shell getprop sys.boot_completed
+++ tr -d '\r'
++ boot=
++ '[' '' = 1 ']'
++ sleep 10
++ for i in $(seq 1 54)
+++ adb shell getprop sys.boot_completed
+++ tr -d '\r'
++ boot=
++ '[' '' = 1 ']'
++ sleep 10
++ for i in $(seq 1 54)
+++ adb shell getprop sys.boot_completed
+++ tr -d '\r'
++ boot=
++ '[' '' = 1 ']'
++ sleep 10
++ for i in $(seq 1 54)
+++ adb shell getprop sys.boot_completed
+++ tr -d '\r'
++ boot=
++ '[' '' = 1 ']'
++ sleep 10
++ for i in $(seq 1 54)
+++ adb shell getprop sys.boot_completed
+++ tr -d '\r'
++ boot=
++ '[' '' = 1 ']'
++ sleep 10
++ for i in $(seq 1 54)
+++ adb shell getprop sys.boot_completed
+++ tr -d '\r'
++ boot=
++ '[' '' = 1 ']'
++ sleep 10
++ for i in $(seq 1 54)
+++ adb shell getprop sys.boot_completed
+++ tr -d '\r'
++ boot=
++ '[' '' = 1 ']'
++ sleep 10
++ for i in $(seq 1 54)
+++ adb shell getprop sys.boot_completed
+++ tr -d '\r'
++ boot=
++ '[' '' = 1 ']'
++ sleep 10
++ for i in $(seq 1 54)
+++ adb shell getprop sys.boot_completed
+++ tr -d '\r'
++ boot=
++ '[' '' = 1 ']'
++ sleep 10
++ for i in $(seq 1 54)
+++ adb shell getprop sys.boot_completed
+++ tr -d '\r'
++ boot=
++ '[' '' = 1 ']'
++ sleep 10
++ for i in $(seq 1 54)
+++ adb shell getprop sys.boot_completed
+++ tr -d '\r'
++ boot=
++ '[' '' = 1 ']'
++ sleep 10
++ for i in $(seq 1 54)
+++ adb shell getprop sys.boot_completed
+++ tr -d '\r'
++ boot=
++ '[' '' = 1 ']'
++ sleep 10
++ for i in $(seq 1 54)
+++ adb shell getprop sys.boot_completed
+++ tr -d '\r'
++ boot=
++ '[' '' = 1 ']'
++ sleep 10
++ for i in $(seq 1 54)
+++ adb shell getprop sys.boot_completed
+++ tr -d '\r'
++ boot=
++ '[' '' = 1 ']'
++ sleep 10
++ for i in $(seq 1 54)
+++ adb shell getprop sys.boot_completed
+++ tr -d '\r'
++ boot=
++ '[' '' = 1 ']'
++ sleep 10
++ for i in $(seq 1 54)
+++ adb shell getprop sys.boot_completed
+++ tr -d '\r'
++ boot=
++ '[' '' = 1 ']'
++ sleep 10
++ for i in $(seq 1 54)
+++ adb shell getprop sys.boot_completed
+++ tr -d '\r'
++ boot=
++ '[' '' = 1 ']'
++ sleep 10
++ for i in $(seq 1 54)
+++ adb shell getprop sys.boot_completed
+++ tr -d '\r'
++ boot=
++ '[' '' = 1 ']'
++ sleep 10
++ for i in $(seq 1 54)
+++ adb shell getprop sys.boot_completed
+++ tr -d '\r'
++ boot=
++ '[' '' = 1 ']'
++ sleep 10
++ for i in $(seq 1 54)
+++ adb shell getprop sys.boot_completed
+++ tr -d '\r'
++ boot=
++ '[' '' = 1 ']'
++ sleep 10
++ for i in $(seq 1 54)
+++ adb shell getprop sys.boot_completed
+++ tr -d '\r'
++ boot=
++ '[' '' = 1 ']'
++ sleep 10
++ for i in $(seq 1 54)
+++ adb shell getprop sys.boot_completed
+++ tr -d '\r'
++ boot=
++ '[' '' = 1 ']'
++ sleep 10
++ for i in $(seq 1 54)
+++ adb shell getprop sys.boot_completed
+++ tr -d '\r'
++ boot=
++ '[' '' = 1 ']'
++ sleep 10
++ for i in $(seq 1 54)
+++ adb shell getprop sys.boot_completed
+++ tr -d '\r'
++ boot=
++ '[' '' = 1 ']'
++ sleep 10
++ for i in $(seq 1 54)
+++ adb shell getprop sys.boot_completed
+++ tr -d '\r'
++ boot=
++ '[' '' = 1 ']'
++ sleep 10
++ for i in $(seq 1 54)
+++ adb shell getprop sys.boot_completed
+++ tr -d '\r'
++ boot=
++ '[' '' = 1 ']'
++ sleep 10
++ for i in $(seq 1 54)
+++ adb shell getprop sys.boot_completed
+++ tr -d '\r'
++ boot=
++ '[' '' = 1 ']'
++ sleep 10
++ for i in $(seq 1 54)
+++ adb shell getprop sys.boot_completed
+++ tr -d '\r'
++ boot=
++ '[' '' = 1 ']'
++ sleep 10
++ for i in $(seq 1 54)
+++ adb shell getprop sys.boot_completed
+++ tr -d '\r'
++ boot=
++ '[' '' = 1 ']'
++ sleep 10
++ for i in $(seq 1 54)
+++ adb shell getprop sys.boot_completed
+++ tr -d '\r'
++ boot=
++ '[' '' = 1 ']'
++ sleep 10
++ for i in $(seq 1 54)
+++ adb shell getprop sys.boot_completed
+++ tr -d '\r'
++ boot=
++ '[' '' = 1 ']'
++ sleep 10
++ for i in $(seq 1 54)
+++ adb shell getprop sys.boot_completed
+++ tr -d '\r'
++ boot=
++ '[' '' = 1 ']'
++ sleep 10
++ for i in $(seq 1 54)
+++ adb shell getprop sys.boot_completed
+++ tr -d '\r'
++ boot=
++ '[' '' = 1 ']'
++ sleep 10
++ for i in $(seq 1 54)
+++ adb shell getprop sys.boot_completed
+++ tr -d '\r'
++ boot=
++ '[' '' = 1 ']'
++ sleep 10
++ for i in $(seq 1 54)
+++ adb shell getprop sys.boot_completed
+++ tr -d '\r'
++ boot=
++ '[' '' = 1 ']'
++ sleep 10
++ for i in $(seq 1 54)
+++ adb shell getprop sys.boot_completed
+++ tr -d '\r'
++ boot=
++ '[' '' = 1 ']'
++ sleep 10
++ for i in $(seq 1 54)
+++ adb shell getprop sys.boot_completed
+++ tr -d '\r'
++ boot=
++ '[' '' = 1 ']'
++ sleep 10
++ for i in $(seq 1 54)
+++ adb shell getprop sys.boot_completed
+++ tr -d '\r'
++ boot=
++ '[' '' = 1 ']'
++ sleep 10
++ for i in $(seq 1 54)
+++ adb shell getprop sys.boot_completed
+++ tr -d '\r'
++ boot=
++ '[' '' = 1 ']'
++ sleep 10
++ for i in $(seq 1 54)
+++ adb shell getprop sys.boot_completed
+++ tr -d '\r'
++ boot=
++ '[' '' = 1 ']'
++ sleep 10
++ for i in $(seq 1 54)
+++ adb shell getprop sys.boot_completed
+++ tr -d '\r'
++ boot=
++ '[' '' = 1 ']'
++ sleep 10
++ for i in $(seq 1 54)
+++ adb shell getprop sys.boot_completed
+++ tr -d '\r'
++ boot=
++ '[' '' = 1 ']'
++ sleep 10
++ for i in $(seq 1 54)
+++ adb shell getprop sys.boot_completed
+++ tr -d '\r'
++ boot=
++ '[' '' = 1 ']'
++ sleep 10
++ for i in $(seq 1 54)
+++ adb shell getprop sys.boot_completed
+++ tr -d '\r'
++ boot=
++ '[' '' = 1 ']'
++ sleep 10
++ for i in $(seq 1 54)
+++ adb shell getprop sys.boot_completed
+++ tr -d '\r'
++ boot=
++ '[' '' = 1 ']'
++ sleep 10
++ for i in $(seq 1 54)
+++ adb shell getprop sys.boot_completed
+++ tr -d '\r'
++ boot=
++ '[' '' = 1 ']'
++ sleep 10
++ for i in $(seq 1 54)
+++ adb shell getprop sys.boot_completed
+++ tr -d '\r'
++ boot=
++ '[' '' = 1 ']'
++ sleep 10
++ for i in $(seq 1 54)
+++ adb shell getprop sys.boot_completed
+++ tr -d '\r'
++ boot=
++ '[' '' = 1 ']'
++ sleep 10
++ echo boot_completed=
+boot_completed=
++ tail -30 /tmp/emulator.log
+INFO         | Android emulator version 37.3.10.0 (build_id 16970787) (CL:N/A)
+INFO         | Graphics backend: gfxstream
+INFO         | Found AVD name 'solar'
+INFO         | path_getRootIniPath(solar) returned NULL
+ERROR        | Unknown AVD name [solar], use -list-avds to see valid list.
+ERROR        | HOME is defined but there is no file solar.ini in $HOME/.android/avd
+ERROR        | (Note: Directories are searched in the order $ANDROID_AVD_HOME, $ANDROID_SDK_HOME/avd and $HOME/.android/avd)
++ adb shell getprop ro.build.version.release
++ set +x
+=== install all splits (arm64 libs ride the ARM translation if present)
+adb: no devices/emulators found
+adb: no devices/emulators found
+adb: no devices/emulators found
+- waiting for device -
