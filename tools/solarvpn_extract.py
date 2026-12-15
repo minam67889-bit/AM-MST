@@ -139,36 +139,17 @@ def main() -> None:
 
     src = pathlib.Path(args.source)
     docs: list[tuple[str, dict]] = []
-    paths = sorted(src.glob("*.json")) + sorted(src.glob("*.log")) if src.is_dir() else [src]
+    if src.is_dir():
+        paths = [p for p in sorted(src.rglob("*"))
+                 if p.is_file() and p.stat().st_size <= 8 * 1024 * 1024]
+    else:
+        paths = [src]
     for path in paths:
         text = path.read_text(encoding="utf-8", errors="replace")
-        parsed_any = False
-        try:
-            docs.append((path.stem, json.loads(text)))
-            parsed_any = True
-        except json.JSONDecodeError:
-            pass
-        if not parsed_any:
-            # JSONL (one record per line) or INI
-            for line_no, line in enumerate(text.splitlines(), 1):
-                line = line.strip()
-                if not line.startswith("{"):
-                    continue
-                try:
-                    record = json.loads(line)
-                except json.JSONDecodeError:
-                    continue
-                body = record.get("body")
-                if isinstance(body, str) and body.strip().startswith("{"):
-                    try:
-                        record = json.loads(body)
-                    except json.JSONDecodeError:
-                        continue
-                docs.append((f"{path.stem}-L{line_no}", record))
-                parsed_any = True
-            if not parsed_any:
-                for iface, peer in parse_ini(text):
-                    docs.append((path.stem, {"_ini": (iface, peer)}))
+        harvested = harvest_text(path.stem, text)
+        docs.extend(harvested)
+        if path.suffix.lower() in (".db", ".sqlite", ".sqlite3"):
+            docs.extend(harvest_sqlite(path))
 
     uris: list[str] = []
     entries: list[dict] = []
@@ -197,6 +178,89 @@ def main() -> None:
     print(f"configs: {len(entries)}, uris: {len(uris)}")
     for uri in uris[:20]:
         print(uri)
+
+
+def json_blobs(text: str) -> list[str]:
+    """Return balanced {...} blobs that parse as JSON objects."""
+    out: list[str] = []
+    depth = 0
+    start = -1
+    for index, char in enumerate(text):
+        if char == "{":
+            if depth == 0:
+                start = index
+            depth += 1
+        elif char == "}" and depth > 0:
+            depth -= 1
+            if depth == 0 and start >= 0:
+                blob = text[start:index + 1]
+                if 20 < len(blob) < 200_000 and '"{' not in blob[:4]:
+                    try:
+                        parsed = json.loads(blob)
+                        if isinstance(parsed, dict):
+                            out.append(blob)
+                    except json.JSONDecodeError:
+                        pass
+                start = -1
+    return out
+
+
+def harvest_text(name: str, text: str) -> list[tuple[str, dict]]:
+    docs: list[tuple[str, dict]] = []
+    seen: set[str] = set()
+    for index, blob in enumerate(json_blobs(text)):
+        if blob in seen:
+            continue
+        seen.add(blob)
+        parsed = json.loads(blob)
+        docs.append((f"{name}-j{index}", parsed))
+        body = parsed.get("body") if isinstance(parsed, dict) else None
+        if isinstance(body, str) and body.strip().startswith("{"):
+            try:
+                docs.append((f"{name}-j{index}b", json.loads(body)))
+            except json.JSONDecodeError:
+                pass
+    for line_no, line in enumerate(text.splitlines(), 1):
+        line = line.strip()
+        if line.startswith("{") and line not in seen:
+            try:
+                record = json.loads(line)
+            except json.JSONDecodeError:
+                continue
+            body = record.get("body") if isinstance(record, dict) else None
+            if isinstance(body, str) and body.strip().startswith("{"):
+                try:
+                    record = json.loads(body)
+                except json.JSONDecodeError:
+                    continue
+            docs.append((f"{name}-L{line_no}", record))
+    for iface, peer in parse_ini(text):
+        docs.append((name, {"_ini": (iface, peer)}))
+    return docs
+
+
+def harvest_sqlite(path: pathlib.Path) -> list[tuple[str, dict]]:
+    docs: list[tuple[str, dict]] = []
+    try:
+        import sqlite3
+        conn = sqlite3.connect(f"file:{path}?mode=ro", uri=True)
+        tables = [r[0] for r in conn.execute(
+            "select name from sqlite_master where type='table'")]
+        for table in tables:
+            try:
+                cursor = conn.execute(f'select * from "{table}"')
+                columns = [d[0] for d in cursor.description]
+                for row_no, row in enumerate(cursor.fetchall()):
+                    for column, value in zip(columns, row):
+                        if isinstance(value, str) and ("{" in value or "=" in value):
+                            docs.extend(harvest_text(f"{path.name}:{table}.{column}:{row_no}",
+                                                     value))
+            except sqlite3.Error:
+                continue
+        conn.close()
+    except Exception:  # noqa: BLE001 - not a database or locked
+        pass
+    return docs
 
 
 if __name__ == "__main__":
