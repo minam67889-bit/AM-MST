@@ -24,10 +24,10 @@ Loading package information...                                                  
 solar
 + ls -la /home/runner/.android/avd/
 total 16
-drwxr-xr-x 3 runner runner 4096 Dec 15 22:22 .
-drwxr-xr-x 3 runner runner 4096 Dec 15 22:22 ..
-drwxr-xr-x 2 runner runner 4096 Dec 15 22:22 solar.avd
--rw-r--r-- 1 runner runner  105 Dec 15 22:22 solar.ini
+drwxr-xr-x 3 runner runner 4096 Dec 15 22:55 .
+drwxr-xr-x 3 runner runner 4096 Dec 15 22:55 ..
+drwxr-xr-x 2 runner runner 4096 Dec 15 22:55 solar.avd
+-rw-r--r-- 1 runner runner  105 Dec 15 22:55 solar.ini
 + sudo apt-get update -qq
 + sudo apt-get install -y -qq libgl1 libnss3 libxcomposite1 libxdamage1 libxrandr2 libgbm1 libglib2.0-0 libasound2t64 libpulse0
 + sudo apt-get install -y -qq libasound2 libgl1-mesa-glx
@@ -37,11 +37,11 @@ accel:
 KVM (version 12) is installed and usable.
 accel
 + ls -l /dev/kvm
-crw-rw-rw- 1 root kvm 10, 232 Dec 15 22:20 /dev/kvm
-+ echo 'emulator pid 2992'
-emulator pid 2992
-+ emulator -avd solar -no-window -no-snapshot -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none -camera-front none -memory 3072 -no-metrics -partition-size 4096 -verbose
+crw-rw-rw- 1 root kvm 10, 232 Dec 15 22:52 /dev/kvm
++ echo 'emulator pid 2979'
+emulator pid 2979
 + timeout 420 adb wait-for-device
++ emulator -avd solar -no-window -no-snapshot -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none -camera-front none -memory 3072 -no-metrics -partition-size 4096 -verbose
 * daemon not running; starting now at tcp:5037
 * daemon started successfully
 + echo 'wait-for-device rc=0'
@@ -61,56 +61,56 @@ native bridge: libndk_translation.so
 + '[' '' = 1 ']'
 + sleep 10
 + for i in $(seq 1 54)
-++ adb shell getprop sys.boot_completed
 ++ tr -d '\r'
+++ adb shell getprop sys.boot_completed
 + boot=
 + '[' '' = 1 ']'
 + sleep 10
 + for i in $(seq 1 54)
-++ adb shell getprop sys.boot_completed
 ++ tr -d '\r'
+++ adb shell getprop sys.boot_completed
 + boot=1
 + '[' 1 = 1 ']'
 + break
 + echo boot_completed=1
 boot_completed=1
 + tail -30 /tmp/emulator.log
-DEBUG   | ColorBuffer 73, 1080x1920, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 8294400, type: 0, props: 15 / 1]
-VERBOSE | Created RenderThread. Active RenderThreads: 17
-DEBUG   | Started new RenderThread (total 17) @0x65188600b860
-DEBUG   | ColorBuffer 76, 1x1, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 16, type: 0, props: 15 / 1]
-VERBOSE | Created RenderThread. Active RenderThreads: 18
-DEBUG   | Started new RenderThread (total 18) @0x651875a7b680
-DEBUG   | ColorBuffer 77, 38x38, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 5776, type: 0, props: 15 / 1]
-DEBUG   | ColorBuffer 79, 76x82, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 24928, type: 0, props: 15 / 1]
-DEBUG   | ColorBuffer 80, 76x82, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 24928, type: 0, props: 15 / 1]
-DEBUG   | ColorBuffer 81, 76x82, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 24928, type: 0, props: 15 / 1]
-DEBUG   | ColorBuffer 82, 76x82, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 24928, type: 0, props: 15 / 1]
-DEBUG   | ColorBuffer 83, 76x82, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 24928, type: 0, props: 15 / 1]
-DEBUG   | ColorBuffer 84, 76x82, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 24928, type: 0, props: 15 / 1]
-DEBUG   | ColorBuffer 85, 38x38, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 5776, type: 0, props: 15 / 1]
-DEBUG   | ColorBuffer 86, 42x42, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 7056, type: 0, props: 15 / 1]
-DEBUG   | ColorBuffer 88, 42x42, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 7056, type: 0, props: 15 / 1]
-DEBUG   | ColorBuffer 89, 138x138, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 76176, type: 0, props: 15 / 1]
-VERBOSE | Created RenderThread. Active RenderThreads: 19
-DEBUG   | Started new RenderThread (total 19) @0x65188600a780
-DEBUG   | ColorBuffer 93, 1x1, VK_FORMAT_R5G6B5_UNORM_PACK16, Memory [size: 16, type: 0, props: 15 / 1]
-DEBUG   | ColorBuffer 96, 1x1, VK_FORMAT_R5G6B5_UNORM_PACK16, Memory [size: 16, type: 0, props: 15 / 1]
-VERBOSE | Created RenderThread. Active RenderThreads: 20
-DEBUG   | Started new RenderThread (total 20) @0x6518859441e0
-DEBUG   | ColorBuffer 99, 1x1, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 16, type: 0, props: 15 / 1]
-DEBUG   | ColorBuffer 100, 138x138, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 76176, type: 0, props: 15 / 1]
-DEBUG   | ColorBuffer 101, 138x138, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 76176, type: 0, props: 15 / 1]
-DEBUG   | ColorBuffer 103, 138x138, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 76176, type: 0, props: 15 / 1]
-DEBUG   | ColorBuffer 104, 1080x1920, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 8294400, type: 0, props: 15 / 1]
-DEBUG   | ColorBuffer 106, 1080x1920, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 8294400, type: 0, props: 15 / 1]
-DEBUG   | ColorBuffer 107, 1080x1920, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 8294400, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 44, 1080x63, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 276480, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 45, 1243x1024, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 5095424, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 46, 1243x1024, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 5095424, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 47, 1080x63, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 276480, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 48, 1080x126, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 544320, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 50, 76x82, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 24928, type: 0, props: 15 / 1]
+VERBOSE | Created RenderThread. Active RenderThreads: 14
+DEBUG   | Started new RenderThread (total 14) @0x618ec6c9eb40
+DEBUG   | ColorBuffer 53, 1x1, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 16, type: 0, props: 15 / 1]
+VERBOSE | Created RenderThread. Active RenderThreads: 15
+DEBUG   | Started new RenderThread (total 15) @0x618ed8f8d680
+DEBUG   | ColorBuffer 56, 76x82, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 24928, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 57, 76x82, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 24928, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 58, 76x82, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 24928, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 59, 1080x1920, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 8294400, type: 0, props: 15 / 1]
+VERBOSE | Created RenderThread. Active RenderThreads: 16
+DEBUG   | Started new RenderThread (total 16) @0x618ec6c9f0e0
+VERBOSE | glReadPixels seems OK for tex(internal:0x8058 fmt:0x1908 type:0x1401) read(fmt:0x1908 type:0x1401).
+DEBUG   | ColorBuffer 60, 76x82, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 24928, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 61, 76x82, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 24928, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 62, 1080x126, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 544320, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 63, 76x82, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 24928, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 64, 76x82, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 24928, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 65, 76x82, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 24928, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 66, 76x82, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 24928, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 67, 76x82, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 24928, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 68, 76x82, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 24928, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 69, 1080x126, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 544320, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 70, 1080x1920, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 8294400, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 71, 76x82, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 24928, type: 0, props: 15 / 1]
 + adb shell getprop ro.build.version.release
 11
 + set +x
 === install all splits (arm64 libs ride the ARM translation if present)
-Success
-package:com.solarvpn.client.android
+adb: failed to stat "x/config.en.apk": No such file or directory
+adb: failed to stat "x/config.en.apk": No such file or directory
   bash arg: -p
   bash arg: com.solarvpn.client.android
   bash arg: -c
@@ -124,195 +124,367 @@ args: [-p, com.solarvpn.client.android, -c, android.intent.category.LAUNCHER, 1]
  arg: "1"
 data="com.solarvpn.client.android"
 data="android.intent.category.LAUNCHER"
-Events injected: 1
-## Network stats: elapsed time=142ms (0ms mobile, 0ms wifi, 142ms not connected)
+** No activities found to run, monkey aborted.
 === screen 1
-[268,313][813,384]       TextView         clickable=false text='We respect your privacy' desc=''
-[84,437][996,616]        TextView         clickable=false text='This is the cornerstone of SolarVPN, thus we want to be crystal clear about the information you consent to share with us. This information is required to provide you with the best user experience possible:' desc=''
-[84,669][107,719]        TextView         clickable=false text='1.' desc=''
-[133,669][996,805]       TextView         clickable=false text='Your email address is required for signing in, retrieving a forgotten password, and sending information on important service updates.' desc=''
-[84,858][114,908]        TextView         clickable=false text='2.' desc=''
-[140,858][996,994]       TextView         clickable=false text='Anonymous application usage data (including the version of your device and its operating system) is collected to improve and troubleshoot our app.' desc=''
-[97,1047][996,1183]      TextView         clickable=false text="That's all. We strictly don't monitor, record, or log your online activities or personal data. What you do online stays only between you and your device." desc=''
-[97,1236][996,1329]      TextView         clickable=false text='By clicking  Agree & Continue , you confirm your agreement with our Terms of Services and Privacy Policy' desc=''
-[84,1371][346,1443]      TextView         clickable=true  text='Terms of Service' desc=''
-[372,1382][433,1432]     TextView         clickable=false text='and' desc=''
-[459,1371][678,1443]     TextView         clickable=true  text='Privacy Policy' desc=''
-[84,1631][996,1762]      Button           clickable=true  text='Agree & Continue' desc=''
--- 12 labelled nodes
+[517,1366][564,1382]     View             clickable=true  text='' desc='Apps list'
+[280,84][800,337]        TextView         clickable=true  text='Tuesday, Dec 15' desc='Tuesday, Dec 15'
+[237,1382][439,1592]     TextView         clickable=true  text='Messages' desc='Messages'
+[641,1382][843,1592]     TextView         clickable=true  text='Chrome' desc='Chrome'
+[52,1609][1027,1756]     FrameLayout      clickable=true  text='' desc='Search'
+[870,1609][1017,1756]    View             clickable=true  text='' desc='Voice search'
+-- 6 labelled nodes
 === agree on the privacy dialog (exact button + coordinate fallback)
-tapping (540, 1696) for 'Agree & Continue'''
+no match; screen had:
+[517,1366][564,1382]     View             clickable=true  text='' desc='Apps list'
+[280,84][800,337]        TextView         clickable=true  text='Tuesday, Dec 15' desc='Tuesday, Dec 15'
+[237,1382][439,1592]     TextView         clickable=true  text='Messages' desc='Messages'
+[641,1382][843,1592]     TextView         clickable=true  text='Chrome' desc='Chrome'
+[52,1609][1027,1756]     FrameLayout      clickable=true  text='' desc='Search'
+[870,1609][1017,1756]    View             clickable=true  text='' desc='Voice search'
+-- 6 labelled nodes
 === screen 2
-[367,94][714,140]        TextView         clickable=false text='VPN not connected' desc=''
-[186,161][894,207]       TextView         clickable=false text='Start a VPN connection for safer browsing' desc=''
-[240,1333][417,1382]     TextView         clickable=false text='Unknown' desc=''
-[240,1391][462,1431]     TextView         clickable=false text='Single location' desc=''
-[84,1700][251,1746]      TextView         clickable=false text='SolarVPN' desc=''
-[450,1700][631,1746]     TextView         clickable=false text='Multinode' desc=''
-[836,1700][987,1746]     TextView         clickable=false text='Settings' desc=''
--- 7 labelled nodes
+[21,89][147,215]         FrameLayout      clickable=true  text='' desc='Go to Discover'
+[189,89][901,215]        EditText         clickable=true  text='Search apps, web, and more…' desc=''
+[922,89][1048,215]       ImageView        clickable=true  text='' desc='Voice Search'
+-- 3 labelled nodes
 === maybe a sign-in wall: try to reach registration
 no match; screen had:
-[367,94][714,140]        TextView         clickable=false text='VPN not connected' desc=''
-[186,161][894,207]       TextView         clickable=false text='Start a VPN connection for safer browsing' desc=''
-[240,1333][417,1382]     TextView         clickable=false text='Unknown' desc=''
-[240,1391][462,1431]     TextView         clickable=false text='Single location' desc=''
-[84,1700][251,1746]      TextView         clickable=false text='SolarVPN' desc=''
-[450,1700][631,1746]     TextView         clickable=false text='Multinode' desc=''
-[836,1700][987,1746]     TextView         clickable=false text='Settings' desc=''
--- 7 labelled nodes
-[367,94][714,140]        TextView         clickable=false text='VPN not connected' desc=''
-[186,161][894,207]       TextView         clickable=false text='Start a VPN connection for safer browsing' desc=''
-[240,1333][417,1382]     TextView         clickable=false text='Unknown' desc=''
-[240,1391][462,1431]     TextView         clickable=false text='Single location' desc=''
-[84,1700][251,1746]      TextView         clickable=false text='SolarVPN' desc=''
-[450,1700][631,1746]     TextView         clickable=false text='Multinode' desc=''
-[836,1700][987,1746]     TextView         clickable=false text='Settings' desc=''
--- 7 labelled nodes
+[21,89][147,215]         FrameLayout      clickable=true  text='' desc='Go to Discover'
+[189,89][901,215]        EditText         clickable=true  text='Search apps, web, and more…' desc=''
+[922,89][1048,215]       ImageView        clickable=true  text='' desc='Voice Search'
+-- 3 labelled nodes
+[21,89][147,215]         FrameLayout      clickable=true  text='' desc='Go to Discover'
+[189,89][901,215]        EditText         clickable=true  text='Search apps, web, and more…' desc=''
+[922,89][1048,215]       ImageView        clickable=true  text='' desc='Voice Search'
+-- 3 labelled nodes
 no match; screen had:
-[367,94][714,140]        TextView         clickable=false text='VPN not connected' desc=''
-[186,161][894,207]       TextView         clickable=false text='Start a VPN connection for safer browsing' desc=''
-[240,1333][417,1382]     TextView         clickable=false text='Unknown' desc=''
-[240,1391][462,1431]     TextView         clickable=false text='Single location' desc=''
-[84,1700][251,1746]      TextView         clickable=false text='SolarVPN' desc=''
-[450,1700][631,1746]     TextView         clickable=false text='Multinode' desc=''
-[836,1700][987,1746]     TextView         clickable=false text='Settings' desc=''
--- 7 labelled nodes
+[21,89][147,215]         FrameLayout      clickable=true  text='' desc='Go to Discover'
+[189,89][901,215]        EditText         clickable=true  text='Search apps, web, and more…' desc=''
+[922,89][1048,215]       ImageView        clickable=true  text='' desc='Voice Search'
+-- 3 labelled nodes
 === give the app time to fetch the server list
 === screen 3
-[367,94][714,140]        TextView         clickable=false text='VPN not connected' desc=''
-[186,161][894,207]       TextView         clickable=false text='Start a VPN connection for safer browsing' desc=''
-[240,1333][417,1382]     TextView         clickable=false text='Unknown' desc=''
-[240,1391][462,1431]     TextView         clickable=false text='Single location' desc=''
-[84,1700][251,1746]      TextView         clickable=false text='SolarVPN' desc=''
-[450,1700][631,1746]     TextView         clickable=false text='Multinode' desc=''
-[836,1700][987,1746]     TextView         clickable=false text='Settings' desc=''
--- 7 labelled nodes
+[21,89][147,215]         FrameLayout      clickable=true  text='' desc='Go to Discover'
+[189,89][901,215]        EditText         clickable=true  text='Search apps, web, and more…' desc=''
+[922,89][1048,215]       ImageView        clickable=true  text='' desc='Voice Search'
+-- 3 labelled nodes
 === logcat
-12-15 22:24:47.594  4789  5197 W YouTube : abwi: java.util.concurrent.ExecutionException: aacl: Precondition check failed.
-12-15 22:24:47.594  4789  5197 W YouTube : Caused by: java.util.concurrent.ExecutionException: aacl: Precondition check failed.
-12-15 22:24:48.783  5622  5738 W YouTubeMusic: rff: java.util.concurrent.ExecutionException: qjl: Precondition check failed.
-12-15 22:24:48.783  5622  5738 W YouTubeMusic: Caused by: java.util.concurrent.ExecutionException: qjl: Precondition check failed.
-12-15 22:24:51.278   283  1980 W resolv  : SSL_connect ssl error =5, mark 0xf0064: Connection refused
-12-15 22:24:51.554  4204  4204 D .client.androi: Successfully queried cache dir: /data/user_de/0/com.solarvpn.client.android/code_cache
-12-15 22:24:51.554  4204  4204 D RenderScript: Setting cache dir: /data/user_de/0/com.solarvpn.client.android/code_cache
-12-15 22:24:51.559   498  1747 D ConnectivityService: requestNetwork for uid/pid:10167/4204 NetworkRequest [ TRACK_DEFAULT id=41, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED Uid: 10167 AdministratorUids: [] RequestorUid: 10167 RequestorPackageName: com.solarvpn.client.android] ]
-12-15 22:24:51.560   498   639 D UntrustedWifiNetworkFactory: got request NetworkRequest [ TRACK_DEFAULT id=41, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED Uid: 10167 AdministratorUids: [] RequestorUid: 10167 RequestorPackageName: com.solarvpn.client.android] ] with score 60 and providerId 3
-12-15 22:24:51.560   498   639 D WifiNetworkFactory: got request NetworkRequest [ TRACK_DEFAULT id=41, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED Uid: 10167 AdministratorUids: [] RequestorUid: 10167 RequestorPackageName: com.solarvpn.client.android] ] with score 60 and providerId 3
-12-15 22:24:51.562  1029  1029 D PhoneSwitcherNetworkRequstListener: got request NetworkRequest [ TRACK_DEFAULT id=41, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED Uid: 10167 AdministratorUids: [] RequestorUid: 10167 RequestorPackageName: com.solarvpn.client.android] ] with score 60 and providerId 3
-12-15 22:24:56.138  1861  5894 E com.google.common.v.a.d: RuntimeException while executing runnable bq{com.google.android.libraries.mdi.download.i.ax@6bd128d} with executor MoreExecutors.directExecutor()
-12-15 22:24:56.138  1861  5894 E com.google.common.v.a.d: java.lang.NullPointerException: Attempt to read from field 'java.lang.String com.google.android.libraries.mdi.download.s.b' on a null object reference
-12-15 22:24:56.139  1861  5910 E com.google.common.v.a.d: RuntimeException while executing runnable bq{com.google.android.libraries.mdi.download.i.ax@bcb8453} with executor MoreExecutors.directExecutor()
-12-15 22:24:56.139  1861  5910 E com.google.common.v.a.d: java.lang.NullPointerException: Attempt to read from field 'java.lang.String com.google.android.libraries.mdi.download.s.b' on a null object reference
-12-15 22:24:56.139  1861  2215 E com.google.common.v.a.d: RuntimeException while executing runnable bq{com.google.android.libraries.mdi.download.i.ax@a754a89} with executor MoreExecutors.directExecutor()
-12-15 22:24:56.139  1861  2215 E com.google.common.v.a.d: java.lang.NullPointerException: Attempt to read from field 'java.lang.String com.google.android.libraries.mdi.download.s.b' on a null object reference
-12-15 22:24:56.141  1861  5894 E com.google.common.v.a.d: RuntimeException while executing runnable bq{com.google.android.libraries.mdi.download.i.ax@98012af} with executor MoreExecutors.directExecutor()
-12-15 22:24:56.141  1861  5894 E com.google.common.v.a.d: java.lang.NullPointerException: Attempt to read from field 'java.lang.String com.google.android.libraries.mdi.download.s.b' on a null object reference
-12-15 22:24:56.142  1861  2215 E com.google.common.v.a.d: RuntimeException while executing runnable bq{com.google.android.libraries.mdi.download.i.ax@55f0645} with executor MoreExecutors.directExecutor()
-12-15 22:24:56.142  1861  2215 E com.google.common.v.a.d: java.lang.NullPointerException: Attempt to read from field 'java.lang.String com.google.android.libraries.mdi.download.s.b' on a null object reference
-12-15 22:24:56.142  1861  5910 E com.google.common.v.a.d: RuntimeException while executing runnable bq{com.google.android.libraries.mdi.download.i.ax@b7f42a8} with executor MoreExecutors.directExecutor()
-12-15 22:24:56.142  1861  5910 E com.google.common.v.a.d: java.lang.NullPointerException: Attempt to read from field 'java.lang.String com.google.android.libraries.mdi.download.s.b' on a null object reference
-12-15 22:24:56.143  1861  5894 E com.google.common.v.a.d: RuntimeException while executing runnable bq{com.google.android.libraries.mdi.download.i.ax@7777d66} with executor MoreExecutors.directExecutor()
-12-15 22:24:56.143  1861  5894 E com.google.common.v.a.d: java.lang.NullPointerException: Attempt to read from field 'java.lang.String com.google.android.libraries.mdi.download.s.b' on a null object reference
-12-15 22:24:56.146  1861  5910 E com.google.common.v.a.d: RuntimeException while executing runnable bq{com.google.android.libraries.mdi.download.i.ax@ee09f2} with executor MoreExecutors.directExecutor()
-12-15 22:24:56.146  1861  5910 E com.google.common.v.a.d: java.lang.NullPointerException: Attempt to read from field 'java.lang.String com.google.android.libraries.mdi.download.s.b' on a null object reference
-12-15 22:24:56.147  1861  2215 E com.google.common.v.a.d: RuntimeException while executing runnable bq{com.google.android.libraries.mdi.download.i.ax@69dbec0} with executor MoreExecutors.directExecutor()
-12-15 22:24:56.147  1861  2215 E com.google.common.v.a.d: java.lang.NullPointerException: Attempt to read from field 'java.lang.String com.google.android.libraries.mdi.download.s.b' on a null object reference
-12-15 22:24:56.147  1861  2215 E com.google.common.v.a.d: RuntimeException while executing runnable bq{com.google.android.libraries.mdi.download.i.ax@10006ec} with executor MoreExecutors.directExecutor()
-12-15 22:24:56.147  1861  2215 E com.google.common.v.a.d: java.lang.NullPointerException: Attempt to read from field 'java.lang.String com.google.android.libraries.mdi.download.s.b' on a null object reference
-12-15 22:24:56.147  1861  5894 E com.google.common.v.a.d: RuntimeException while executing runnable bq{com.google.android.libraries.mdi.download.i.ax@4ced33e} with executor MoreExecutors.directExecutor()
-12-15 22:24:56.147  1861  5894 E com.google.common.v.a.d: java.lang.NullPointerException: Attempt to read from field 'java.lang.String com.google.android.libraries.mdi.download.s.b' on a null object reference
-12-15 22:24:56.148  1861  5910 E com.google.common.v.a.d: RuntimeException while executing runnable bq{com.google.android.libraries.mdi.download.i.ax@25a5cbb} with executor MoreExecutors.directExecutor()
-12-15 22:24:56.148  1861  5910 E com.google.common.v.a.d: java.lang.NullPointerException: Attempt to read from field 'java.lang.String com.google.android.libraries.mdi.download.s.b' on a null object reference
-12-15 22:24:56.396  1861  5930 E com.google.common.v.a.d: RuntimeException while executing runnable bq{com.google.android.libraries.mdi.download.i.ax@1e240ad} with executor MoreExecutors.directExecutor()
-12-15 22:24:56.396  1861  5930 E com.google.common.v.a.d: java.lang.NullPointerException: Attempt to read from field 'java.lang.String com.google.android.libraries.mdi.download.s.b' on a null object reference
-12-15 22:24:56.396  1861  5930 E com.google.common.v.a.d: RuntimeException while executing runnable bq{com.google.android.libraries.mdi.download.i.ax@c0aaf73} with executor MoreExecutors.directExecutor()
-12-15 22:24:56.396  1861  5930 E com.google.common.v.a.d: java.lang.NullPointerException: Attempt to read from field 'java.lang.String com.google.android.libraries.mdi.download.s.b' on a null object reference
-12-15 22:24:56.396  1861  5930 E com.google.common.v.a.d: RuntimeException while executing runnable bq{com.google.android.libraries.mdi.download.i.ax@e8f3aa9} with executor MoreExecutors.directExecutor()
-12-15 22:24:56.396  1861  5930 E com.google.common.v.a.d: java.lang.NullPointerException: Attempt to read from field 'java.lang.String com.google.android.libraries.mdi.download.s.b' on a null object reference
-12-15 22:24:56.397  1861  5930 E com.google.common.v.a.d: RuntimeException while executing runnable bq{com.google.android.libraries.mdi.download.i.ax@6d6cfcf} with executor MoreExecutors.directExecutor()
-12-15 22:24:56.397  1861  5930 E com.google.common.v.a.d: java.lang.NullPointerException: Attempt to read from field 'java.lang.String com.google.android.libraries.mdi.download.s.b' on a null object reference
-12-15 22:24:56.399  1861  5930 E com.google.common.v.a.d: RuntimeException while executing runnable bq{com.google.android.libraries.mdi.download.i.ax@9f7d865} with executor MoreExecutors.directExecutor()
-12-15 22:24:56.399  1861  5930 E com.google.common.v.a.d: java.lang.NullPointerException: Attempt to read from field 'java.lang.String com.google.android.libraries.mdi.download.s.b' on a null object reference
-12-15 22:24:56.399  1861  5930 E com.google.common.v.a.d: RuntimeException while executing runnable bq{com.google.android.libraries.mdi.download.i.ax@c9a99eb} with executor MoreExecutors.directExecutor()
-12-15 22:24:56.399  1861  5930 E com.google.common.v.a.d: java.lang.NullPointerException: Attempt to read from field 'java.lang.String com.google.android.libraries.mdi.download.s.b' on a null object reference
-12-15 22:24:56.399  1861  5930 E com.google.common.v.a.d: RuntimeException while executing runnable bq{com.google.android.libraries.mdi.download.i.ax@c9295e1} with executor MoreExecutors.directExecutor()
-12-15 22:24:56.399  1861  5930 E com.google.common.v.a.d: java.lang.NullPointerException: Attempt to read from field 'java.lang.String com.google.android.libraries.mdi.download.s.b' on a null object reference
-12-15 22:24:56.399  1861  5930 E com.google.common.v.a.d: RuntimeException while executing runnable bq{com.google.android.libraries.mdi.download.i.ax@486e9c7} with executor MoreExecutors.directExecutor()
-12-15 22:24:56.399  1861  5930 E com.google.common.v.a.d: java.lang.NullPointerException: Attempt to read from field 'java.lang.String com.google.android.libraries.mdi.download.s.b' on a null object reference
-12-15 22:24:56.403  1861  2141 I PolicyConfigSyncManager: Refresh account policy.
-12-15 22:24:56.403  1861  2138 W SearchServiceCore: Abort, client detached.
-12-15 22:24:57.539  1861  2148 D StrictMode: 	at android.os.Parcel.readExceptionCode(Parcel.java:2318)
-12-15 22:24:57.539  1861  2148 D StrictMode: 	at android.database.DatabaseUtils.readExceptionFromParcel(DatabaseUtils.java:139)
-12-15 22:25:03.943  5622  5738 W YouTubeMusic: rff: java.util.concurrent.ExecutionException: qjl: Precondition check failed.
-12-15 22:25:03.943  5622  5738 W YouTubeMusic: Caused by: java.util.concurrent.ExecutionException: qjl: Precondition check failed.
-12-15 22:25:13.949  6014  6014 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@ff39; boundsInParent: Rect(0, 0 - 1080, 1920); boundsInScreen: Rect(0, 0 - 1080, 1920); packageName: com.solarvpn.client.android; className: android.view.View; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; viewIdResName: com.solarvpn.client.android:id/layoutCoverBgConnected; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]
-12-15 22:25:13.950  6014  6014 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@16855; boundsInParent: Rect(0, 0 - 409, 409); boundsInScreen: Rect(135, 470 - 544, 879); packageName: com.solarvpn.client.android; className: android.widget.ImageView; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; viewIdResName: com.solarvpn.client.android:id/tipButtonConnect; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]
-12-15 22:25:13.951  6014  6014 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@13b49; boundsInParent: Rect(0, 0 - 1080, 0); boundsInScreen: Rect(0, 1920 - 1080, 1920); packageName: com.solarvpn.client.android; className: android.view.ViewGroup; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; viewIdResName: com.solarvpn.client.android:id/cdLayout; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]
-12-15 22:25:15.523  6031  6031 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@ff43; boundsInParent: Rect(0, 0 - 1080, 1920); boundsInScreen: Rect(0, 0 - 1080, 1920); packageName: com.solarvpn.client.android; className: android.view.View; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; viewIdResName: com.solarvpn.client.android:id/layoutCoverBgConnected; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]
-12-15 22:25:15.523  6031  6031 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@1685f; boundsInParent: Rect(0, 0 - 409, 409); boundsInScreen: Rect(135, 470 - 544, 879); packageName: com.solarvpn.client.android; className: android.widget.ImageView; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; viewIdResName: com.solarvpn.client.android:id/tipButtonConnect; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]
-12-15 22:25:15.524  6031  6031 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@13b53; boundsInParent: Rect(0, 0 - 1080, 0); boundsInScreen: Rect(0, 1920 - 1080, 1920); packageName: com.solarvpn.client.android; className: android.view.ViewGroup; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; viewIdResName: com.solarvpn.client.android:id/cdLayout; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]
-12-15 22:25:25.107  6048  6048 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@ff4b; boundsInParent: Rect(0, 0 - 1080, 1920); boundsInScreen: Rect(0, 0 - 1080, 1920); packageName: com.solarvpn.client.android; className: android.view.View; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; viewIdResName: com.solarvpn.client.android:id/layoutCoverBgConnected; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]
-12-15 22:25:25.107  6048  6048 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@16867; boundsInParent: Rect(0, 0 - 409, 409); boundsInScreen: Rect(135, 470 - 544, 879); packageName: com.solarvpn.client.android; className: android.widget.ImageView; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; viewIdResName: com.solarvpn.client.android:id/tipButtonConnect; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]
-12-15 22:25:25.108  6048  6048 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@13b5b; boundsInParent: Rect(0, 0 - 1080, 0); boundsInScreen: Rect(0, 1920 - 1080, 1920); packageName: com.solarvpn.client.android; className: android.view.ViewGroup; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; viewIdResName: com.solarvpn.client.android:id/cdLayout; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]
-12-15 22:25:26.681  6065  6065 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@ff55; boundsInParent: Rect(0, 0 - 1080, 1920); boundsInScreen: Rect(0, 0 - 1080, 1920); packageName: com.solarvpn.client.android; className: android.view.View; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; viewIdResName: com.solarvpn.client.android:id/layoutCoverBgConnected; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]
-12-15 22:25:26.681  6065  6065 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@16871; boundsInParent: Rect(0, 0 - 409, 409); boundsInScreen: Rect(135, 470 - 544, 879); packageName: com.solarvpn.client.android; className: android.widget.ImageView; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; viewIdResName: com.solarvpn.client.android:id/tipButtonConnect; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]
-12-15 22:25:26.682  6065  6065 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@13b65; boundsInParent: Rect(0, 0 - 1080, 0); boundsInScreen: Rect(0, 1920 - 1080, 1920); packageName: com.solarvpn.client.android; className: android.view.ViewGroup; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; viewIdResName: com.solarvpn.client.android:id/cdLayout; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]
-12-15 22:25:27.387  5622  5738 W YouTubeMusic: rff: java.util.concurrent.ExecutionException: qjl: Precondition check failed.
-12-15 22:25:27.387  5622  5738 W YouTubeMusic: Caused by: java.util.concurrent.ExecutionException: qjl: Precondition check failed.
-12-15 22:25:36.098  2996  2996 W BugleDataModel: java.lang.IllegalStateException: Not allowed to start service Intent { cmp=com.google.android.apps.messaging/.shared.datamodel.action.execution.ActionExecutorImpl$EmptyService (has extras) }: app is in background uid UidRecord{8b9e7dd u0a146 CEM  bg:+2m9s661ms idle change:idle procs:1 seq(0,0,0)}
-12-15 22:25:36.099  2996  2996 W BugleDataModel: java.lang.IllegalStateException: Not allowed to start service Intent { cmp=com.google.android.apps.messaging/.shared.datamodel.action.execution.ActionExecutorImpl$EmptyService (has extras) }: app is in background uid UidRecord{8b9e7dd u0a146 CEM  bg:+2m9s662ms idle change:idle procs:1 seq(0,0,0)}
-12-15 22:25:48.213  2996  2996 W BugleDataModel: java.lang.IllegalStateException: Not allowed to start service Intent { cmp=com.google.android.apps.messaging/.shared.datamodel.action.execution.ActionExecutorImpl$EmptyService (has extras) }: app is in background uid UidRecord{8b9e7dd u0a146 CEM  bg:+2m21s776ms idle change:idle procs:1 seq(0,0,0)}
-12-15 22:26:16.179  1144  2201 W GLSUser : java.io.IOException: Invalid scope
-12-15 22:26:16.209  1144  2201 W GLSUser : [AppCertManager] IOException while requesting key: 
-12-15 22:26:16.209  1144  2201 W GLSUser : java.io.IOException: Invalid device key response.
-12-15 22:26:21.510  6103  6103 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@ff5b; boundsInParent: Rect(0, 0 - 1080, 1920); boundsInScreen: Rect(0, 0 - 1080, 1920); packageName: com.solarvpn.client.android; className: android.view.View; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; viewIdResName: com.solarvpn.client.android:id/layoutCoverBgConnected; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]
-12-15 22:26:21.510  6103  6103 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@16877; boundsInParent: Rect(0, 0 - 409, 409); boundsInScreen: Rect(135, 470 - 544, 879); packageName: com.solarvpn.client.android; className: android.widget.ImageView; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; viewIdResName: com.solarvpn.client.android:id/tipButtonConnect; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]
-12-15 22:26:21.511  6103  6103 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@13b6b; boundsInParent: Rect(0, 0 - 1080, 0); boundsInScreen: Rect(0, 1920 - 1080, 1920); packageName: com.solarvpn.client.android; className: android.view.ViewGroup; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; viewIdResName: com.solarvpn.client.android:id/cdLayout; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]
+12-15 22:55:57.393   500   644 E ConnectivityService: Exception adding interface: java.lang.IllegalStateException: android.os.ServiceSpecificException: Machine is not on the network (code 64)
+12-15 22:55:57.634   500   644 E ConnectivityService: Exception in networkAddRouteParcel for non-gateway: android.os.ServiceSpecificException: Machine is not on the network (code 64)
+12-15 22:55:57.634   500   644 E ConnectivityService: Exception in networkAddRouteParcel for gateway: android.os.ServiceSpecificException: Machine is not on the network (code 64)
+12-15 22:56:04.323  1778  1778 W ContextImpl: Calling a method in the system process without a qualified user: android.app.ContextImpl.startService:1669 android.content.ContextWrapper.startService:720 android.content.ContextWrapper.startService:720 com.android.emulator.multidisplay.MultiDisplayServiceReceiver.onReceive:33 android.app.ActivityThread.handleReceiver:4032 
+12-15 22:56:05.570   500  2899 I BootReceiver: Checking for fsck errors
+12-15 22:56:08.418   500   799 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-15 22:56:08.418   500   799 D PackageManager: Clear ephemeral installer activity
+12-15 22:56:08.418   500  1691 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-15 22:56:08.418   500  1691 D PackageManager: Clear ephemeral installer activity
+12-15 22:56:08.418   500  1693 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-15 22:56:08.418   500  1693 D PackageManager: Clear ephemeral installer activity
+12-15 22:56:08.418   500  1691 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-15 22:56:08.418   500  1691 D PackageManager: Clear ephemeral installer activity
+12-15 22:56:08.418   500  1693 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-15 22:56:08.418   500  1693 D PackageManager: Clear ephemeral installer activity
+12-15 22:56:08.418   500  1691 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-15 22:56:08.418   500  1691 D PackageManager: Clear ephemeral installer activity
+12-15 22:56:08.418   500  1693 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-15 22:56:08.418   500  1693 D PackageManager: Clear ephemeral installer activity
+12-15 22:56:10.181   500   541 I ActivityManager: Start proc 3418:com.android.nfc/1027 for broadcast {com.android.nfc/com.android.nfc.NfcBootCompletedReceiver}
+12-15 22:56:10.298   500   557 I ActivityManager: Killing 3418:com.android.nfc/1027 (adj 905): change com.android.nfc
+12-15 22:57:45.834   500  2183 W ActivityManager: android.os.DeadObjectException
+12-15 22:58:34.403   291  5812 E android.hardware.audio.service.ranchu: pcmRead:188 pcm_read failed with cannot prepare channel: Device or resource busy (-16)
+12-15 22:58:34.403   291  5812 E android.hardware.audio.service.ranchu: device/generic/goldfish/audio/talsa.cpp:pcmRead:189 failure: false
 === did the panel answer the app?
-=== open the server list (the panel's answer is visible here)
-tapping (351, 1411) for 'Single location'''
-[367,94][714,140]        TextView         clickable=false text='VPN not connected' desc=''
-[186,161][894,207]       TextView         clickable=false text='Start a VPN connection for safer browsing' desc=''
-[410,1201][670,1247]     TextView         clickable=false text='Tap to connect' desc=''
-[240,1333][417,1382]     TextView         clickable=false text='Unknown' desc=''
-[240,1391][462,1431]     TextView         clickable=false text='Single location' desc=''
-[84,1700][251,1746]      TextView         clickable=false text='SolarVPN' desc=''
-[450,1700][631,1746]     TextView         clickable=false text='Multinode' desc=''
-[836,1700][987,1746]     TextView         clickable=false text='Settings' desc=''
--- 8 labelled nodes
-=== try to connect (unlabelled connect button centre + consent dialogs)
+=== open the server list (tap the location card)
+[21,89][147,215]         FrameLayout      clickable=true  text='' desc='Go to Discover'
+[189,89][901,215]        EditText         clickable=true  text='n' desc=''
+[922,89][1048,215]       ImageView        clickable=true  text='' desc='Clear'
+[21,236][1059,368]       RelativeLayout   clickable=true  text='' desc='Search nfl League.'
+[189,249][265,306]       TextView         clickable=false text='NFL' desc=''
+[189,306][293,349]       TextView         clickable=false text='League' desc=''
+[922,236][1048,368]      ImageView        clickable=true  text='' desc='Show predictions for nfl'
+[21,368][1059,505]       RelativeLayout   clickable=true  text='' desc='Search nfl standings.'
+[189,408][431,465]       TextView         clickable=false text='nfl standings' desc=''
+[922,368][1048,505]      ImageView        clickable=true  text='' desc='Show predictions for nfl standings'
+[21,505][1059,642]       RelativeLayout   clickable=true  text='' desc='Search nba League.'
+[189,523][272,580]       TextView         clickable=false text='NBA' desc=''
+[189,580][293,623]       TextView         clickable=false text='League' desc=''
+[922,505][1048,642]      ImageView        clickable=true  text='' desc='Show predictions for nba'
+[21,642][1059,779]       RelativeLayout   clickable=true  text='' desc='Search news.'
+[189,682][288,739]       TextView         clickable=false text='news' desc=''
+[922,642][1048,779]      ImageView        clickable=true  text='' desc='Show predictions for news'
+[21,800][228,1053]       RelativeLayout   clickable=true  text='' desc='Open Phone.'
+[21,821][228,1032]       TextView         clickable=false text='Phone' desc=''
+[228,800][435,1053]      RelativeLayout   clickable=true  text='' desc='Open Contacts.'
+[228,821][435,1032]      TextView         clickable=false text='Contacts' desc=''
+[435,800][642,1053]      RelativeLayout   clickable=true  text='' desc='Open Settings.'
+[435,821][642,1032]      TextView         clickable=false text='Settings' desc=''
+[642,800][849,1053]      RelativeLayout   clickable=true  text='' desc='Open Calendar.'
+[642,821][849,1032]      TextView         clickable=false text='Calendar' desc=''
+[849,800][1056,1053]     RelativeLayout   clickable=true  text='' desc='Open Maps.'
+[849,821][1056,1032]     TextView         clickable=false text='Maps' desc=''
+-- 27 labelled nodes
+=== pick the first location row
+[0,357][139,462]         TextView         clickable=true  text='ALL' desc=''
+[139,357][309,462]       TextView         clickable=true  text='NEWS' desc=''
+[309,357][500,462]       TextView         clickable=true  text='VIDEOS' desc=''
+[500,357][699,462]       TextView         clickable=true  text='IMAGES' desc=''
+[699,357][884,462]       TextView         clickable=true  text='BOOKS' desc=''
+[884,357][1080,462]      TextView         clickable=true  text='SHOPPING' desc=''
+[417,63][669,200]        View             clickable=true  text='' desc='Go to Discover'
+[912,63][1059,189]       FrameLayout      clickable=true  text='' desc='Sign in'
+[21,231][147,357]        FrameLayout      clickable=true  text='' desc='Go to Discover'
+[189,231][901,357]       EditText         clickable=true  text='news' desc=''
+[922,231][1048,357]      ImageView        clickable=true  text='' desc='Voice Search'
+[32,1647][235,1794]      Button           clickable=true  text='' desc='Discover'
+[67,1737][199,1777]      TextView         clickable=false text='Discover' desc=''
+[235,1647][438,1794]     Button           clickable=true  text='' desc='Updates'
+[273,1737][399,1777]     TextView         clickable=false text='Updates' desc=''
+[438,1647][641,1794]     Button           clickable=true  text='' desc='Search'
+[488,1737][591,1777]     TextView         clickable=false text='Search' desc=''
+[641,1647][844,1794]     Button           clickable=true  text='' desc='Collections'
+[658,1737][827,1777]     TextView         clickable=false text='Collections' desc=''
+[844,1647][1048,1794]    Button           clickable=true  text='' desc='More'
+[907,1737][984,1777]     TextView         clickable=false text='More' desc=''
+-- 21 labelled nodes
+=== try to connect (connect button centre + consent dialogs)
 no match; screen had:
-[367,94][714,140]        TextView         clickable=false text='VPN not connected' desc=''
-[186,161][894,207]       TextView         clickable=false text='Start a VPN connection for safer browsing' desc=''
-[410,1201][670,1247]     TextView         clickable=false text='Tap to connect' desc=''
-[240,1333][417,1382]     TextView         clickable=false text='Unknown' desc=''
-[240,1391][462,1431]     TextView         clickable=false text='Single location' desc=''
-[84,1700][251,1746]      TextView         clickable=false text='SolarVPN' desc=''
-[450,1700][631,1746]     TextView         clickable=false text='Multinode' desc=''
-[836,1700][987,1746]     TextView         clickable=false text='Settings' desc=''
--- 8 labelled nodes
+[0,357][139,462]         TextView         clickable=true  text='ALL' desc=''
+[139,357][309,462]       TextView         clickable=true  text='NEWS' desc=''
+[309,357][500,462]       TextView         clickable=true  text='VIDEOS' desc=''
+[500,357][699,462]       TextView         clickable=true  text='IMAGES' desc=''
+[699,357][884,462]       TextView         clickable=true  text='BOOKS' desc=''
+[884,357][1080,462]      TextView         clickable=true  text='SHOPPING' desc=''
+[417,63][669,200]        View             clickable=true  text='' desc='Go to Discover'
+[912,63][1059,189]       FrameLayout      clickable=true  text='' desc='Sign in'
+[0,63][1080,1649]        WebView          clickable=false text='news - Google Search' desc=''
+[0,0][0,0]               View             clickable=true  text='' desc='Skip to main content'
+[23,63][364,35]          TextView         clickable=false text='Skip to main content' desc=''
+[34,547][1048,710]       View             clickable=true  text='' desc='Google News news.google.com'
+[34,636][1048,710]       View             clickable=false text='Google News' desc=''
+[34,550][1048,605]       View             clickable=false text='news.google.com' desc=''
+[34,728][1048,835]       View             clickable=false text='Read full articles, watch videos, browse thousands of titles and more on the "Home page" topic with Google News.' desc=''
+[34,927][1048,1155]      View             clickable=true  text='' desc='Fox News - Breaking News Updates | Latest News Headlines | Photos ... www.foxnews.com'
+[34,1016][1048,1155]     View             clickable=false text='Fox News - Breaking News Updates | Latest News Headlines | Photos ...' desc=''
+[34,930][1048,985]       View             clickable=false text='www.foxnews.com' desc=''
+[34,1176][1048,1333]     View             clickable=false text='1 hour ago · Breaking News, Latest News and Current News from FOXNews.com. Breaking news and video. Latest Current News: U.S., World, Entertainment, Health, Business,\xa0...' desc=''
+[34,1425][1048,1649]     View             clickable=true  text='' desc='ABC News - Breaking News, Latest News and Videos abcnews.com'
+[34,1514][1048,1649]     View             clickable=false text='ABC News - Breaking News, Latest News and Videos' desc=''
+[34,1428][1048,1483]     View             clickable=false text='abcnews.com' desc=''
+[34,1674][1048,1649]     View             clickable=false text='1 hour ago · Your trusted source for breaking news, analysis, exclusive interviews, headlines, and videos at ABCNews.com.' desc=''
+[0,0][0,0]               View             clickable=true  text='' desc='NBC News - Breaking Headlines and Video Reports on World, U.S. and ... www.nbcnews.com'
+[0,0][0,0]               View             clickable=false text='NBC News - Breaking Headlines and Video Reports on World, U.S. and ...' desc=''
+[0,0][0,0]               View             clickable=false text='www.nbcnews.com' desc=''
+[0,0][0,0]               View             clickable=false text='52 minutes ago · Go to NBCNews.com for breaking news, videos, and the latest top stories in world news, business, politics, health and pop culture.' desc=''
+[0,0][0,0]               View             clickable=true  text='' desc='CNN: Breaking News, Latest News and Videos www.cnn.com'
+[0,0][0,0]               View             clickable=false text='CNN: Breaking News, Latest News and Videos' desc=''
+[0,0][0,0]               View             clickable=false text='www.cnn.com' desc=''
+[0,0][0,0]               View             clickable=false text='View the latest news and breaking news today for U.S., world, weather, entertainment, politics and health at CNN.com.' desc=''
+[0,0][0,0]               View             clickable=true  text='' desc='U.S. and World News Headlines : NPR www.npr.org › sections › news'
+[0,0][0,0]               View             clickable=false text='U.S. and World News Headlines : NPR' desc=''
+[0,0][0,0]               View             clickable=false text='www.npr.org › sections › news' desc=''
+[0,0][0,0]               View             clickable=false text='7 minutes ago · Breaking news, top national and world stories, politics, business and culture from NPR. Catch up on demand with NPR News Now, Up First and Consider This.' desc=''
+[0,0][0,0]               View             clickable=true  text='' desc='CBS News | Breaking News, Top Stories & Exclusive Coverage www.cbsnews.com'
+[0,0][0,0]               View             clickable=false text='CBS News | Breaking News, Top Stories & Exclusive Coverage' desc=''
+[0,0][0,0]               View             clickable=false text='www.cbsnews.com' desc=''
+[0,0][0,0]               View             clickable=false text="8 hours ago · Stay informed on today's latest breaking news and exclusive scoops from CBS News. Follow current events in the U.S. and around the world,\xa0..." desc=''
+[0,0][0,0]               View             clickable=false text='Images' desc=''
+[0,0][0,0]               View             clickable=true  text='' desc='View all'
+[0,0][0,0]               TextView         clickable=false text='View all' desc=''
+[0,0][0,0]               View             clickable=true  text='' desc='Fox News - Breaking News Updates | Latest News Headlines ...'
+[0,0][0,0]               Image            clickable=false text='Fox News - Breaking News Updates | Latest News Headlines ...' desc=''
+[0,0][0,0]               View             clickable=true  text='' desc='U.S. News | Latest National News, Videos & Photos - ABC News'
+[0,0][0,0]               Image            clickable=false text='U.S. News | Latest National News, Videos & Photos - ABC News' desc=''
+[0,0][0,0]               View             clickable=true  text='' desc='NPR - Breaking News, Analysis, Music, Arts & Podcasts : NPR'
+[0,0][0,0]               Image            clickable=false text='NPR - Breaking News, Analysis, Music, Arts & Podcasts : NPR' desc=''
+[0,0][0,0]               View             clickable=true  text='' desc='The Washington Post - Breaking news and latest headlines ...'
+[0,0][0,0]               Image            clickable=false text='The Washington Post - Breaking news and latest headlines ...' desc=''
+[0,0][0,0]               View             clickable=true  text='' desc="World news: Latest news, breaking news, today's news stories ..."
+[0,0][0,0]               Image            clickable=false text="World news: Latest news, breaking news, today's news stories ..." desc=''
+[0,0][0,0]               View             clickable=true  text='' desc='NBC News - Breaking Headlines and Video Reports on World ...'
+[0,0][0,0]               Image            clickable=false text='NBC News - Breaking Headlines and Video Reports on World ...' desc=''
+[0,0][0,0]               View             clickable=true  text='' desc='View all'
+[0,0][0,0]               View             clickable=false text='View all' desc=''
+[0,0][0,0]               View             clickable=true  text='' desc='Yahoo News: Latest and Breaking News, Headlines, Live Updates, and More www.yahoo.com › news'
+[0,0][0,0]               View             clickable=false text='Yahoo News: Latest and Breaking News, Headlines, Live Updates, and More' desc=''
+[0,0][0,0]               View             clickable=false text='www.yahoo.com › news' desc=''
+[0,0][0,0]               View             clickable=false text='29 minutes ago · The latest news and headlines from Yahoo News. Get breaking news stories and in-depth coverage with videos and photos.' desc=''
+[0,0][0,0]               View             clickable=false text='People also search for' desc=''
+[0,0][0,0]               View             clickable=true  text='' desc='Local news'
+[0,0][0,0]               View             clickable=false text='Local news' desc=''
+[0,0][0,0]               View             clickable=true  text='' desc='News MSN'
+[0,0][0,0]               View             clickable=false text='News MSN' desc=''
+[0,0][0,0]               View             clickable=true  text='' desc='News NYT'
+[0,0][0,0]               View             clickable=false text='News NYT' desc=''
+[0,0][0,0]               View             clickable=true  text='' desc='News breaking'
+[0,0][0,0]               View             clickable=false text='News breaking' desc=''
+[0,0][0,0]               View             clickable=true  text='' desc='News Yahoo'
+[0,0][0,0]               View             clickable=false text='News Yahoo' desc=''
+[0,0][0,0]               View             clickable=true  text='' desc='News Trump'
+[0,0][0,0]               View             clickable=false text='News Trump' desc=''
+[0,0][0,0]               View             clickable=true  text='' desc='BBC Home | Breaking News, World News, US News, Sports, Business ... www.bbc.com'
+[0,0][0,0]               View             clickable=false text='BBC Home | Breaking News, World News, US News, Sports, Business ...' desc=''
+[0,0][0,0]               View             clickable=false text='www.bbc.com' desc=''
+[0,0][0,0]               View             clickable=false text='3 hours ago · Visit BBC for trusted reporting on the latest world and US news, sports, business, climate, innovation, culture and much more.' desc=''
+[0,0][0,0]               View             clickable=false text='People also search for' desc=''
+[0,0][0,0]               View             clickable=true  text='' desc='News war'
+[0,0][0,0]               View             clickable=false text='News war' desc=''
+[0,0][0,0]               View             clickable=true  text='' desc='News today in the world'
+[0,0][0,0]               View             clickable=false text='News today in the world' desc=''
+[0,0][0,0]               View             clickable=true  text='' desc='Breaking News headlines today'
+[0,0][0,0]               View             clickable=false text='Breaking News headlines today' desc=''
+[0,0][0,0]               View             clickable=true  text='' desc='Next page'
+[0,0][0,0]               TextView         clickable=false text='Next >' desc=''
+[0,0][0,0]               View             clickable=false text='Washington DC (Hagerstown MD), Virginia' desc=''
+[0,0][0,0]               TextView         clickable=false text='From your IP address' desc=''
+[0,0][0,0]               TextView         clickable=false text='\xa0-\xa0' desc=''
+[0,0][0,0]               View             clickable=true  text='' desc='Learn more about this location'
+[0,0][0,0]               TextView         clickable=false text='Learn more' desc=''
+[0,0][0,0]               View             clickable=true  text='' desc='Settings'
+[0,0][0,0]               TextView         clickable=false text='Settings' desc=''
+[0,0][0,0]               View             clickable=true  text='' desc='Privacy'
+[0,0][0,0]               TextView         clickable=false text='Privacy' desc=''
+[0,0][0,0]               View             clickable=true  text='' desc='Terms'
+[0,0][0,0]               TextView         clickable=false text='Terms' desc=''
+[0,0][0,0]               TextView         clickable=false text='Search Modes' desc=''
+[21,231][147,357]        FrameLayout      clickable=true  text='' desc='Go to Discover'
+[189,231][901,357]       EditText         clickable=true  text='news' desc=''
+[922,231][1048,357]      ImageView        clickable=true  text='' desc='Voice Search'
+[32,1647][235,1794]      Button           clickable=true  text='' desc='Discover'
+[67,1737][199,1777]      TextView         clickable=false text='Discover' desc=''
+[235,1647][438,1794]     Button           clickable=true  text='' desc='Updates'
+[273,1737][399,1777]     TextView         clickable=false text='Updates' desc=''
+[438,1647][641,1794]     Button           clickable=true  text='' desc='Search'
+[488,1737][591,1777]     TextView         clickable=false text='Search' desc=''
+[641,1647][844,1794]     Button           clickable=true  text='' desc='Collections'
+[658,1737][827,1777]     TextView         clickable=false text='Collections' desc=''
+[844,1647][1048,1794]    Button           clickable=true  text='' desc='More'
+[907,1737][984,1777]     TextView         clickable=false text='More' desc=''
+-- 111 labelled nodes
 === screen 5 (after connect)
-[367,94][714,140]        TextView         clickable=false text='VPN not connected' desc=''
-[186,161][894,207]       TextView         clickable=false text='Start a VPN connection for safer browsing' desc=''
-[410,1201][670,1247]     TextView         clickable=false text='Tap to connect' desc=''
-[240,1333][417,1382]     TextView         clickable=false text='Unknown' desc=''
-[240,1391][462,1431]     TextView         clickable=false text='Single location' desc=''
-[84,1700][251,1746]      TextView         clickable=false text='SolarVPN' desc=''
-[450,1700][631,1746]     TextView         clickable=false text='Multinode' desc=''
-[836,1700][987,1746]     TextView         clickable=false text='Settings' desc=''
--- 8 labelled nodes
+[0,357][139,462]         TextView         clickable=true  text='ALL' desc=''
+[139,357][309,462]       TextView         clickable=true  text='NEWS' desc=''
+[309,357][500,462]       TextView         clickable=true  text='VIDEOS' desc=''
+[500,357][699,462]       TextView         clickable=true  text='IMAGES' desc=''
+[699,357][884,462]       TextView         clickable=true  text='BOOKS' desc=''
+[884,357][1080,462]      TextView         clickable=true  text='SHOPPING' desc=''
+[417,63][669,200]        View             clickable=true  text='' desc='Go to Discover'
+[912,63][1059,189]       FrameLayout      clickable=true  text='' desc='Sign in'
+[0,63][1080,1649]        WebView          clickable=false text='news - Google Search' desc=''
+[0,0][0,0]               View             clickable=true  text='' desc='Skip to main content'
+[23,63][364,35]          TextView         clickable=false text='Skip to main content' desc=''
+[34,547][1048,710]       View             clickable=true  text='' desc='Google News news.google.com'
+[34,636][1048,710]       View             clickable=false text='Google News' desc=''
+[34,550][1048,605]       View             clickable=false text='news.google.com' desc=''
+[34,728][1048,835]       View             clickable=false text='Read full articles, watch videos, browse thousands of titles and more on the "Home page" topic with Google News.' desc=''
+[34,927][1048,1155]      View             clickable=true  text='' desc='Fox News - Breaking News Updates | Latest News Headlines | Photos ... www.foxnews.com'
+[34,1016][1048,1155]     View             clickable=false text='Fox News - Breaking News Updates | Latest News Headlines | Photos ...' desc=''
+[34,930][1048,985]       View             clickable=false text='www.foxnews.com' desc=''
+[34,1176][1048,1333]     View             clickable=false text='1 hour ago · Breaking News, Latest News and Current News from FOXNews.com. Breaking news and video. Latest Current News: U.S., World, Entertainment, Health, Business,\xa0...' desc=''
+[34,1425][1048,1649]     View             clickable=true  text='' desc='ABC News - Breaking News, Latest News and Videos abcnews.com'
+[34,1514][1048,1649]     View             clickable=false text='ABC News - Breaking News, Latest News and Videos' desc=''
+[34,1428][1048,1483]     View             clickable=false text='abcnews.com' desc=''
+[34,1674][1048,1649]     View             clickable=false text='1 hour ago · Your trusted source for breaking news, analysis, exclusive interviews, headlines, and videos at ABCNews.com.' desc=''
+[0,0][0,0]               View             clickable=true  text='' desc='NBC News - Breaking Headlines and Video Reports on World, U.S. and ... www.nbcnews.com'
+[0,0][0,0]               View             clickable=false text='NBC News - Breaking Headlines and Video Reports on World, U.S. and ...' desc=''
+[0,0][0,0]               View             clickable=false text='www.nbcnews.com' desc=''
+[0,0][0,0]               View             clickable=false text='52 minutes ago · Go to NBCNews.com for breaking news, videos, and the latest top stories in world news, business, politics, health and pop culture.' desc=''
+[0,0][0,0]               View             clickable=true  text='' desc='CNN: Breaking News, Latest News and Videos www.cnn.com'
+[0,0][0,0]               View             clickable=false text='CNN: Breaking News, Latest News and Videos' desc=''
+[0,0][0,0]               View             clickable=false text='www.cnn.com' desc=''
+[0,0][0,0]               View             clickable=false text='View the latest news and breaking news today for U.S., world, weather, entertainment, politics and health at CNN.com.' desc=''
+[0,0][0,0]               View             clickable=true  text='' desc='U.S. and World News Headlines : NPR www.npr.org › sections › news'
+[0,0][0,0]               View             clickable=false text='U.S. and World News Headlines : NPR' desc=''
+[0,0][0,0]               View             clickable=false text='www.npr.org › sections › news' desc=''
+[0,0][0,0]               View             clickable=false text='7 minutes ago · Breaking news, top national and world stories, politics, business and culture from NPR. Catch up on demand with NPR News Now, Up First and Consider This.' desc=''
+[0,0][0,0]               View             clickable=true  text='' desc='CBS News | Breaking News, Top Stories & Exclusive Coverage www.cbsnews.com'
+[0,0][0,0]               View             clickable=false text='CBS News | Breaking News, Top Stories & Exclusive Coverage' desc=''
+[0,0][0,0]               View             clickable=false text='www.cbsnews.com' desc=''
+[0,0][0,0]               View             clickable=false text="8 hours ago · Stay informed on today's latest breaking news and exclusive scoops from CBS News. Follow current events in the U.S. and around the world,\xa0..." desc=''
+[0,0][0,0]               View             clickable=false text='Images' desc=''
+[0,0][0,0]               View             clickable=true  text='' desc='View all'
+[0,0][0,0]               TextView         clickable=false text='View all' desc=''
+[0,0][0,0]               View             clickable=true  text='' desc='Fox News - Breaking News Updates | Latest News Headlines ...'
+[0,0][0,0]               Image            clickable=false text='Fox News - Breaking News Updates | Latest News Headlines ...' desc=''
+[0,0][0,0]               View             clickable=true  text='' desc='U.S. News | Latest National News, Videos & Photos - ABC News'
+[0,0][0,0]               Image            clickable=false text='U.S. News | Latest National News, Videos & Photos - ABC News' desc=''
+[0,0][0,0]               View             clickable=true  text='' desc='NPR - Breaking News, Analysis, Music, Arts & Podcasts : NPR'
+[0,0][0,0]               Image            clickable=false text='NPR - Breaking News, Analysis, Music, Arts & Podcasts : NPR' desc=''
+[0,0][0,0]               View             clickable=true  text='' desc='The Washington Post - Breaking news and latest headlines ...'
+[0,0][0,0]               Image            clickable=false text='The Washington Post - Breaking news and latest headlines ...' desc=''
+[0,0][0,0]               View             clickable=true  text='' desc="World news: Latest news, breaking news, today's news stories ..."
+[0,0][0,0]               Image            clickable=false text="World news: Latest news, breaking news, today's news stories ..." desc=''
+[0,0][0,0]               View             clickable=true  text='' desc='NBC News - Breaking Headlines and Video Reports on World ...'
+[0,0][0,0]               Image            clickable=false text='NBC News - Breaking Headlines and Video Reports on World ...' desc=''
+[0,0][0,0]               View             clickable=true  text='' desc='View all'
+[0,0][0,0]               View             clickable=false text='View all' desc=''
+[0,0][0,0]               View             clickable=true  text='' desc='Yahoo News: Latest and Breaking News, Headlines, Live Updates, and More www.yahoo.com › news'
+[0,0][0,0]               View             clickable=false text='Yahoo News: Latest and Breaking News, Headlines, Live Updates, and More' desc=''
+[0,0][0,0]               View             clickable=false text='www.yahoo.com › news' desc=''
+[0,0][0,0]               View             clickable=false text='29 minutes ago · The latest news and headlines from Yahoo News. Get breaking news stories and in-depth coverage with videos and photos.' desc=''
+[0,0][0,0]               View             clickable=false text='People also search for' desc=''
+[0,0][0,0]               View             clickable=true  text='' desc='Local news'
+[0,0][0,0]               View             clickable=false text='Local news' desc=''
+[0,0][0,0]               View             clickable=true  text='' desc='News MSN'
+[0,0][0,0]               View             clickable=false text='News MSN' desc=''
+[0,0][0,0]               View             clickable=true  text='' desc='News NYT'
+[0,0][0,0]               View             clickable=false text='News NYT' desc=''
+[0,0][0,0]               View             clickable=true  text='' desc='News breaking'
+[0,0][0,0]               View             clickable=false text='News breaking' desc=''
+[0,0][0,0]               View             clickable=true  text='' desc='News Yahoo'
+[0,0][0,0]               View             clickable=false text='News Yahoo' desc=''
+[0,0][0,0]               View             clickable=true  text='' desc='News Trump'
+[0,0][0,0]               View             clickable=false text='News Trump' desc=''
+[0,0][0,0]               View             clickable=true  text='' desc='BBC Home | Breaking News, World News, US News, Sports, Business ... www.bbc.com'
+[0,0][0,0]               View             clickable=false text='BBC Home | Breaking News, World News, US News, Sports, Business ...' desc=''
+[0,0][0,0]               View             clickable=false text='www.bbc.com' desc=''
+[0,0][0,0]               View             clickable=false text='3 hours ago · Visit BBC for trusted reporting on the latest world and US news, sports, business, climate, innovation, culture and much more.' desc=''
+[0,0][0,0]               View             clickable=false text='People also search for' desc=''
+[0,0][0,0]               View             clickable=true  text='' desc='News war'
+[0,0][0,0]               View             clickable=false text='News war' desc=''
+[0,0][0,0]               View             clickable=true  text='' desc='News today in the world'
+[0,0][0,0]               View             clickable=false text='News today in the world' desc=''
+[0,0][0,0]               View             clickable=true  text='' desc='Breaking News headlines today'
+[0,0][0,0]               View             clickable=false text='Breaking News headlines today' desc=''
+[0,0][0,0]               View             clickable=true  text='' desc='Next page'
+[0,0][0,0]               TextView         clickable=false text='Next >' desc=''
+[0,0][0,0]               View             clickable=false text='Washington DC (Hagerstown MD), Virginia' desc=''
+[0,0][0,0]               TextView         clickable=false text='From your IP address' desc=''
+[0,0][0,0]               TextView         clickable=false text='\xa0-\xa0' desc=''
+[0,0][0,0]               View             clickable=true  text='' desc='Learn more about this location'
+[0,0][0,0]               TextView         clickable=false text='Learn more' desc=''
+[0,0][0,0]               View             clickable=true  text='' desc='Settings'
+[0,0][0,0]               TextView         clickable=false text='Settings' desc=''
+[0,0][0,0]               View             clickable=true  text='' desc='Privacy'
+[0,0][0,0]               TextView         clickable=false text='Privacy' desc=''
+[0,0][0,0]               View             clickable=true  text='' desc='Terms'
+[0,0][0,0]               TextView         clickable=false text='Terms' desc=''
+[0,0][0,0]               TextView         clickable=false text='Search Modes' desc=''
+[21,231][147,357]        FrameLayout      clickable=true  text='' desc='Go to Discover'
+[189,231][901,357]       EditText         clickable=true  text='news' desc=''
+[922,231][1048,357]      ImageView        clickable=true  text='' desc='Voice Search'
+[32,1647][235,1794]      Button           clickable=true  text='' desc='Discover'
+[67,1737][199,1777]      TextView         clickable=false text='Discover' desc=''
+[235,1647][438,1794]     Button           clickable=true  text='' desc='Updates'
+[273,1737][399,1777]     TextView         clickable=false text='Updates' desc=''
+[438,1647][641,1794]     Button           clickable=true  text='' desc='Search'
+[488,1737][591,1777]     TextView         clickable=false text='Search' desc=''
+[641,1647][844,1794]     Button           clickable=true  text='' desc='Collections'
+[658,1737][827,1777]     TextView         clickable=false text='Collections' desc=''
+[844,1647][1048,1794]    Button           clickable=true  text='' desc='More'
+[907,1737][984,1777]     TextView         clickable=false text='More' desc=''
+-- 111 labelled nodes
 === vpn state
-  NetworkAgentInfo{ ni{[type: WIFI[], state: CONNECTED/CONNECTED, reason: (unspecified), extra: , failover: false, available: true, roaming: false]}  network{100}  nethandle{432902426637}  lp{{InterfaceName: wlan0 LinkAddresses: [ fe80::31fd:c416:a369:5da/64,10.0.2.16/24,fec0::d141:6fbb:ea5f:e4e7/64,fec0::45e1:1190:d677:edec/64 ] DnsAddresses: [ /10.0.2.3 ] Domains: null MTU: 0 ServerAddress: /10.0.2.2 TcpBufferSizes: 524288,1048576,2097152,262144,524288,1048576 Routes: [ fe80::/64 -> :: wlan0 mtu 0,::/0 -> fe80::2 wlan0 mtu 0,fec0::/64 -> :: wlan0 mtu 0,10.0.2.0/24 -> 0.0.0.0 wlan0 mtu 0,0.0.0.0/0 -> 10.0.2.2 wlan0 mtu 0 ]}}  nc{[ Transports: WIFI Capabilities: NOT_METERED&INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VPN&VALIDATED&NOT_ROAMING&FOREGROUND&NOT_CONGESTED&NOT_SUSPENDED LinkUpBandwidth>=37000Kbps LinkDnBandwidth>=37000Kbps SignalStrength: -50 OwnerUid: 1000 SSID: "AndroidWifi" RequestorUid: -1 RequestorPackageName: null]}  Score{60}  everValidated{true}  lastValidated{true}  created{true} lingering{false} explicitlySelected{false} acceptUnvalidated{false} everCaptivePortalDetected{false} lastCaptivePortalDetected{false} partialConnectivity{false} acceptPartialConnectivity{false} clat{mBaseIface: null, mIface: null, mState: IDLE} }
+  NetworkAgentInfo{ ni{[type: MOBILE[LTE], state: CONNECTED/CONNECTED, reason: (unspecified), extra: epc.tmobile.com, failover: false, available: true, roaming: false]}  network{100}  nethandle{432902426637}  lp{{InterfaceName: eth0 LinkAddresses: [ fe80::5054:ff:fe12:3456/64,10.0.2.15/24,fec0::5054:ff:fe12:3456/64 ] DnsAddresses: [ /10.0.2.3 ] Domains: null MTU: 1500 TcpBufferSizes: 524288,1048576,2097152,262144,524288,1048576 Routes: [ ::/0 -> fe80::2 eth0 mtu 1500,0.0.0.0/0 -> 10.0.2.2 eth0 mtu 1500,fe80::/64 -> :: eth0 mtu 0,10.0.2.0/24 -> 0.0.0.0 eth0 mtu 0,fec0::/64 -> :: eth0 mtu 0 ]}}  nc{[ Transports: CELLULAR Capabilities: MMS&SUPL&DUN&FOTA&IMS&CBS&INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VPN&VALIDATED&NOT_ROAMING&NOT_CONGESTED&NOT_SUSPENDED LinkUpBandwidth>=15000Kbps LinkDnBandwidth>=30000Kbps Specifier: <TelephonyNetworkSpecifier [mSubId = 1]> RequestorUid: -1 RequestorPackageName: null]}  Score{50}  everValidated{true}  lastValidated{true}  created{true} lingering{false} explicitlySelected{false} acceptUnvalidated{false} everCaptivePortalDetected{false} lastCaptivePortalDetected{false} partialConnectivity{false} acceptPartialConnectivity{false} clat{mBaseIface: null, mIface: null, mState: IDLE} }
+      NetworkRequest [ BACKGROUND_REQUEST id=2, [ Transports: CELLULAR Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VPN AdministratorUids: [] RequestorUid: 1000 RequestorPackageName: android] ]
+      NetworkRequest [ LISTEN id=7, [ Transports: CELLULAR Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VPN Uid: 1000 AdministratorUids: [] RequestorUid: 1000 RequestorPackageName: android] ]
+  NetworkAgentInfo{ ni{[type: WIFI[], state: CONNECTED/CONNECTED, reason: (unspecified), extra: , failover: false, available: true, roaming: false]}  network{101}  nethandle{437197393933}  lp{{InterfaceName: wlan0 LinkAddresses: [ fe80::8fb:ab38:2d68:a19d/64,10.0.2.16/24,fec0::986d:6b56:537a:35f9/64,fec0::9574:8b50:1489:a086/64 ] DnsAddresses: [ /10.0.2.3 ] Domains: null MTU: 0 ServerAddress: /10.0.2.2 TcpBufferSizes: 524288,1048576,2097152,262144,524288,1048576 Routes: [ fe80::/64 -> :: wlan0 mtu 0,::/0 -> fe80::2 wlan0 mtu 0,fec0::/64 -> :: wlan0 mtu 0,10.0.2.0/24 -> 0.0.0.0 wlan0 mtu 0,0.0.0.0/0 -> 10.0.2.2 wlan0 mtu 0 ]}}  nc{[ Transports: WIFI Capabilities: NOT_METERED&INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VPN&VALIDATED&NOT_ROAMING&FOREGROUND&NOT_CONGESTED&NOT_SUSPENDED LinkUpBandwidth>=37000Kbps LinkDnBandwidth>=37000Kbps SignalStrength: -50 OwnerUid: 1000 SSID: "AndroidWifi" RequestorUid: -1 RequestorPackageName: null]}  Score{60}  everValidated{true}  lastValidated{true}  created{true} lingering{false} explicitlySelected{false} acceptUnvalidated{false} everCaptivePortalDetected{false} lastCaptivePortalDetected{false} partialConnectivity{false} acceptPartialConnectivity{false} clat{mBaseIface: null, mIface: null, mState: IDLE} }
       NetworkRequest [ REQUEST id=1, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VPN AdministratorUids: [] RequestorUid: 1000 RequestorPackageName: android] ]
       NetworkRequest [ LISTEN id=5, [ Capabilities: NOT_RESTRICTED&TRUSTED&NOT_VPN&FOREGROUND Uid: 1000 AdministratorUids: [] RequestorUid: 1000 RequestorPackageName: android] ]
-      NetworkRequest [ LISTEN id=6, [ Capabilities: NOT_RESTRICTED&TRUSTED&NOT_VPN Uid: 1000 AdministratorUids: [] RequestorUid: 1000 RequestorPackageName: android] ]
+      NetworkRequest [ LISTEN id=6, [ Capabilities: NOT_RESTRICTED&TRUSTED&NOT_VPN&FOREGROUND Uid: 1000 AdministratorUids: [] RequestorUid: 1000 RequestorPackageName: android] ]
       NetworkRequest [ LISTEN id=11, [ Transports: WIFI Capabilities: NOT_RESTRICTED&TRUSTED&NOT_VPN Uid: 1073 AdministratorUids: [] RequestorUid: 1073 RequestorPackageName: com.google.android.networkstack] ]
       NetworkRequest [ LISTEN id=12, [ Transports: WIFI Capabilities: NOT_VPN AdministratorUids: [] RequestorUid: 10157 RequestorPackageName: com.android.systemui] ]
       NetworkRequest [ REQUEST id=15, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VPN AdministratorUids: [] RequestorUid: 1073 RequestorPackageName: com.google.android.networkstack] ]
-      NetworkRequest [ LISTEN id=17, [ Transports: WIFI Capabilities: INTERNET&TRUSTED&NOT_VPN Uid: 1001 AdministratorUids: [] RequestorUid: 1001 RequestorPackageName: com.android.phone] ]
-      NetworkRequest [ TRACK_DEFAULT id=32, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED Uid: 10167 AdministratorUids: [] RequestorUid: 10167 RequestorPackageName: com.solarvpn.client.android] ]
-      NetworkRequest [ TRACK_DEFAULT id=41, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED Uid: 10167 AdministratorUids: [] RequestorUid: 10167 RequestorPackageName: com.solarvpn.client.android] ]
+grep: write error: Broken pipe
 0:	from all lookup local 
 10000:	from all fwmark 0xc0000/0xd0000 lookup 99 
 10500:	from all iif lo oif dummy0 uidrange 0-0 lookup 1002 
@@ -320,224 +492,129 @@ no match; screen had:
 10500:	from all iif lo oif eth0 uidrange 0-0 lookup 1014 
 13000:	from all fwmark 0x10063/0x1ffff iif lo lookup 97 
 === logcat after connect
-12-15 22:23:46.841  2996  3135 W RcsClientLib: Unexpected error when trying to unbind com.google.android.ims.rcsservice.locationsharing.ILocationSharing: Service not registered: aeed@ae4bff
-12-15 22:23:46.842  2996  3135 W RcsClientLib: Unexpected error when trying to unbind com.google.android.ims.rcsservice.ims.IImsConnectionTracker: Service not registered: aeed@a6ea815
-12-15 22:23:46.842  2996  3135 W RcsClientLib: Unexpected error when trying to unbind com.google.android.ims.rcsservice.profile.IRcsProfile: Service not registered: aeed@3a5a91b
-12-15 22:23:46.842  2996  3135 W RcsClientLib: Unexpected error when trying to unbind com.google.android.ims.rcsservice.businessinfo.IBusinessInfo: Service not registered: aeed@39eb091
-12-15 22:23:46.842  2996  3135 W RcsClientLib: Unexpected error when trying to unbind com.google.android.rcs.client.messaging.IMessaging: Service not registered: aeed@3ebbbf7
-12-15 22:23:46.843  2996  3135 W RcsClientLib: Unexpected error when trying to unbind com.google.android.ims.rcsservice.transportcontrol.ITransportControl: Service not registered: aeed@eecc4cd
-12-15 22:23:47.983  1370  4091 I ChromeSync: [Persistence,AffiliationManager] One of affiliation or grouping data for android://Wm2CROlZg3ktzk4cQp7vgeLqwGQtQBnpl_woD3nDxSRzwcJfItYadCulZJKzsnP2jo-SnucllX7Gq3jq9QLqnw==@com.solarvpn.client.android/ was not found. Marking affiliation data as stale...
-12-15 22:23:48.579  1370  3109 I FontsContentProvider: Query [Google Sans:500] resolved to {Google Sans, wdth 100.0, wght 500, ital 0.0, bestEffort false}
-12-15 22:23:48.594  1370  3109 I FontsContentProvider: Fetch {Google Sans, wdth 100.0, wght 500, ital 0.0, bestEffort false} end status Status{statusCode=SUCCESS, resolution=null}
-12-15 22:23:48.685  1370  2192 I FontsContentProvider: Query [Google Sans] resolved to {Google Sans, wdth 100.0, wght 400, ital 0.0, bestEffort false}
-12-15 22:23:48.686  1370  2192 I FontsContentProvider: Fetch {Google Sans, wdth 100.0, wght 400, ital 0.0, bestEffort false} end status Status{statusCode=SUCCESS, resolution=null}
-12-15 22:23:50.689  1861  1861 E GelStubAppWatcher: Error: unable to setComponentEnabledSetting.
-12-15 22:23:54.689  1861  2141 W CorpusConfigHelper: 	at android.util.JsonReader.syntaxError(JsonReader.java:1162)
-12-15 22:23:55.801  1144  2201 E angh    : Phenotype API error. Event # caox@cdcf951, EventCode: 5 [CONTEXT service_id=51 ]
-12-15 22:23:55.823  1144  2199 E angh    : Phenotype API error. Event # caox@cdcf951, EventCode: 5 [CONTEXT service_id=51 ]
-12-15 22:23:55.825  1144  2199 E angh    : Phenotype API error. Event # caox@cdcf951, EventCode: 5 [CONTEXT service_id=51 ]
-12-15 22:23:55.864  1144  2199 E angh    : Phenotype API error. Event # caox@cdcf951, EventCode: 5 [CONTEXT service_id=51 ]
-12-15 22:23:55.901  1144  2199 E angh    : Phenotype API error. Event # caox@cdcf951, EventCode: 5 [CONTEXT service_id=51 ]
-12-15 22:23:56.879  1861  2162 W CorpusConfigHelper: 	at android.util.JsonReader.syntaxError(JsonReader.java:1162)
-12-15 22:23:57.378  1861  2162 W CorpusConfigHelper: 	at android.util.JsonReader.syntaxError(JsonReader.java:1162)
-12-15 22:23:58.485  1144  5463 I PTCommittedOperation: Receive new configuration for com.google.android.client_error_logging
-12-15 22:23:58.664  1144  2199 E angh    : Phenotype API error. Event # caox@8005dc18, EventCode: 5 [CONTEXT service_id=51 ]
-12-15 22:23:59.793  1861  2163 W CorpusConfigHelper: 	at android.util.JsonReader.syntaxError(JsonReader.java:1162)
-12-15 22:24:00.491  1861  2141 W CorpusConfigHelper: 	at android.util.JsonReader.syntaxError(JsonReader.java:1162)
-12-15 22:24:01.268  1144  2201 E angh    : Phenotype API error. Event # caox@afde1d5d, EventCode: 5 [CONTEXT service_id=51 ]
-12-15 22:24:01.715  1861  2150 W CorpusConfigHelper: 	at android.util.JsonReader.syntaxError(JsonReader.java:1162)
-12-15 22:24:19.650  4204  4254 I TRuntime.CctTransportBackend: Making request to: https://firebaselogging-pa.googleapis.com/v1/firelog/legacy/batchlog
-12-15 22:24:21.994  4204  4254 I TRuntime.CctTransportBackend: Status Code: 200
-12-15 22:24:38.762  1370  4046 W ChimeraConfigurator: Error syncing flags: qiy: COMMIT_TIMEOUT
-12-15 22:24:51.278   283  1980 W resolv  : SSL_connect ssl error =5, mark 0xf0064: Connection refused
-12-15 22:25:13.949  6014  6014 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@ff39; boundsInParent: Rect(0, 0 - 1080, 1920); boundsInScreen: Rect(0, 0 - 1080, 1920); packageName: com.solarvpn.client.android; className: android.view.View; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; viewIdResName: com.solarvpn.client.android:id/layoutCoverBgConnected; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]
-12-15 22:25:13.950  6014  6014 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@16855; boundsInParent: Rect(0, 0 - 409, 409); boundsInScreen: Rect(135, 470 - 544, 879); packageName: com.solarvpn.client.android; className: android.widget.ImageView; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; viewIdResName: com.solarvpn.client.android:id/tipButtonConnect; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]
-12-15 22:25:13.951  6014  6014 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@13b49; boundsInParent: Rect(0, 0 - 1080, 0); boundsInScreen: Rect(0, 1920 - 1080, 1920); packageName: com.solarvpn.client.android; className: android.view.ViewGroup; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; viewIdResName: com.solarvpn.client.android:id/cdLayout; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]
-12-15 22:25:15.523  6031  6031 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@ff43; boundsInParent: Rect(0, 0 - 1080, 1920); boundsInScreen: Rect(0, 0 - 1080, 1920); packageName: com.solarvpn.client.android; className: android.view.View; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; viewIdResName: com.solarvpn.client.android:id/layoutCoverBgConnected; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]
-12-15 22:25:15.523  6031  6031 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@1685f; boundsInParent: Rect(0, 0 - 409, 409); boundsInScreen: Rect(135, 470 - 544, 879); packageName: com.solarvpn.client.android; className: android.widget.ImageView; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; viewIdResName: com.solarvpn.client.android:id/tipButtonConnect; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]
-12-15 22:25:15.524  6031  6031 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@13b53; boundsInParent: Rect(0, 0 - 1080, 0); boundsInScreen: Rect(0, 1920 - 1080, 1920); packageName: com.solarvpn.client.android; className: android.view.ViewGroup; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; viewIdResName: com.solarvpn.client.android:id/cdLayout; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]
-12-15 22:25:25.107  6048  6048 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@ff4b; boundsInParent: Rect(0, 0 - 1080, 1920); boundsInScreen: Rect(0, 0 - 1080, 1920); packageName: com.solarvpn.client.android; className: android.view.View; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; viewIdResName: com.solarvpn.client.android:id/layoutCoverBgConnected; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]
-12-15 22:25:25.107  6048  6048 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@16867; boundsInParent: Rect(0, 0 - 409, 409); boundsInScreen: Rect(135, 470 - 544, 879); packageName: com.solarvpn.client.android; className: android.widget.ImageView; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; viewIdResName: com.solarvpn.client.android:id/tipButtonConnect; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]
-12-15 22:25:25.108  6048  6048 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@13b5b; boundsInParent: Rect(0, 0 - 1080, 0); boundsInScreen: Rect(0, 1920 - 1080, 1920); packageName: com.solarvpn.client.android; className: android.view.ViewGroup; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; viewIdResName: com.solarvpn.client.android:id/cdLayout; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]
-12-15 22:25:26.681  6065  6065 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@ff55; boundsInParent: Rect(0, 0 - 1080, 1920); boundsInScreen: Rect(0, 0 - 1080, 1920); packageName: com.solarvpn.client.android; className: android.view.View; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; viewIdResName: com.solarvpn.client.android:id/layoutCoverBgConnected; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]
-12-15 22:25:26.681  6065  6065 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@16871; boundsInParent: Rect(0, 0 - 409, 409); boundsInScreen: Rect(135, 470 - 544, 879); packageName: com.solarvpn.client.android; className: android.widget.ImageView; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; viewIdResName: com.solarvpn.client.android:id/tipButtonConnect; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]
-12-15 22:25:26.682  6065  6065 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@13b65; boundsInParent: Rect(0, 0 - 1080, 0); boundsInScreen: Rect(0, 1920 - 1080, 1920); packageName: com.solarvpn.client.android; className: android.view.ViewGroup; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; viewIdResName: com.solarvpn.client.android:id/cdLayout; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]
-12-15 22:26:21.510  6103  6103 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@ff5b; boundsInParent: Rect(0, 0 - 1080, 1920); boundsInScreen: Rect(0, 0 - 1080, 1920); packageName: com.solarvpn.client.android; className: android.view.View; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; viewIdResName: com.solarvpn.client.android:id/layoutCoverBgConnected; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]
-12-15 22:26:21.510  6103  6103 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@16877; boundsInParent: Rect(0, 0 - 409, 409); boundsInScreen: Rect(135, 470 - 544, 879); packageName: com.solarvpn.client.android; className: android.widget.ImageView; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; viewIdResName: com.solarvpn.client.android:id/tipButtonConnect; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]
-12-15 22:26:21.511  6103  6103 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@13b6b; boundsInParent: Rect(0, 0 - 1080, 0); boundsInScreen: Rect(0, 1920 - 1080, 1920); packageName: com.solarvpn.client.android; className: android.view.ViewGroup; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; viewIdResName: com.solarvpn.client.android:id/cdLayout; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]
-12-15 22:26:23.206  6126  6126 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@ff68; boundsInParent: Rect(0, 0 - 1080, 1920); boundsInScreen: Rect(0, 0 - 1080, 1920); packageName: com.solarvpn.client.android; className: android.view.View; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; viewIdResName: com.solarvpn.client.android:id/layoutCoverBgConnected; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]
-12-15 22:26:23.206  6126  6126 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@16884; boundsInParent: Rect(0, 0 - 409, 409); boundsInScreen: Rect(135, 470 - 544, 879); packageName: com.solarvpn.client.android; className: android.widget.ImageView; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; viewIdResName: com.solarvpn.client.android:id/tipButtonConnect; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]
-12-15 22:26:23.207  6126  6126 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@13b78; boundsInParent: Rect(0, 0 - 1080, 0); boundsInScreen: Rect(0, 1920 - 1080, 1920); packageName: com.solarvpn.client.android; className: android.view.ViewGroup; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; viewIdResName: com.solarvpn.client.android:id/cdLayout; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]
-12-15 22:26:37.505  6166  6166 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@ff6d; boundsInParent: Rect(0, 0 - 1080, 1920); boundsInScreen: Rect(0, 0 - 1080, 1920); packageName: com.solarvpn.client.android; className: android.view.View; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; viewIdResName: com.solarvpn.client.android:id/layoutCoverBgConnected; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]
-12-15 22:26:37.505  6166  6166 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@16889; boundsInParent: Rect(0, 0 - 409, 409); boundsInScreen: Rect(135, 470 - 544, 879); packageName: com.solarvpn.client.android; className: android.widget.ImageView; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; viewIdResName: com.solarvpn.client.android:id/tipButtonConnect; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]
-12-15 22:26:37.506  6166  6166 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@16c4a; boundsInParent: Rect(0, 0 - 525, 326); boundsInScreen: Rect(476, 1430 - 1001, 1756); packageName: com.solarvpn.client.android; className: android.widget.ImageView; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; viewIdResName: com.solarvpn.client.android:id/tipCardLocation; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]
-12-15 22:26:37.506  6166  6166 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@13b7d; boundsInParent: Rect(0, 0 - 1080, 0); boundsInScreen: Rect(0, 1920 - 1080, 1920); packageName: com.solarvpn.client.android; className: android.view.ViewGroup; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; viewIdResName: com.solarvpn.client.android:id/cdLayout; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]
-12-15 22:26:51.280  6211  6211 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@ff78; boundsInParent: Rect(0, 0 - 1080, 1920); boundsInScreen: Rect(0, 0 - 1080, 1920); packageName: com.solarvpn.client.android; className: android.view.View; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; viewIdResName: com.solarvpn.client.android:id/layoutCoverBgConnected; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]
-12-15 22:26:51.280  6211  6211 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@16894; boundsInParent: Rect(0, 0 - 409, 409); boundsInScreen: Rect(135, 470 - 544, 879); packageName: com.solarvpn.client.android; className: android.widget.ImageView; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; viewIdResName: com.solarvpn.client.android:id/tipButtonConnect; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]
-12-15 22:26:51.281  6211  6211 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@16c55; boundsInParent: Rect(0, 0 - 525, 326); boundsInScreen: Rect(476, 1430 - 1001, 1756); packageName: com.solarvpn.client.android; className: android.widget.ImageView; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; viewIdResName: com.solarvpn.client.android:id/tipCardLocation; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]
-12-15 22:26:51.281  6211  6211 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@13b88; boundsInParent: Rect(0, 0 - 1080, 0); boundsInScreen: Rect(0, 1920 - 1080, 1920); packageName: com.solarvpn.client.android; className: android.view.ViewGroup; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; viewIdResName: com.solarvpn.client.android:id/cdLayout; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]
-12-15 22:27:18.067  6238  6238 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@ff80; boundsInParent: Rect(0, 0 - 1080, 1920); boundsInScreen: Rect(0, 0 - 1080, 1920); packageName: com.solarvpn.client.android; className: android.view.View; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; viewIdResName: com.solarvpn.client.android:id/layoutCoverBgConnected; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]
-12-15 22:27:18.067  6238  6238 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@1689c; boundsInParent: Rect(0, 0 - 409, 409); boundsInScreen: Rect(135, 470 - 544, 879); packageName: com.solarvpn.client.android; className: android.widget.ImageView; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; viewIdResName: com.solarvpn.client.android:id/tipButtonConnect; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]
-12-15 22:27:18.068  6238  6238 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@16c5d; boundsInParent: Rect(0, 0 - 525, 326); boundsInScreen: Rect(476, 1430 - 1001, 1756); packageName: com.solarvpn.client.android; className: android.widget.ImageView; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; viewIdResName: com.solarvpn.client.android:id/tipCardLocation; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]
-12-15 22:27:18.068  6238  6238 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@13b90; boundsInParent: Rect(0, 0 - 1080, 0); boundsInScreen: Rect(0, 1920 - 1080, 1920); packageName: com.solarvpn.client.android; className: android.view.ViewGroup; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; viewIdResName: com.solarvpn.client.android:id/cdLayout; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]
+12-15 22:56:05.570   500  2899 I BootReceiver: Checking for fsck errors
+12-15 22:56:05.988   500   541 I ActivityManager: Start proc 2907:com.google.android.apps.docs/u0a139 for content provider {com.google.android.apps.docs/com.google.android.apps.docs.storagebackend.StorageBackendContentProvider}
 === app storage
-restarting adbd as root
-/data/data/com.solarvpn.client.android:
-cache
-code_cache
-databases
-files
-shared_prefs
-
-/data/data/com.solarvpn.client.android/cache:
-solarvpn.db.lck
-
-/data/data/com.solarvpn.client.android/code_cache:
-
-/data/data/com.solarvpn.client.android/databases:
-com.google.android.datatransport.events
-com.google.android.datatransport.events-journal
-google_app_measurement_local.db
-google_app_measurement_local.db-journal
-solarvpn.db
-solarvpn.db-shm
-solarvpn.db-wal
-
-/data/data/com.solarvpn.client.android/files:
-PersistedInstallation.W0RFRkFVTFRd+MTo4NDMwNDgxMjQxNDg6YW5kcm9pZDo1Zjg4MzY4YzJmMmE1N2FmNjhlOGEx.json
-datastore
-generatefid.lock
-profileinstaller_profileWrittenFor_lastUpdateTime.dat
-
-/data/data/com.solarvpn.client.android/files/datastore:
-firebase_session_Y29tLnNvbGFydnBuLmNsaWVudC5hbmRyb2lk_data.preferences_pb
-firebase_session_Y29tLnNvbGFydnBuLmNsaWVudC5hbmRyb2lk_settings.preferences_pb
-
-/data/data/com.solarvpn.client.android/shared_prefs:
-FirebaseHeartBeatW0RFRkFVTFRd+MTo4NDMwNDgxMjQxNDg6YW5kcm9pZDo1Zjg4MzY4YzJmMmE1N2FmNjhlOGEx.xml
-com.google.android.gms.measurement.prefs.xml
-com.google.firebase.crashlytics.xml
-secret_shared_prefs.xml
 === dump the room db (the panel's server list lands here)
 === wg material in app storage
 === full logcat tail
-12-15 22:27:17.006  6238  6238 I AndroidRuntime: Leaving lock profiling enabled
-12-15 22:27:17.006  6238  6238 E libc    : Access denied finding property "persist.device_config.runtime_native_boot.enable_generational_cc"
-12-15 22:27:17.007  6238  6238 I app_process: Core platform API reporting enabled, enforcing=false
-12-15 22:27:17.004  6238  6238 W app_process: type=1400 audit(0.0:133): avc: denied { read } for name="u:object_r:device_config_runtime_native_boot_prop:s0" dev="tmpfs" ino=554 scontext=u:r:shell:s0 tcontext=u:object_r:device_config_runtime_native_boot_prop:s0 tclass=file permissive=0
-12-15 22:27:17.004  6238  6238 I chatty  : uid=2000(shell) app_process identical 2 lines
-12-15 22:27:17.004  6238  6238 W app_process: type=1400 audit(0.0:136): avc: denied { read } for name="u:object_r:device_config_runtime_native_boot_prop:s0" dev="tmpfs" ino=554 scontext=u:r:shell:s0 tcontext=u:object_r:device_config_runtime_native_boot_prop:s0 tclass=file permissive=0
-12-15 22:27:17.044  6238  6238 D app_process: Time zone APEX ICU file found: /apex/com.android.tzdata/etc/icu/icu_tzdata.dat
-12-15 22:27:17.044  6238  6238 D app_process: I18n APEX ICU file found: /apex/com.android.i18n/etc/icu/icudt66l.dat
-12-15 22:27:17.047  6238  6238 W app_process: Unexpected CPU variant for X86 using defaults: x86_64
-12-15 22:27:17.047  6238  6238 I app_process: The ClassLoaderContext is a special shared library.
-12-15 22:27:17.047  6238  6238 I app_process: The ClassLoaderContext is a special shared library.
-12-15 22:27:17.055  6238  6238 W app_process: JNI RegisterNativeMethods: attempt to register 0 native methods for android.media.AudioAttributes
-12-15 22:27:17.057  6238  6238 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
-12-15 22:27:17.063  6238  6252 V UiAutomation: Init UiAutomation@65541e4[id=11, flags=0]
-12-15 22:27:18.067  6238  6238 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@ff80; boundsInParent: Rect(0, 0 - 1080, 1920); boundsInScreen: Rect(0, 0 - 1080, 1920); packageName: com.solarvpn.client.android; className: android.view.View; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; viewIdResName: com.solarvpn.client.android:id/layoutCoverBgConnected; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]
-12-15 22:27:18.067  6238  6238 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@1689c; boundsInParent: Rect(0, 0 - 409, 409); boundsInScreen: Rect(135, 470 - 544, 879); packageName: com.solarvpn.client.android; className: android.widget.ImageView; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; viewIdResName: com.solarvpn.client.android:id/tipButtonConnect; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]
-12-15 22:27:18.068  6238  6238 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@16c5d; boundsInParent: Rect(0, 0 - 525, 326); boundsInScreen: Rect(476, 1430 - 1001, 1756); packageName: com.solarvpn.client.android; className: android.widget.ImageView; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; viewIdResName: com.solarvpn.client.android:id/tipCardLocation; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]
-12-15 22:27:18.068  6238  6238 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@13b90; boundsInParent: Rect(0, 0 - 1080, 0); boundsInScreen: Rect(0, 1920 - 1080, 1920); packageName: com.solarvpn.client.android; className: android.view.ViewGroup; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; viewIdResName: com.solarvpn.client.android:id/cdLayout; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]
-12-15 22:27:18.068  6238  6238 W AccessibilityNodeInfoDumper: Fetch time: 2ms
-12-15 22:27:18.069   498  3551 W WindowManager: removeWindowToken: Attempted to remove non-existing token: android.os.Binder@eed3c71
-12-15 22:27:18.069  6238  6252 V UiAutomation: Init UiAutomation@65541e4[id=-1, flags=0]
-12-15 22:27:18.072  6238  6238 D AndroidRuntime: Shutting down VM
-12-15 22:27:18.524  6258  6258 W ip      : type=1400 audit(0.0:137): avc: denied { search } for name="net" dev="dm-5" ino=8204 scontext=u:r:shell:s0 tcontext=u:object_r:net_data_file:s0 tclass=dir permissive=0
-12-15 22:27:18.773     0     0 D logd    : logdr: UID=2000 GID=2000 PID=6260 n tail=0 logMask=99 pid=0 start=0ns timeout=0ns
-12-15 22:27:18.524  6258  6258 W ip      : type=1400 audit(0.0:138): avc: denied { search } for name="net" dev="dm-5" ino=8204 scontext=u:r:shell:s0 tcontext=u:object_r:net_data_file:s0 tclass=dir permissive=0
-12-15 22:27:18.606   397  6263 I adbd    : adbd restarting as root
-12-15 22:27:18.608   498  1402 W AdbDebuggingManager: Read failed with count -1
-12-15 22:27:18.608  2553  2553 E abb     : Failed to read message: protocol fault (couldn't read status length): Success: Success
-12-15 22:27:18.609  1579  1593 E FuseDaemon: failed to connect to jdwp control socket: Connection refused
-12-15 22:27:18.609  1144  1163 E .gms.persisten: failed to connect to jdwp control socket: Connection refused
-12-15 22:27:18.609  5966  5976 E viders.calenda: failed to connect to jdwp control socket: Connection refused
-12-15 22:27:18.609  1414  1424 E id.ext.service: failed to connect to jdwp control socket: Connection refused
-12-15 22:27:18.609  1484  1508 E .android.diale: failed to connect to jdwp control socket: Connection refused
-12-15 22:27:18.609  1029  1044 E m.android.phon: failed to connect to jdwp control socket: Connection refused
-12-15 22:27:18.609   690   707 E droid.bluetoot: failed to connect to jdwp control socket: Connection refused
-12-15 22:27:18.609   955   969 E rkstack.proces: failed to connect to jdwp control socket: Connection refused
-12-15 22:27:18.609  1396  1435 E putmethod.lati: failed to connect to jdwp control socket: Connection refused
-12-15 22:27:18.609   700   736 E ndroid.systemu: failed to connect to jdwp control socket: Connection refused
-12-15 22:27:18.609   999  1012 E com.android.se: failed to connect to jdwp control socket: Connection refused
-12-15 22:27:18.609  1667  1680 E .ims.rcsservic: failed to connect to jdwp control socket: Connection refused
-12-15 22:27:18.610   498   506 E system_server: failed to connect to jdwp control socket: Connection refused
-12-15 22:27:18.610   715   727 E ssioncontrolle: failed to connect to jdwp control socket: Connection refused
-12-15 22:27:18.610   921   942 E s.nexuslaunche: failed to connect to jdwp control socket: Connection refused
-12-15 22:27:18.611  5879  5897 E .apps.wallpape: failed to connect to jdwp control socket: Connection refused
-12-15 22:27:18.611  5569  5579 E oid.setupwizar: failed to connect to jdwp control socket: Connection refused
-12-15 22:27:18.611  5740  5750 E d.process.acor: failed to connect to jdwp control socket: Connection refused
-12-15 22:27:18.611  2269  2293 E id.partnersetu: failed to connect to jdwp control socket: Connection refused
-12-15 22:27:18.611  1734  1749 E ocess.gservice: failed to connect to jdwp control socket: Connection refused
-12-15 22:27:18.611  1370  1384 E gle.android.gm: failed to connect to jdwp control socket: Connection refused
-12-15 22:27:18.611  5766  5776 E apters.contact: failed to connect to jdwp control socket: Connection refused
-12-15 22:27:18.611  5622  5632 E s.youtube.musi: failed to connect to jdwp control socket: Connection refused
-12-15 22:27:18.611  1822  1837 E e.process.gapp: failed to connect to jdwp control socket: Connection refused
-12-15 22:27:18.611  1688  1698 E or.multidispla: failed to connect to jdwp control socket: Connection refused
-12-15 22:27:18.611  1793  1806 E d.process.medi: failed to connect to jdwp control socket: Connection refused
-12-15 22:27:18.611  4204  4223 E .client.androi: failed to connect to jdwp control socket: Connection refused
-12-15 22:27:18.611  4330  4340 E ogle.android.g: failed to connect to jdwp control socket: Connection refused
-12-15 22:27:18.611  2745  2762 E id.gms.unstabl: failed to connect to jdwp control socket: Connection refused
-12-15 22:27:18.612  5211  5221 E oid.apps.photo: failed to connect to jdwp control socket: Connection refused
-12-15 22:27:18.612  1606  1618 E hbox:interacto: failed to connect to jdwp control socket: Connection refused
-12-15 22:27:18.612  1861  1920 E earchbox:searc: failed to connect to jdwp control socket: Connection refused
-12-15 22:27:18.612  2996  3012 E .apps.messagin: failed to connect to jdwp control socket: Connection refused
-12-15 22:27:18.612  2872  2888 E gle.android.im: failed to connect to jdwp control socket: Connection refused
-12-15 22:27:18.840     0     0 I         : abb (2553) used greatest stack depth: 10584 bytes left
-12-15 22:27:18.844     0     0 I init    : Service 'adbd' (pid 397) exited with status 1
-12-15 22:27:18.846     0     0 I init    : Sending signal 9 to service 'adbd' (pid 397) process group...
-12-15 22:27:18.849     0     0 I libprocessgroup: Successfully killed process cgroup uid 0 pid 397 in 0ms
-12-15 22:27:18.851     0     0 I init    : Untracked pid 2553 exited with status 0
-12-15 22:27:18.853     0     0 I init    : starting service 'adbd'...
-12-15 22:27:18.854     0     0 I init    : Created socket '/dev/socket/adbd', mode 660, user 1000, group 1000
-12-15 22:27:18.638  6264  6264 I adbd    : Setup mdns on port= 5555
-12-15 22:27:18.638  6264  6265 I adbd    : Waiting for persist.adb.tls_server.enable=1
-12-15 22:27:18.639  6264  6264 I adbd    : adbd listening on tcp:5555
-12-15 22:27:18.639  6264  6264 I adbd    : adbd listening on vsock:5555
-12-15 22:27:18.639  6264  6267 I adbd    : adbd mDNS service _adb._tcp registered: 1
-12-15 22:27:19.109  6264  6270 I adbd    : jdwp connection from 1144
-12-15 22:27:19.109  6264  6270 I adbd    : jdwp connection from 1579
-12-15 22:27:19.109  6264  6270 I adbd    : jdwp connection from 1414
-12-15 22:27:19.109  6264  6270 I adbd    : jdwp connection from 1029
-12-15 22:27:19.109  6264  6270 I adbd    : jdwp connection from 690
-12-15 22:27:19.109  6264  6270 I adbd    : jdwp connection from 955
-12-15 22:27:19.109  6264  6270 I adbd    : jdwp connection from 700
-12-15 22:27:19.109  6264  6270 I adbd    : jdwp connection from 999
-12-15 22:27:19.110  6264  6270 I adbd    : jdwp connection from 1667
-12-15 22:27:19.110  6264  6270 I adbd    : jdwp connection from 498
-12-15 22:27:19.111  6264  6270 I adbd    : jdwp connection from 921
-12-15 22:27:19.111  6264  6270 I adbd    : jdwp connection from 1688
-12-15 22:27:19.112  6264  6270 I adbd    : jdwp connection from 4204
-12-15 22:27:19.112  6264  6270 I adbd    : jdwp connection from 1606
-12-15 22:27:19.118  6264  6270 I adbd    : jdwp connection from 2996
-12-15 22:27:19.118  6264  6270 I adbd    : jdwp connection from 5211
-12-15 22:27:19.118  6264  6270 I adbd    : jdwp connection from 2872
-12-15 22:27:19.147  6264  6270 I adbd    : jdwp connection from 5966
-12-15 22:27:19.147  6264  6270 I adbd    : jdwp connection from 1484
-12-15 22:27:19.147  6264  6270 I adbd    : jdwp connection from 1396
-12-15 22:27:19.147  6264  6270 I adbd    : jdwp connection from 715
-12-15 22:27:19.147  6264  6270 I adbd    : jdwp connection from 5879
-12-15 22:27:19.148  6264  6270 I adbd    : jdwp connection from 5569
-12-15 22:27:19.148  6264  6270 I adbd    : jdwp connection from 5740
-12-15 22:27:19.148  6264  6270 I adbd    : jdwp connection from 2269
-12-15 22:27:19.148  6264  6270 I adbd    : jdwp connection from 1734
-12-15 22:27:19.148  6264  6270 I adbd    : jdwp connection from 1370
-12-15 22:27:19.148  6264  6270 I adbd    : jdwp connection from 5766
-12-15 22:27:19.148  6264  6270 I adbd    : jdwp connection from 5622
-12-15 22:27:19.148  6264  6270 I adbd    : jdwp connection from 1822
-12-15 22:27:19.148  6264  6270 I adbd    : jdwp connection from 1793
-12-15 22:27:19.148  6264  6270 I adbd    : jdwp connection from 4330
-12-15 22:27:19.152  6264  6270 I adbd    : jdwp connection from 1861
-12-15 22:27:19.152  6264  6270 I adbd    : jdwp connection from 2745
-12-15 22:27:19.609  6264  6266 I adbd    : adbd_auth: received a new framework connection
-12-15 22:27:19.609  6264  6266 I adbd    : adbd_auth: received new framework fd 51 (current = -1)
-12-15 22:27:19.864  6264  6271 I adbd    : host-15: read thread spawning
-12-15 22:27:19.864  6264  6272 I adbd    : host-15: write thread spawning
-12-15 22:27:19.864  6264  6264 I adbd    : host-15: already offline
-12-15 22:27:19.864  6264  6264 I adbd    : authentication not required
-12-15 22:27:24.018   162   162 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device manifest.
-12-15 22:27:24.018  6283  6283 I Gralloc4: mapper 4.x is not supported
-12-15 22:27:24.022  6283  6283 D HostConnection: createUnique: call
-12-15 22:27:24.024  6283  6283 D HostConnection: HostConnection::get() New Host Connection established 0x7ca5da4593d0, tid 6283
-12-15 22:27:24.036  6283  6283 D HostConnection: HostComposition ext ANDROID_EMU_CHECKSUM_HELPER_v1 ANDROID_EMU_native_sync_v2 ANDROID_EMU_dma_v1 ANDROID_EMU_direct_mem ANDROID_EMU_host_composition_v1 ANDROID_EMU_host_composition_v2 ANDROID_EMU_vulkan ANDROID_EMU_deferred_vulkan_commands ANDROID_EMU_vulkan_null_optional_strings ANDROID_EMU_vulkan_create_resources_with_requirements ANDROID_EMU_YUV_Cache ANDROID_EMU_vulkan_ignored_handles ANDROID_EMU_has_shared_slots_host_memory_allocator ANDROID_EMU_vulkan_free_memory_sync ANDROID_EMU_vulkan_shader_float16_int8 ANDROID_EMU_vulkan_async_queue_submit ANDROID_EMU_sync_buffer_data ANDROID_EMU_vulkan_async_qsri ANDROID_EMU_read_color_buffer_dma ANDROID_EMU_hwc_color_transform ANDROID_EMU_hwc_display_power_mode GL_OES_EGL_image_external_essl3 GL_OES_vertex_array_object GL_KHR_texture_compression_astc_ldr ANDROID_EMU_host_side_tracing ANDROID_EMU_gles_max_version_3_0 
-12-15 22:27:24.436     0     0 D logd    : logdr: UID=0 GID=0 PID=6285 n tail=0 logMask=99 pid=0 start=0ns timeout=0ns
+12-15 22:59:48.357   291  6280 E android.hardware.audio.service.ranchu: device/generic/goldfish/audio/talsa.cpp:pcmRead:189 failure: false
+12-15 22:59:48.357   291  6280 E android.hardware.audio.service.ranchu: pcmRead:188 pcm_read failed with cannot prepare channel: Device or resource busy (-16)
+12-15 22:59:48.357   291  6280 E android.hardware.audio.service.ranchu: device/generic/goldfish/audio/talsa.cpp:pcmRead:189 failure: false
+12-15 22:59:48.357   291  6280 E android.hardware.audio.service.ranchu: pcmRead:188 pcm_read failed with cannot prepare channel: Device or resource busy (-16)
+12-15 22:59:48.357   291  6280 E android.hardware.audio.service.ranchu: device/generic/goldfish/audio/talsa.cpp:pcmRead:189 failure: false
+12-15 22:59:48.357   291  6280 E android.hardware.audio.service.ranchu: pcmRead:188 pcm_read failed with cannot prepare channel: Device or resource busy (-16)
+12-15 22:59:48.357   291  6280 E android.hardware.audio.service.ranchu: device/generic/goldfish/audio/talsa.cpp:pcmRead:189 failure: false
+12-15 22:59:48.357   291  6280 E android.hardware.audio.service.ranchu: pcmRead:188 pcm_read failed with cannot prepare channel: Device or resource busy (-16)
+12-15 22:59:48.357   291  6280 E android.hardware.audio.service.ranchu: device/generic/goldfish/audio/talsa.cpp:pcmRead:189 failure: false
+12-15 22:59:48.357   291  6280 E android.hardware.audio.service.ranchu: pcmRead:188 pcm_read failed with cannot prepare channel: Device or resource busy (-16)
+12-15 22:59:48.357   291  6280 E android.hardware.audio.service.ranchu: device/generic/goldfish/audio/talsa.cpp:pcmRead:189 failure: false
+12-15 22:59:48.357   291  6280 E android.hardware.audio.service.ranchu: pcmRead:188 pcm_read failed with cannot prepare channel: Device or resource busy (-16)
+12-15 22:59:48.357   291  6280 E android.hardware.audio.service.ranchu: device/generic/goldfish/audio/talsa.cpp:pcmRead:189 failure: false
+12-15 22:59:48.357   291  6280 E android.hardware.audio.service.ranchu: pcmRead:188 pcm_read failed with cannot prepare channel: Device or resource busy (-16)
+12-15 22:59:48.357   291  6280 E android.hardware.audio.service.ranchu: device/generic/goldfish/audio/talsa.cpp:pcmRead:189 failure: false
+12-15 22:59:48.357   291  6280 E android.hardware.audio.service.ranchu: pcmRead:188 pcm_read failed with cannot prepare channel: Device or resource busy (-16)
+12-15 22:59:48.357   291  6280 E android.hardware.audio.service.ranchu: device/generic/goldfish/audio/talsa.cpp:pcmRead:189 failure: false
+12-15 22:59:48.357   291  6280 E android.hardware.audio.service.ranchu: pcmRead:188 pcm_read failed with cannot prepare channel: Device or resource busy (-16)
+12-15 22:59:48.357   291  6280 E android.hardware.audio.service.ranchu: device/generic/goldfish/audio/talsa.cpp:pcmRead:189 failure: false
+12-15 22:59:48.357   291  6280 E android.hardware.audio.service.ranchu: pcmRead:188 pcm_read failed with cannot prepare channel: Device or resource busy (-16)
+12-15 22:59:48.357   291  6280 E android.hardware.audio.service.ranchu: device/generic/goldfish/audio/talsa.cpp:pcmRead:189 failure: false
+12-15 22:59:48.357   291  6280 E android.hardware.audio.service.ranchu: pcmRead:188 pcm_read failed with cannot prepare channel: Device or resource busy (-16)
+12-15 22:59:48.357   291  6280 E android.hardware.audio.service.ranchu: device/generic/goldfish/audio/talsa.cpp:pcmRead:189 failure: false
+12-15 22:59:48.357   291  6280 E android.hardware.audio.service.ranchu: pcmRead:188 pcm_read failed with cannot prepare channel: Device or resource busy (-16)
+12-15 22:59:48.357   291  6280 E android.hardware.audio.service.ranchu: device/generic/goldfish/audio/talsa.cpp:pcmRead:189 failure: false
+12-15 22:59:48.357   291  6280 E android.hardware.audio.service.ranchu: pcmRead:188 pcm_read failed with cannot prepare channel: Device or resource busy (-16)
+12-15 22:59:48.357   291  6280 E android.hardware.audio.service.ranchu: device/generic/goldfish/audio/talsa.cpp:pcmRead:189 failure: false
+12-15 22:59:48.357   291  6280 E android.hardware.audio.service.ranchu: pcmRead:188 pcm_read failed with cannot prepare channel: Device or resource busy (-16)
+12-15 22:59:48.357   291  6280 E android.hardware.audio.service.ranchu: device/generic/goldfish/audio/talsa.cpp:pcmRead:189 failure: false
+12-15 22:59:48.357   291  6280 E android.hardware.audio.service.ranchu: pcmRead:188 pcm_read failed with cannot prepare channel: Device or resource busy (-16)
+12-15 22:59:48.357   291  6280 E android.hardware.audio.service.ranchu: device/generic/goldfish/audio/talsa.cpp:pcmRead:189 failure: false
+12-15 22:59:48.357   291  6280 E android.hardware.audio.service.ranchu: pcmRead:188 pcm_read failed with cannot prepare channel: Device or resource busy (-16)
+12-15 22:59:48.357   291  6280 E android.hardware.audio.service.ranchu: device/generic/goldfish/audio/talsa.cpp:pcmRead:189 failure: false
+12-15 22:59:48.357   291  6280 E android.hardware.audio.service.ranchu: pcmRead:188 pcm_read failed with cannot prepare channel: Device or resource busy (-16)
+12-15 22:59:48.357   291  6280 E android.hardware.audio.service.ranchu: device/generic/goldfish/audio/talsa.cpp:pcmRead:189 failure: false
+12-15 22:59:48.357   291  6280 E android.hardware.audio.service.ranchu: pcmRead:188 pcm_read failed with cannot prepare channel: Device or resource busy (-16)
+12-15 22:59:48.357   291  6280 E android.hardware.audio.service.ranchu: device/generic/goldfish/audio/talsa.cpp:pcmRead:189 failure: false
+12-15 22:59:48.357   291  6280 E android.hardware.audio.service.ranchu: pcmRead:188 pcm_read failed with cannot prepare channel: Device or resource busy (-16)
+12-15 22:59:48.357   291  6280 E android.hardware.audio.service.ranchu: device/generic/goldfish/audio/talsa.cpp:pcmRead:189 failure: false
+12-15 22:59:48.357   291  6280 E android.hardware.audio.service.ranchu: pcmRead:188 pcm_read failed with cannot prepare channel: Device or resource busy (-16)
+12-15 22:59:48.357   291  6280 E android.hardware.audio.service.ranchu: device/generic/goldfish/audio/talsa.cpp:pcmRead:189 failure: false
+12-15 22:59:48.357   291  6280 E android.hardware.audio.service.ranchu: pcmRead:188 pcm_read failed with cannot prepare channel: Device or resource busy (-16)
+12-15 22:59:48.357   291  6280 E android.hardware.audio.service.ranchu: device/generic/goldfish/audio/talsa.cpp:pcmRead:189 failure: false
+12-15 22:59:48.357   291  6280 E android.hardware.audio.service.ranchu: pcmRead:188 pcm_read failed with cannot prepare channel: Device or resource busy (-16)
+12-15 22:59:48.357   291  6280 E android.hardware.audio.service.ranchu: device/generic/goldfish/audio/talsa.cpp:pcmRead:189 failure: false
+12-15 22:59:48.357   291  6280 E android.hardware.audio.service.ranchu: pcmRead:188 pcm_read failed with cannot prepare channel: Device or resource busy (-16)
+12-15 22:59:48.357   291  6280 E android.hardware.audio.service.ranchu: device/generic/goldfish/audio/talsa.cpp:pcmRead:189 failure: false
+12-15 22:59:48.357   291  6280 E android.hardware.audio.service.ranchu: pcmRead:188 pcm_read failed with cannot prepare channel: Device or resource busy (-16)
+12-15 22:59:48.357   291  6280 E android.hardware.audio.service.ranchu: device/generic/goldfish/audio/talsa.cpp:pcmRead:189 failure: false
+12-15 22:59:48.357   291  6280 E android.hardware.audio.service.ranchu: pcmRead:188 pcm_read failed with cannot prepare channel: Device or resource busy (-16)
+12-15 22:59:48.357   291  6280 E android.hardware.audio.service.ranchu: device/generic/goldfish/audio/talsa.cpp:pcmRead:189 failure: false
+12-15 22:59:48.357   291  6280 E android.hardware.audio.service.ranchu: pcmRead:188 pcm_read failed with cannot prepare channel: Device or resource busy (-16)
+12-15 22:59:48.357   291  6280 E android.hardware.audio.service.ranchu: device/generic/goldfish/audio/talsa.cpp:pcmRead:189 failure: false
+12-15 22:59:48.357   291  6280 E android.hardware.audio.service.ranchu: pcmRead:188 pcm_read failed with cannot prepare channel: Device or resource busy (-16)
+12-15 22:59:48.357   291  6280 E android.hardware.audio.service.ranchu: device/generic/goldfish/audio/talsa.cpp:pcmRead:189 failure: false
+12-15 22:59:48.357   291  6280 E android.hardware.audio.service.ranchu: pcmRead:188 pcm_read failed with cannot prepare channel: Device or resource busy (-16)
+12-15 22:59:48.357   291  6280 E android.hardware.audio.service.ranchu: device/generic/goldfish/audio/talsa.cpp:pcmRead:189 failure: false
+12-15 22:59:48.357   291  6280 E android.hardware.audio.service.ranchu: pcmRead:188 pcm_read failed with cannot prepare channel: Device or resource busy (-16)
+12-15 22:59:48.357   291  6280 E android.hardware.audio.service.ranchu: device/generic/goldfish/audio/talsa.cpp:pcmRead:189 failure: false
+12-15 22:59:48.357   291  6280 E android.hardware.audio.service.ranchu: pcmRead:188 pcm_read failed with cannot prepare channel: Device or resource busy (-16)
+12-15 22:59:48.357   291  6280 E android.hardware.audio.service.ranchu: device/generic/goldfish/audio/talsa.cpp:pcmRead:189 failure: false
+12-15 22:59:48.357   291  6280 E android.hardware.audio.service.ranchu: pcmRead:188 pcm_read failed with cannot prepare channel: Device or resource busy (-16)
+12-15 22:59:48.357   291  6280 E android.hardware.audio.service.ranchu: device/generic/goldfish/audio/talsa.cpp:pcmRead:189 failure: false
+12-15 22:59:48.357   291  6280 E android.hardware.audio.service.ranchu: pcmRead:188 pcm_read failed with cannot prepare channel: Device or resource busy (-16)
+12-15 22:59:48.357   291  6280 E android.hardware.audio.service.ranchu: device/generic/goldfish/audio/talsa.cpp:pcmRead:189 failure: false
+12-15 22:59:48.357   291  6280 E android.hardware.audio.service.ranchu: pcmRead:188 pcm_read failed with cannot prepare channel: Device or resource busy (-16)
+12-15 22:59:48.357   291  6280 E android.hardware.audio.service.ranchu: device/generic/goldfish/audio/talsa.cpp:pcmRead:189 failure: false
+12-15 22:59:48.357   291  6280 E android.hardware.audio.service.ranchu: pcmRead:188 pcm_read failed with cannot prepare channel: Device or resource busy (-16)
+12-15 22:59:48.357   291  6280 E android.hardware.audio.service.ranchu: pcmRead:188 pcm_read failed with cannot prepare channel: Device or resource busy (-16)
+12-15 22:59:48.357   291  6280 E android.hardware.audio.service.ranchu: device/generic/goldfish/audio/talsa.cpp:pcmRead:189 failure: false
+12-15 22:59:48.357   291  6280 E android.hardware.audio.service.ranchu: pcmRead:188 pcm_read failed with cannot prepare channel: Device or resource busy (-16)
+12-15 22:59:48.357   291  6280 E android.hardware.audio.service.ranchu: device/generic/goldfish/audio/talsa.cpp:pcmRead:189 failure: false
+12-15 22:59:48.357   291  6280 E android.hardware.audio.service.ranchu: pcmRead:188 pcm_read failed with cannot prepare channel: Device or resource busy (-16)
+12-15 22:59:48.357   291  6280 E android.hardware.audio.service.ranchu: device/generic/goldfish/audio/talsa.cpp:pcmRead:189 failure: false
+12-15 22:59:48.357   291  6280 E android.hardware.audio.service.ranchu: pcmRead:188 pcm_read failed with cannot prepare channel: Device or resource busy (-16)
+12-15 22:59:48.357   291  6280 E android.hardware.audio.service.ranchu: device/generic/goldfish/audio/talsa.cpp:pcmRead:189 failure: false
+12-15 22:59:48.357   291  6280 E android.hardware.audio.service.ranchu: pcmRead:188 pcm_read failed with cannot prepare channel: Device or resource busy (-16)
+12-15 22:59:48.357   291  6280 E android.hardware.audio.service.ranchu: device/generic/goldfish/audio/talsa.cpp:pcmRead:189 failure: false
+12-15 22:59:48.357   291  6280 E android.hardware.audio.service.ranchu: pcmRead:188 pcm_read failed with cannot prepare channel: Device or resource busy (-16)
+12-15 22:59:48.357   291  6280 E android.hardware.audio.service.ranchu: device/generic/goldfish/audio/talsa.cpp:pcmRead:189 failure: false
+12-15 22:59:48.357   291  6280 E android.hardware.audio.service.ranchu: pcmRead:188 pcm_read failed with cannot prepare channel: Device or resource busy (-16)
+12-15 22:59:48.357   291  6280 E android.hardware.audio.service.ranchu: device/generic/goldfish/audio/talsa.cpp:pcmRead:189 failure: false
+12-15 22:59:48.357   291  6280 E android.hardware.audio.service.ranchu: pcmRead:188 pcm_read failed with cannot prepare channel: Device or resource busy (-16)
+12-15 22:59:48.357   291  6280 E android.hardware.audio.service.ranchu: device/generic/goldfish/audio/talsa.cpp:pcmRead:189 failure: false
+12-15 22:59:48.357   291  6280 E android.hardware.audio.service.ranchu: pcmRead:188 pcm_read failed with cannot prepare channel: Device or resource busy (-16)
+12-15 22:59:48.357   291  6280 E android.hardware.audio.service.ranchu: device/generic/goldfish/audio/talsa.cpp:pcmRead:189 failure: false
+12-15 22:59:48.357   291  6280 E android.hardware.audio.service.ranchu: pcmRead:188 pcm_read failed with cannot prepare channel: Device or resource busy (-16)
+12-15 22:59:48.357   291  6280 E android.hardware.audio.service.ranchu: device/generic/goldfish/audio/talsa.cpp:pcmRead:189 failure: false
+12-15 22:59:48.357   291  6280 E android.hardware.audio.service.ranchu: pcmRead:188 pcm_read failed with cannot prepare channel: Device or resource busy (-16)
+12-15 22:59:48.357   291  6280 E android.hardware.audio.service.ranchu: device/generic/goldfish/audio/talsa.cpp:pcmRead:189 failure: false
+12-15 22:59:48.357   291  6280 E android.hardware.audio.service.ranchu: pcmRead:188 pcm_read failed with cannot prepare channel: Device or resource busy (-16)
+12-15 22:59:48.357   291  6280 E android.hardware.audio.service.ranchu: device/generic/goldfish/audio/talsa.cpp:pcmRead:189 failure: false
+12-15 22:59:48.357   291  6280 E android.hardware.audio.service.ranchu: pcmRead:188 pcm_read failed with cannot prepare channel: Device or resource busy (-16)
+12-15 22:59:48.357   291  6280 E android.hardware.audio.service.ranchu: device/generic/goldfish/audio/talsa.cpp:pcmRead:189 failure: false
+12-15 22:59:48.357   291  6280 E android.hardware.audio.service.ranchu: pcmRead:188 pcm_read failed with cannot prepare channel: Device or resource busy (-16)
+12-15 22:59:48.357   291  6280 E android.hardware.audio.service.ranchu: device/generic/goldfish/audio/talsa.cpp:pcmRead:189 failure: false
+12-15 22:59:48.357   291  6280 E android.hardware.audio.service.ranchu: pcmRead:188 pcm_read failed with cannot prepare channel: Device or resource busy (-16)
+12-15 22:59:48.357   291  6280 E android.hardware.audio.service.ranchu: device/generic/goldfish/audio/talsa.cpp:pcmRead:189 failure: false
+12-15 22:59:48.357   291  6280 E android.hardware.audio.service.ranchu: pcmRead:188 pcm_read failed with cannot prepare channel: Device or resource busy (-16)
+12-15 22:59:48.357   291  6280 E android.hardware.audio.service.ranchu: device/generic/goldfish/audio/talsa.cpp:pcmRead:189 failure: false
+12-15 22:59:48.358   291  6280 E android.hardware.audio.service.ranchu: pcmRead:188 pcm_read failed with cannot prepare channel: Device or resource busy (-16)
+12-15 22:59:48.358   291  6280 E android.hardware.audio.service.ranchu: device/generic/goldfish/audio/talsa.cpp:pcmRead:189 failure: false
+12-15 22:59:48.358   291  6280 E android.hardware.audio.service.ranchu: pcmRead:188 pcm_read failed with cannot prepare channel: Device or resource busy (-16)
+12-15 22:59:48.358   291  6280 E android.hardware.audio.service.ranchu: device/generic/goldfish/audio/talsa.cpp:pcmRead:189 failure: false
+12-15 22:59:48.358   291  6280 E android.hardware.audio.service.ranchu: pcmRead:188 pcm_read failed with cannot prepare channel: Device or resource busy (-16)
+12-15 22:59:48.358   291  6280 E android.hardware.audio.service.ranchu: device/generic/goldfish/audio/talsa.cpp:pcmRead:189 failure: false
+12-15 22:59:48.358   291  6280 E android.hardware.audio.service.ranchu: pcmRead:188 pcm_read failed with cannot prepare channel: Device or resource busy (-16)
+12-15 22:59:48.358   291  6280 E android.hardware.audio.service.ranchu: device/generic/goldfish/audio/talsa.cpp:pcmRead:189 failure: false
+12-15 22:59:48.358   291  6280 E android.hardware.audio.service.ranchu: pcmRead:188 pcm_read failed with cannot prepare channel: Device or resource busy (-16)
+12-15 22:59:48.358   291  6280 E android.hardware.audio.service.ranchu: device/generic/goldfish/audio/talsa.cpp:pcmRead:189 failure: false
+12-15 22:59:48.358   291  6280 E android.hardware.audio.service.ranchu: pcmRead:188 pcm_read failed with cannot prepare channel: Device or resource busy (-16)
+12-15 22:59:48.358   291  6280 E android.hardware.audio.service.ranchu: device/generic/goldfish/audio/talsa.cpp:pcmRead:189 failure: false
+12-15 22:59:48.358   291  6280 E android.hardware.audio.service.ranchu: pcmRead:188 pcm_read failed with cannot prepare channel: Device or resource busy (-16)
+12-15 22:59:48.358   291  6280 E android.hardware.audio.service.ranchu: device/generic/goldfish/audio/talsa.cpp:pcmRead:189 failure: false
+12-15 22:59:48.358   291  6280 E android.hardware.audio.service.ranchu: pcmRead:188 pcm_read failed with cannot prepare channel: Device or resource busy (-16)
+12-15 22:59:48.358   291  6280 E android.hardware.audio.service.ranchu: device/generic/goldfish/audio/talsa.cpp:pcmRead:189 failure: false
+12-15 22:59:48.358   291  6280 E android.hardware.audio.service.ranchu: pcmRead:188 pcm_read failed with cannot prepare channel: Device or resource busy (-16)
+12-15 22:59:48.358   291  6280 E android.hardware.audio.service.ranchu: device/generic/goldfish/audio/talsa.cpp:pcmRead:189 failure: false
+12-15 22:59:48.358   291  6280 E android.hardware.audio.service.ranchu: pcmRead:188 pcm_read failed with cannot prepare channel: Device or resource busy (-16)
+12-15 22:59:48.358   291  6280 E android.hardware.audio.service.ranchu: device/generic/goldfish/audio/talsa.cpp:pcmRead:189 failure: false
