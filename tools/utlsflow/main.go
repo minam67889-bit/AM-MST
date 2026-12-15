@@ -42,23 +42,55 @@ type fingerprint struct {
 	name string
 	spec utls.ClientHelloID // HelloRandomized etc.
 	plainTLS bool
+	alpnH2   bool           // same hello as `spec`, but offering ALPN h2 like real okhttp
+}
+
+// specWithH2 returns the spec of fp with ALPN swapped to ["h2","http/1.1"].
+func (fp fingerprint) specWithH2() (*utls.ClientHelloSpec, error) {
+	spec, err := utls.UTLSIdToSpec(fp.spec)
+	if err != nil {
+		return nil, err
+	}
+	for index, ext := range spec.Extensions {
+		if _, isAlpn := ext.(*utls.ALPNExtension); isAlpn {
+			spec.Extensions[index] = &utls.ALPNExtension{AlpnProtocols: []string{"h2", "http/1.1"}}
+		}
+	}
+	return spec, nil
 }
 
 func (fp fingerprint) dial() (net.Conn, string, error) {
-	conn, err := net.DialTimeout("tcp", "web-api.solarvpn.com:443", 15*time.Second)
+	return fp.dialHost("web-api.solarvpn.com")
+}
+
+func (fp fingerprint) dialHost(host string) (net.Conn, string, error) {
+	conn, err := net.DialTimeout("tcp", host+":443", 15*time.Second)
 	if err != nil {
 		return nil, "", err
 	}
 	var uconn *utls.UConn
 	if fp.plainTLS {
-		tconn := tls.Client(conn, &tls.Config{ServerName: "web-api.solarvpn.com"})
+		tconn := tls.Client(conn, &tls.Config{ServerName: host})
 		if err := tconn.Handshake(); err != nil {
 			conn.Close()
 			return nil, "", err
 		}
 		return tconn, tconn.ConnectionState().NegotiatedProtocol, nil
 	}
-	uconn = utls.UClient(conn, &utls.Config{ServerName: "web-api.solarvpn.com"}, fp.spec)
+	if fp.alpnH2 {
+		spec, err := fp.specWithH2()
+		if err != nil {
+			conn.Close()
+			return nil, "", err
+		}
+		uconn = utls.UClient(conn, &utls.Config{ServerName: host}, utls.HelloCustom)
+		if err := uconn.ApplyPreset(spec); err != nil {
+			conn.Close()
+			return nil, "", err
+		}
+	} else {
+		uconn = utls.UClient(conn, &utls.Config{ServerName: host}, fp.spec)
+	}
 	if err := uconn.Handshake(); err != nil {
 		conn.Close()
 		return nil, "", err
@@ -68,9 +100,13 @@ func (fp fingerprint) dial() (net.Conn, string, error) {
 
 // rawGet sends one handcrafted HTTP/1.1 request with okhttp-ish header order.
 func rawGet(conn net.Conn, path string, headers [][2]string) (int, string, error) {
+	return rawGetHost(conn, "web-api.solarvpn.com", path, headers)
+}
+
+func rawGetHost(conn net.Conn, host, path string, headers [][2]string) (int, string, error) {
 	var sb strings.Builder
 	sb.WriteString("GET " + path + " HTTP/1.1\r\n")
-	sb.WriteString("Host: web-api.solarvpn.com\r\n")
+	sb.WriteString("Host: " + host + "\r\n")
 	for _, kv := range headers {
 		sb.WriteString(kv[0] + ": " + kv[1] + "\r\n")
 	}
@@ -164,6 +200,31 @@ func h2Do(client *http.Client, step, method, path string, headers map[string]str
 	return resp.StatusCode, string(raw)
 }
 
+// probeOnce issues one GET against path with fp's stack (h1 raw or h2).
+func probeOnce(fp fingerprint, path string) (int, string, string) {
+	conn, proto, err := fp.dial()
+	if err != nil {
+		return 0, "dial: " + err.Error(), ""
+	}
+	defer conn.Close()
+	if proto == "h2" {
+		// one-shot h2 request via a transport pinned to this fingerprint
+		client := h2Client(fp)
+		resp, err := client.Get(base + path)
+		if err != nil {
+			return 0, "h2: " + err.Error(), proto
+		}
+		defer resp.Body.Close()
+		raw, _ := io.ReadAll(io.LimitReader(resp.Body, 400_000))
+		return resp.StatusCode, string(raw), proto
+	}
+	status, body, err := rawGet(conn, path, nil)
+	if err != nil {
+		return 0, "h1: " + err.Error(), proto
+	}
+	return status, body, proto
+}
+
 func deepFindString(node any, keys ...string) string {
 	switch v := node.(type) {
 	case map[string]any:
@@ -226,21 +287,28 @@ func main() {
 		{name: "go-stdlib", plainTLS: true},
 	}
 
+	fingerprints = append(fingerprints,
+		fingerprint{name: "android11-okhttp+alpn-h2", spec: utls.HelloAndroid_11_OkHttp, alpnH2: true})
+
+	// control: is the marketing website open from this network at all?
+	{
+		conn, proto, err := fingerprints[0].dialHost("solarvpn.com")
+		if err == nil {
+			status, body, err := rawGetHost(conn, "solarvpn.com", "/en", nil)
+			conn.Close()
+			if err == nil {
+				logrec("control/website("+proto+")", "GET", "https://solarvpn.com/en",
+					status, body)
+			} else {
+				logrec("control/website("+proto+")", "GET", "https://solarvpn.com/en",
+					0, err.Error())
+			}
+		}
+	}
+
 	winner := -1
 	for index, fp := range fingerprints {
-		conn, proto, err := fp.dial()
-		if err != nil {
-			logrec("fingerprint/"+fp.name, "GET", "/app/module_version/v1/versions/get-latest",
-				0, "dial: "+err.Error())
-			continue
-		}
-		status, body, err := rawGet(conn, "/app/module_version/v1/versions/get-latest", nil)
-		conn.Close()
-		if err != nil {
-			logrec("fingerprint/"+fp.name, "GET", "/app/module_version/v1/versions/get-latest",
-				0, "proto="+proto+" err="+err.Error())
-			continue
-		}
+		status, body, proto := probeOnce(fp, "/app/module_version/v1/versions/get-latest")
 		logrec("fingerprint/"+fp.name+"(proto="+proto+")", "GET",
 			"/app/module_version/v1/versions/get-latest", status, body)
 		if status != 418 && status != 403 && status != 0 {
