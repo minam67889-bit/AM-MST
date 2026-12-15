@@ -60,7 +60,7 @@ jobs:
           wc -l apk-entries.txt
           head -40 apk-entries.txt
 
-      - name: Structure: manifest, assets, native libs
+      - name: "Structure: manifest, assets, native libs"
         run: |
           set +e
           cd /tmp/sv
@@ -95,28 +95,7 @@ jobs:
           cd /tmp/sv
           R="$GITHUB_WORKSPACE/analysis-solarvpn/report"
           python3 "$GITHUB_WORKSPACE/tools/solarvpn_hunt.py" /tmp/svx/src \
-            --out solarvpn-hunt.json --uris solarvpn-uris.txt 2>&1 | tail -10
-          {
-            echo "### keys"
-            python3 -c "
-import json
-d=json.load(open('solarvpn-hunt.json'))
-for k in d['wg_keys'][:40]: print(' ', k['key'], '|', k['file'], '|', k['context'][:90])
-print('### urls')
-for u in d['urls'][:40]: print(' ', u['url'], '|', u['file'])
-print('### ip endpoints')
-for e in d['ip_endpoints'][:60]: print(' ', e['endpoint'], '|', e['file'])
-print('### hostnames')
-for h in d['hostnames'][:60]: print(' ', h['host'], '|', h['file'])
-print('### keyword files')
-seen=set()
-for k in d['keyword_hits']:
-    if k['file'] in seen: continue
-    seen.add(k['file'])
-    print(' ', k['keyword'], '|', k['file'], '|', k['context'][:100])
-    if len(seen)>60: break
-"
-          } > "$R/hunt-summary.txt" 2>&1
+            --out solarvpn-hunt.json --uris solarvpn-uris.txt --summary "$R/hunt-summary.txt"
           wc -l "$R/hunt-summary.txt"
           head -80 "$R/hunt-summary.txt"
           cp solarvpn-hunt.json "$R/solarvpn-hunt.json" 2>/dev/null

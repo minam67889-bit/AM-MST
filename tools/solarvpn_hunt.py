@@ -147,6 +147,7 @@ def main() -> None:
     ap.add_argument("root")
     ap.add_argument("--out", default="solarvpn-hunt.json")
     ap.add_argument("--uris", default="solarvpn-uris.txt")
+    ap.add_argument("--summary", default="")
     args = ap.parse_args()
 
     report = scan(pathlib.Path(args.root))
@@ -166,6 +167,30 @@ def main() -> None:
     if uris:
         print("wireguard uris:")
         print("\n".join(uris))
+
+    if args.summary:
+        lines = ["### keys"]
+        for k in report["wg_keys"][:60]:
+            lines.append(f"  {k['key']} | {k['file']} | {k['context'][:90]}")
+        lines.append("### urls")
+        for u in report["urls"][:60]:
+            lines.append(f"  {u['url']} | {u['file']}")
+        lines.append("### ip endpoints")
+        for e in report["ip_endpoints"][:80]:
+            lines.append(f"  {e['endpoint']} | {e['file']} | {e['context'][:70]}")
+        lines.append("### hostnames")
+        for h in report["hostnames"][:80]:
+            lines.append(f"  {h['host']} | {h['file']}")
+        lines.append("### keyword files")
+        seen: set[str] = set()
+        for k in report["keyword_hits"]:
+            if k["file"] in seen:
+                continue
+            seen.add(k["file"])
+            lines.append(f"  {k['keyword']} | {k['file']} | {k['context'][:100]}")
+            if len(seen) > 80:
+                break
+        pathlib.Path(args.summary).write_text("\n".join(lines) + "\n")
 
 
 if __name__ == "__main__":
