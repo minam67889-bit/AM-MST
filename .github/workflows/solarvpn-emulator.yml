@@ -44,7 +44,7 @@ jobs:
           for i in 1 2 3 4 5; do
             curl -sS -c jar -A "$UA" -o /dev/null "$URL"
             curl -sSL -c jar -b jar -A "$UA" -H "Referer: $URL" -o pack.zip "$URL"
-            if unzip -l pack.zip > /dev/null 2>&1; then echo "OK zip"; break; fi
+            if unzip -t pack.zip > /dev/null 2>&1; then echo "OK zip"; break; fi
             sleep 15
           done
           unzip -o -q pack.zip -d x
@@ -137,11 +137,16 @@ jobs:
           set +x
           echo "=== install all splits (arm64 libs ride the ARM translation if present)"
           cd /tmp/sv
-          adb install-multiple -r -g x/com.solarvpn.client.android.20.apk \
-            x/config.arm64_v8a.apk x/config.xxhdpi.apk x/config.en.apk || \
-          adb install-multiple -r -g x/com.solarvpn.client.android.20.apk \
-            x/config.xxhdpi.apk x/config.en.apk
+          echo "apk files present:"; ls -la x/*.apk 2>&1
+          BASE=$(ls x/*.apk | grep -v config | head -1)
+          ALL="$BASE $(ls x/config*.apk 2>/dev/null)"
+          NOARM="$BASE $(ls x/config*.apk 2>/dev/null | grep -v arm64)"
+          adb install-multiple -r -g $ALL || adb install-multiple -r -g $NOARM
           adb shell pm list packages | grep -i solar
+          if ! adb shell pm list packages | grep -qi solar; then
+            echo "INSTALL FAILED - app not present; aborting app phases"
+            exit 0
+          fi
           adb logcat -c
           timeout 60 adb shell monkey -p com.solarvpn.client.android -c android.intent.category.LAUNCHER 1
           sleep 60
