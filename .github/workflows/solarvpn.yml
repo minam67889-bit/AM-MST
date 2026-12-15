@@ -145,6 +145,32 @@ jobs:
           wc -l "$R/api-surface.txt"
           head -100 "$R/api-surface.txt"
 
+      - name: Mine the API interface and models
+        run: |
+          set +e
+          cd /tmp/svx/src
+          R="$GITHUB_WORKSPACE/analysis-solarvpn/report"
+          {
+            echo "### the com.solarvpn tree"
+            find smali/com/solarvpn -type f | sort
+          } > "$R/solar-tree.txt" 2>&1
+          {
+            echo "### retrofit annotation values = request paths"
+            grep -rh -B1 'value = ' smali --include="*.smali" | \
+              grep -A1 '\.annotation runtime' | grep 'value = ' | \
+              sed 's/.*value = "\([^"]*\)".*/\1/' | sort | uniq -c | sort -rn | head -60
+            echo
+            echo "### every const-string in com/solarvpn (names are unobfuscated)"
+            grep -rh 'const-string' smali/com/solarvpn --include="*.smali" | \
+              sed 's/.*const-string[^"]*"\([^"]*\)".*/\1/' | sort | uniq -c | sort -rn | head -150
+            echo
+            echo "### header-ish strings anywhere"
+            grep -rhoiE '"(x-[a-z0-9-]+|authorization|accept(-[a-z]+)?|content-type|user-agent|api[-_]?key|device[-_]?id|session[-_]?id|recaptcha[a-z-]*)"' \
+              smali --include="*.smali" | sort | uniq -c | sort -rn | head -40
+          } > "$R/api-paths.txt" 2>&1
+          wc -l "$R/solar-tree.txt" "$R/api-paths.txt"
+          head -120 "$R/api-paths.txt"
+
       - name: Probe the panel API
         run: |
           set +e
@@ -179,6 +205,8 @@ jobs:
           cp structure.txt "$DEST/" 2>/dev/null
           cp api-surface.txt "$DEST/" 2>/dev/null
           cp api-probe.txt "$DEST/" 2>/dev/null
+          cp api-paths.txt "$DEST/" 2>/dev/null
+          cp solar-tree.txt "$DEST/" 2>/dev/null
           cd "$GITHUB_WORKSPACE"
           git config user.name "amtunnel-ci"
           git config user.email "ci@users.noreply.github.com"
