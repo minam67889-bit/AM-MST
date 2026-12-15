@@ -1,0 +1,25 @@
+{
+ "root": "/tmp/svx/src",
+ "files_scanned": 5,
+ "wg_keys": [],
+ "urls": [
+  {
+   "url": "http://schemas.android.com/apk/res/android",
+   "file": "AndroidManifest.xml"
+  }
+ ],
+ "ip_endpoints": [],
+ "hostnames": [
+  {
+   "host": "schemas.android.com",
+   "file": "AndroidManifest.xml"
+  }
+ ],
+ "keyword_hits": [
+  {
+   "file": "AndroidManifest.xml",
+   "keyword": "solar",
+   "context": "as.android.com/apk/res/android\" android:splitTypes=\"base__density\" package=\"com.solarvpn.client.android\" split=\"config.xxhdpi\">     <application android:extract"
+  }
+ ]
+}

@@ -1,0 +1,27 @@
+### badging
+/tmp/sv/manifest.bin: Android binary XML
+
+### manifest (decoded)
+<?xml version="1.0" encoding="utf-8" standalone="no"?><manifest xmlns:android="http://schemas.android.com/apk/res/android" android:splitTypes="base__density" package="com.solarvpn.client.android" split="config.xxhdpi">
+    <application android:extractNativeLibs="true" android:hasCode="false">
+        <meta-data android:name="com.android.vending.derived.apk.id" android:value="3"/>
+    </application>
+</manifest>
+### top-level tree of the decode
+/tmp/svx/src
+/tmp/svx/src/res
+/tmp/svx/src/res/drawable-xxhdpi
+/tmp/svx/src/res/drawable-anydpi
+/tmp/svx/src/res/values-hdpi
+/tmp/svx/src/res/drawable-ldrtl-xxhdpi
+/tmp/svx/src/res/drawable-xhdpi
+/tmp/svx/src/res/values
+/tmp/svx/src/original
+/tmp/svx/src/original/META-INF
+/tmp/svx/src/unknown
+
+### assets
+
+### native libs
+
+### biggest files in the decode

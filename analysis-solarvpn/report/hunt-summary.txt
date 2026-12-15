@@ -1,0 +1,8 @@
+### keys
+### urls
+  http://schemas.android.com/apk/res/android | AndroidManifest.xml
+### ip endpoints
+### hostnames
+  schemas.android.com | AndroidManifest.xml
+### keyword files
+  solar | AndroidManifest.xml | as.android.com/apk/res/android" android:splitTypes="base__density" package="com.solarvpn.client.andr
