@@ -171,14 +171,20 @@ jobs:
           adb logcat -d | grep -iE "okhttp|web-api|solarvpn|wireguard|wg-|418|403|error|exception" | tail -80
           echo "=== did the panel answer the app?"
           adb logcat -d | grep -iE "web-api|module_server|module_auth|get-list|request-wg" | tail -40
-          echo "=== open the server list (the panel's answer is visible here)"
-          python3 "$GITHUB_WORKSPACE/tools/android_tap.py" tap --text-re "(?i)fastest|server|location|country" --index 0
+          echo "=== open the server list (tap the location card)"
+          adb shell input tap 738 1593
           sleep 10
           adb exec-out screencap -p > /tmp/s4.png
           python3 "$GITHUB_WORKSPACE/tools/android_tap.py" list
+          echo "=== pick the first location row"
+          adb shell input tap 540 700
+          adb shell input tap 540 900
+          sleep 5
+          adb exec-out screencap -p > /tmp/s4b.png
+          python3 "$GITHUB_WORKSPACE/tools/android_tap.py" list
           adb shell input keyevent KEYCODE_BACK
           sleep 3
-          echo "=== try to connect (unlabelled connect button centre + consent dialogs)"
+          echo "=== try to connect (connect button centre + consent dialogs)"
           adb shell input tap 339 675
           sleep 8
           python3 "$GITHUB_WORKSPACE/tools/android_tap.py" tap --text-re "(?i)^ok$|allow|accept|always|continue" --index 0
@@ -206,12 +212,14 @@ jobs:
               SQL="$ANDROID_HOME/platform-tools/sqlite3"
               [ -x "$SQL" ] || SQL=sqlite3
               echo "--- tables"; "$SQL" "$DB" ".tables"
-              for t in $("SQL" "$DB" "select name from sqlite_master where type='table'" 2>/dev/null); do
-                echo "--- table $t"; "$SQL" "$DB" "select * from $t limit 80" 2>/dev/null
-              done
+              echo "--- schema"; "$SQL" "$DB" ".schema"
+              echo "--- location count"; "$SQL" "$DB" "select count(*) from location"
+              echo "--- location rows"; "$SQL" "$DB" "select * from location limit 100"
+              echo "--- metadata"; "$SQL" "$DB" "select * from android_metadata"
             else echo "no solarvpn.db"; fi
             echo "--- secret_shared_prefs"; cat $(find /tmp/appdata -name secret_shared_prefs.xml | head -1) 2>/dev/null
           } > /tmp/appdb.txt 2>&1
+          cp $(find /tmp/appdata -name "solarvpn.db*" 2>/dev/null) /tmp/ 2>/dev/null
           echo "=== wg material in app storage"
           grep -riE "privatekey|publickey|endpoint|allowedips|wgpeer|wginterface" /tmp/appdata 2>/dev/null | head -40
           echo "=== full logcat tail"
@@ -227,6 +235,8 @@ jobs:
           cp /tmp/emulator.log "$R/emulator-emu.log" 2>/dev/null
           cp /tmp/sdk.log "$R/emulator-sdk.log" 2>/dev/null
           cp /tmp/appdb.txt "$R/appdb.txt" 2>/dev/null
+          cp /tmp/solarvpn.db "$R/emulator-solarvpn.db" 2>/dev/null
+          cp /tmp/s4b.png "$R/emulator-s4b.png" 2>/dev/null
           for f in /tmp/s1.png /tmp/s2.png /tmp/s3.png /tmp/s4.png /tmp/s5.png /tmp/s6.png; do
             cp "$f" "$R/emulator-$(basename $f)" 2>/dev/null
           done
