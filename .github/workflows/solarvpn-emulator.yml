@@ -23,7 +23,7 @@ permissions:
 jobs:
   emulator:
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
 
@@ -68,22 +68,32 @@ jobs:
           tail -5 /tmp/sdk.log
           echo no | "$ANDROID_HOME/cmdline-tools/latest/bin/avdmanager" create avd \
             -n solar -k "system-images;android-30;google_apis;x86_64" -d pixel --force
-          "$ANDROID_HOME/emulator/emulator" -avd solar -no-window -no-snapshot \
-            -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none \
-            -camera-front none -memory 3072 -no-metrics -partition-size 4096 \
-            > /tmp/emulator.log 2>&1 &
           export PATH="$ANDROID_HOME/platform-tools:$ANDROID_HOME/emulator:$PATH"
-          adb wait-for-device
-          echo "abi: $(adb shell getprop ro.product.cpu.abi)"
-          echo "native bridge: $(adb shell getprop ro.dalvik.vm.native.bridge)"
-          # wait for boot completion
-          for i in $(seq 1 60); do
+          # headless emulator libraries
+          sudo apt-get update -qq > /dev/null 2>&1
+          sudo apt-get install -y -qq libgl1 libnss3 libxcomposite1 libxdamage1 \
+            libxrandr2 libgbm1 libglib2.0-0 libasound2t64 libpulse0 > /dev/null 2>&1
+          sudo apt-get install -y -qq libasound2 libgl1-mesa-glx > /dev/null 2>&1
+          emulator -accel-check
+          ls -l /dev/kvm
+          emulator -avd solar -no-window -no-snapshot -gpu swiftshader_indirect \
+            -noaudio -no-boot-anim -camera-back none -camera-front none -memory 3072 \
+            -no-metrics -partition-size 4096 -verbose > /tmp/emulator.log 2>&1 &
+          echo "emulator pid $!"
+          timeout 420 adb wait-for-device
+          echo "wait-for-device rc=$?"
+          echo "abi: $(adb shell getprop ro.product.cpu.abi 2>/dev/null)"
+          echo "native bridge: $(adb shell getprop ro.dalvik.vm.native.bridge 2>/dev/null)"
+          # wait for boot completion (bounded)
+          boot=""
+          for i in $(seq 1 54); do
             boot=$(adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')
             [ "$boot" = "1" ] && break
             sleep 10
           done
           echo "boot_completed=$boot"
-          adb shell getprop ro.build.version.release
+          tail -30 /tmp/emulator.log
+          adb shell getprop ro.build.version.release 2>/dev/null
           set +x
           echo "=== install all splits (arm64 libs ride the ARM translation if present)"
           cd /tmp/sv
@@ -93,7 +103,7 @@ jobs:
             x/config.xxhdpi.apk x/config.en.apk
           adb shell pm list packages | grep -i solar
           adb logcat -c
-          adb shell monkey -p com.solarvpn.client.android -c android.intent.category.LAUNCHER 1
+          timeout 60 adb shell monkey -p com.solarvpn.client.android -c android.intent.category.LAUNCHER 1
           sleep 60
           adb exec-out screencap -p > /tmp/s1.png
           echo "=== screen 1"
@@ -146,6 +156,8 @@ jobs:
           R="$GITHUB_WORKSPACE/analysis-solarvpn/report"
           mkdir -p "$R"
           cp /tmp/emu.txt "$R/emulator-run.txt" 2>/dev/null
+          cp /tmp/emulator.log "$R/emulator-emu.log" 2>/dev/null
+          cp /tmp/sdk.log "$R/emulator-sdk.log" 2>/dev/null
           for f in /tmp/s1.png /tmp/s2.png /tmp/s3.png /tmp/s4.png /tmp/s5.png /tmp/s6.png; do
             cp "$f" "$R/emulator-$(basename $f)" 2>/dev/null
           done
