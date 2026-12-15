@@ -24,10 +24,10 @@ Loading package information...                                                  
 solar
 + ls -la /home/runner/.android/avd/
 total 16
-drwxr-xr-x 3 runner runner 4096 Dec 15 22:55 .
-drwxr-xr-x 3 runner runner 4096 Dec 15 22:55 ..
-drwxr-xr-x 2 runner runner 4096 Dec 15 22:55 solar.avd
--rw-r--r-- 1 runner runner  105 Dec 15 22:55 solar.ini
+drwxr-xr-x 3 runner runner 4096 Dec 15 23:26 .
+drwxr-xr-x 3 runner runner 4096 Dec 15 23:26 ..
+drwxr-xr-x 2 runner runner 4096 Dec 15 23:26 solar.avd
+-rw-r--r-- 1 runner runner  105 Dec 15 23:26 solar.ini
 + sudo apt-get update -qq
 + sudo apt-get install -y -qq libgl1 libnss3 libxcomposite1 libxdamage1 libxrandr2 libgbm1 libglib2.0-0 libasound2t64 libpulse0
 + sudo apt-get install -y -qq libasound2 libgl1-mesa-glx
@@ -37,9 +37,9 @@ accel:
 KVM (version 12) is installed and usable.
 accel
 + ls -l /dev/kvm
-crw-rw-rw- 1 root kvm 10, 232 Dec 15 22:52 /dev/kvm
-+ echo 'emulator pid 2979'
-emulator pid 2979
+crw-rw-rw- 1 root kvm 10, 232 Dec 15 23:24 /dev/kvm
++ echo 'emulator pid 2772'
+emulator pid 2772
 + timeout 420 adb wait-for-device
 + emulator -avd solar -no-window -no-snapshot -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none -camera-front none -memory 3072 -no-metrics -partition-size 4096 -verbose
 * daemon not running; starting now at tcp:5037
@@ -61,50 +61,44 @@ native bridge: libndk_translation.so
 + '[' '' = 1 ']'
 + sleep 10
 + for i in $(seq 1 54)
-++ tr -d '\r'
 ++ adb shell getprop sys.boot_completed
-+ boot=
-+ '[' '' = 1 ']'
-+ sleep 10
-+ for i in $(seq 1 54)
 ++ tr -d '\r'
-++ adb shell getprop sys.boot_completed
 + boot=1
 + '[' 1 = 1 ']'
 + break
 + echo boot_completed=1
 boot_completed=1
 + tail -30 /tmp/emulator.log
-DEBUG   | ColorBuffer 44, 1080x63, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 276480, type: 0, props: 15 / 1]
-DEBUG   | ColorBuffer 45, 1243x1024, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 5095424, type: 0, props: 15 / 1]
-DEBUG   | ColorBuffer 46, 1243x1024, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 5095424, type: 0, props: 15 / 1]
-DEBUG   | ColorBuffer 47, 1080x63, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 276480, type: 0, props: 15 / 1]
-DEBUG   | ColorBuffer 48, 1080x126, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 544320, type: 0, props: 15 / 1]
-DEBUG   | ColorBuffer 50, 76x82, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 24928, type: 0, props: 15 / 1]
+VERBOSE | Created RenderThread. Active RenderThreads: 12
+DEBUG   | Started new RenderThread (total 12) @0x5cd8a539c1e0
+DEBUG   | ColorBuffer 21, 1080x126, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 544320, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 22, 1080x126, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 544320, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 23, 1080x63, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 276480, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 25, 1080x63, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 276480, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 26, 1080x63, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 276480, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 27, 1080x1920, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 8294400, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 29, 1080x1920, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 8294400, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 30, 1080x1920, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 8294400, type: 0, props: 15 / 1]
+VERBOSE | Created RenderThread. Active RenderThreads: 13
+DEBUG   | Started new RenderThread (total 13) @0x5cd8a539cf00
+DEBUG   | ColorBuffer 32, 1243x1024, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 5095424, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 34, 1243x1024, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 5095424, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 35, 1243x1024, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 5095424, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 36, 1080x126, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 544320, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 38, 76x82, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 24928, type: 0, props: 15 / 1]
 VERBOSE | Created RenderThread. Active RenderThreads: 14
-DEBUG   | Started new RenderThread (total 14) @0x618ec6c9eb40
-DEBUG   | ColorBuffer 53, 1x1, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 16, type: 0, props: 15 / 1]
+DEBUG   | Started new RenderThread (total 14) @0x5cd8bb8d0960
+DEBUG   | ColorBuffer 41, 1x1, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 16, type: 0, props: 15 / 1]
 VERBOSE | Created RenderThread. Active RenderThreads: 15
-DEBUG   | Started new RenderThread (total 15) @0x618ed8f8d680
-DEBUG   | ColorBuffer 56, 76x82, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 24928, type: 0, props: 15 / 1]
-DEBUG   | ColorBuffer 57, 76x82, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 24928, type: 0, props: 15 / 1]
-DEBUG   | ColorBuffer 58, 76x82, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 24928, type: 0, props: 15 / 1]
-DEBUG   | ColorBuffer 59, 1080x1920, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 8294400, type: 0, props: 15 / 1]
-VERBOSE | Created RenderThread. Active RenderThreads: 16
-DEBUG   | Started new RenderThread (total 16) @0x618ec6c9f0e0
-VERBOSE | glReadPixels seems OK for tex(internal:0x8058 fmt:0x1908 type:0x1401) read(fmt:0x1908 type:0x1401).
-DEBUG   | ColorBuffer 60, 76x82, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 24928, type: 0, props: 15 / 1]
-DEBUG   | ColorBuffer 61, 76x82, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 24928, type: 0, props: 15 / 1]
-DEBUG   | ColorBuffer 62, 1080x126, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 544320, type: 0, props: 15 / 1]
-DEBUG   | ColorBuffer 63, 76x82, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 24928, type: 0, props: 15 / 1]
-DEBUG   | ColorBuffer 64, 76x82, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 24928, type: 0, props: 15 / 1]
-DEBUG   | ColorBuffer 65, 76x82, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 24928, type: 0, props: 15 / 1]
-DEBUG   | ColorBuffer 66, 76x82, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 24928, type: 0, props: 15 / 1]
-DEBUG   | ColorBuffer 67, 76x82, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 24928, type: 0, props: 15 / 1]
-DEBUG   | ColorBuffer 68, 76x82, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 24928, type: 0, props: 15 / 1]
-DEBUG   | ColorBuffer 69, 1080x126, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 544320, type: 0, props: 15 / 1]
-DEBUG   | ColorBuffer 70, 1080x1920, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 8294400, type: 0, props: 15 / 1]
-DEBUG   | ColorBuffer 71, 76x82, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 24928, type: 0, props: 15 / 1]
+DEBUG   | Started new RenderThread (total 15) @0x5cd8a539d0e0
+DEBUG   | ColorBuffer 44, 76x82, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 24928, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 45, 76x82, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 24928, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 46, 76x82, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 24928, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 47, 76x82, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 24928, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 48, 76x82, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 24928, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 49, 1080x126, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 544320, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 50, 1080x63, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 276480, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 52, 1080x63, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 276480, type: 0, props: 15 / 1]
 + adb shell getprop ro.build.version.release
 11
 + set +x
@@ -127,41 +121,45 @@ data="android.intent.category.LAUNCHER"
 ** No activities found to run, monkey aborted.
 === screen 1
 [517,1366][564,1382]     View             clickable=true  text='' desc='Apps list'
-[280,84][800,337]        TextView         clickable=true  text='Tuesday, Dec 15' desc='Tuesday, Dec 15'
+[157,84][677,337]        TextView         clickable=true  text='Tuesday, Dec 15' desc='Tuesday, Dec 15'
+[677,84][923,337]        TextView         clickable=true  text='45°F' desc='Partly sunny, 45°F'
 [237,1382][439,1592]     TextView         clickable=true  text='Messages' desc='Messages'
 [641,1382][843,1592]     TextView         clickable=true  text='Chrome' desc='Chrome'
 [52,1609][1027,1756]     FrameLayout      clickable=true  text='' desc='Search'
 [870,1609][1017,1756]    View             clickable=true  text='' desc='Voice search'
--- 6 labelled nodes
+-- 7 labelled nodes
 === agree on the privacy dialog (exact button + coordinate fallback)
 no match; screen had:
 [517,1366][564,1382]     View             clickable=true  text='' desc='Apps list'
-[280,84][800,337]        TextView         clickable=true  text='Tuesday, Dec 15' desc='Tuesday, Dec 15'
+[157,84][677,337]        TextView         clickable=true  text='Tuesday, Dec 15' desc='Tuesday, Dec 15'
+[677,84][923,337]        TextView         clickable=true  text='45°F' desc='Partly sunny, 45°F'
 [237,1382][439,1592]     TextView         clickable=true  text='Messages' desc='Messages'
 [641,1382][843,1592]     TextView         clickable=true  text='Chrome' desc='Chrome'
 [52,1609][1027,1756]     FrameLayout      clickable=true  text='' desc='Search'
 [870,1609][1017,1756]    View             clickable=true  text='' desc='Voice search'
--- 6 labelled nodes
+-- 7 labelled nodes
 === screen 2
 [21,89][147,215]         FrameLayout      clickable=true  text='' desc='Go to Discover'
 [189,89][901,215]        EditText         clickable=true  text='Search apps, web, and more…' desc=''
 [922,89][1048,215]       ImageView        clickable=true  text='' desc='Voice Search'
 -- 3 labelled nodes
-=== maybe a sign-in wall: try to reach registration
-no match; screen had:
-[21,89][147,215]         FrameLayout      clickable=true  text='' desc='Go to Discover'
-[189,89][901,215]        EditText         clickable=true  text='Search apps, web, and more…' desc=''
-[922,89][1048,215]       ImageView        clickable=true  text='' desc='Voice Search'
--- 3 labelled nodes
-[21,89][147,215]         FrameLayout      clickable=true  text='' desc='Go to Discover'
-[189,89][901,215]        EditText         clickable=true  text='Search apps, web, and more…' desc=''
-[922,89][1048,215]       ImageView        clickable=true  text='' desc='Voice Search'
--- 3 labelled nodes
-no match; screen had:
-[21,89][147,215]         FrameLayout      clickable=true  text='' desc='Go to Discover'
-[189,89][901,215]        EditText         clickable=true  text='Search apps, web, and more…' desc=''
-[922,89][1048,215]       ImageView        clickable=true  text='' desc='Voice Search'
--- 3 labelled nodes
+=== keep the app in front
+  bash arg: -p
+  bash arg: com.solarvpn.client.android
+  bash arg: -c
+  bash arg: android.intent.category.LAUNCHER
+  bash arg: 1
+args: [-p, com.solarvpn.client.android, -c, android.intent.category.LAUNCHER, 1]
+ arg: "-p"
+ arg: "com.solarvpn.client.android"
+ arg: "-c"
+ arg: "android.intent.category.LAUNCHER"
+ arg: "1"
+data="com.solarvpn.client.android"
+data="android.intent.category.LAUNCHER"
+** No activities found to run, monkey aborted.
+    mResumedActivity: ActivityRecord{ea00d9c u0 com.google.android.apps.nexuslauncher/.NexusLauncherActivity t8}
+  ResumedActivity: ActivityRecord{ea00d9c u0 com.google.android.apps.nexuslauncher/.NexusLauncherActivity t8}
 === give the app time to fetch the server list
 === screen 3
 [21,89][147,215]         FrameLayout      clickable=true  text='' desc='Go to Discover'
@@ -169,71 +167,55 @@ no match; screen had:
 [922,89][1048,215]       ImageView        clickable=true  text='' desc='Voice Search'
 -- 3 labelled nodes
 === logcat
-12-15 22:55:57.393   500   644 E ConnectivityService: Exception adding interface: java.lang.IllegalStateException: android.os.ServiceSpecificException: Machine is not on the network (code 64)
-12-15 22:55:57.634   500   644 E ConnectivityService: Exception in networkAddRouteParcel for non-gateway: android.os.ServiceSpecificException: Machine is not on the network (code 64)
-12-15 22:55:57.634   500   644 E ConnectivityService: Exception in networkAddRouteParcel for gateway: android.os.ServiceSpecificException: Machine is not on the network (code 64)
-12-15 22:56:04.323  1778  1778 W ContextImpl: Calling a method in the system process without a qualified user: android.app.ContextImpl.startService:1669 android.content.ContextWrapper.startService:720 android.content.ContextWrapper.startService:720 com.android.emulator.multidisplay.MultiDisplayServiceReceiver.onReceive:33 android.app.ActivityThread.handleReceiver:4032 
-12-15 22:56:05.570   500  2899 I BootReceiver: Checking for fsck errors
-12-15 22:56:08.418   500   799 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
-12-15 22:56:08.418   500   799 D PackageManager: Clear ephemeral installer activity
-12-15 22:56:08.418   500  1691 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
-12-15 22:56:08.418   500  1691 D PackageManager: Clear ephemeral installer activity
-12-15 22:56:08.418   500  1693 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
-12-15 22:56:08.418   500  1693 D PackageManager: Clear ephemeral installer activity
-12-15 22:56:08.418   500  1691 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
-12-15 22:56:08.418   500  1691 D PackageManager: Clear ephemeral installer activity
-12-15 22:56:08.418   500  1693 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
-12-15 22:56:08.418   500  1693 D PackageManager: Clear ephemeral installer activity
-12-15 22:56:08.418   500  1691 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
-12-15 22:56:08.418   500  1691 D PackageManager: Clear ephemeral installer activity
-12-15 22:56:08.418   500  1693 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
-12-15 22:56:08.418   500  1693 D PackageManager: Clear ephemeral installer activity
-12-15 22:56:10.181   500   541 I ActivityManager: Start proc 3418:com.android.nfc/1027 for broadcast {com.android.nfc/com.android.nfc.NfcBootCompletedReceiver}
-12-15 22:56:10.298   500   557 I ActivityManager: Killing 3418:com.android.nfc/1027 (adj 905): change com.android.nfc
-12-15 22:57:45.834   500  2183 W ActivityManager: android.os.DeadObjectException
-12-15 22:58:34.403   291  5812 E android.hardware.audio.service.ranchu: pcmRead:188 pcm_read failed with cannot prepare channel: Device or resource busy (-16)
-12-15 22:58:34.403   291  5812 E android.hardware.audio.service.ranchu: device/generic/goldfish/audio/talsa.cpp:pcmRead:189 failure: false
 === did the panel answer the app?
-=== open the server list (tap the location card)
+=== open the server list (tap the Unknown location text)
+  bash arg: -p
+  bash arg: com.solarvpn.client.android
+  bash arg: -c
+  bash arg: android.intent.category.LAUNCHER
+  bash arg: 1
+args: [-p, com.solarvpn.client.android, -c, android.intent.category.LAUNCHER, 1]
+ arg: "-p"
+ arg: "com.solarvpn.client.android"
+ arg: "-c"
+ arg: "android.intent.category.LAUNCHER"
+ arg: "1"
+data="com.solarvpn.client.android"
+data="android.intent.category.LAUNCHER"
+** No activities found to run, monkey aborted.
 [21,89][147,215]         FrameLayout      clickable=true  text='' desc='Go to Discover'
-[189,89][901,215]        EditText         clickable=true  text='n' desc=''
+[189,89][901,215]        EditText         clickable=true  text='d' desc=''
 [922,89][1048,215]       ImageView        clickable=true  text='' desc='Clear'
-[21,236][1059,368]       RelativeLayout   clickable=true  text='' desc='Search nfl League.'
-[189,249][265,306]       TextView         clickable=false text='NFL' desc=''
-[189,306][293,349]       TextView         clickable=false text='League' desc=''
-[922,236][1048,368]      ImageView        clickable=true  text='' desc='Show predictions for nfl'
-[21,368][1059,505]       RelativeLayout   clickable=true  text='' desc='Search nfl standings.'
-[189,408][431,465]       TextView         clickable=false text='nfl standings' desc=''
-[922,368][1048,505]      ImageView        clickable=true  text='' desc='Show predictions for nfl standings'
-[21,505][1059,642]       RelativeLayout   clickable=true  text='' desc='Search nba League.'
-[189,523][272,580]       TextView         clickable=false text='NBA' desc=''
-[189,580][293,623]       TextView         clickable=false text='League' desc=''
-[922,505][1048,642]      ImageView        clickable=true  text='' desc='Show predictions for nba'
-[21,642][1059,779]       RelativeLayout   clickable=true  text='' desc='Search news.'
-[189,682][288,739]       TextView         clickable=false text='news' desc=''
-[922,642][1048,779]      ImageView        clickable=true  text='' desc='Show predictions for news'
-[21,800][228,1053]       RelativeLayout   clickable=true  text='' desc='Open Phone.'
-[21,821][228,1032]       TextView         clickable=false text='Phone' desc=''
-[228,800][435,1053]      RelativeLayout   clickable=true  text='' desc='Open Contacts.'
-[228,821][435,1032]      TextView         clickable=false text='Contacts' desc=''
-[435,800][642,1053]      RelativeLayout   clickable=true  text='' desc='Open Settings.'
-[435,821][642,1032]      TextView         clickable=false text='Settings' desc=''
-[642,800][849,1053]      RelativeLayout   clickable=true  text='' desc='Open Calendar.'
-[642,821][849,1032]      TextView         clickable=false text='Calendar' desc=''
-[849,800][1056,1053]     RelativeLayout   clickable=true  text='' desc='Open Maps.'
-[849,821][1056,1032]     TextView         clickable=false text='Maps' desc=''
--- 27 labelled nodes
+[21,236][1059,368]       RelativeLayout   clickable=true  text='' desc='Search doomsday 2026 film.'
+[189,249][584,306]       TextView         clickable=false text='Avengers: Doomsday' desc=''
+[189,306][323,349]       TextView         clickable=false text='2026 film' desc=''
+[922,236][1048,368]      ImageView        clickable=true  text='' desc='Show predictions for doomsday'
+[21,368][1059,505]       RelativeLayout   clickable=true  text='' desc='Search dow jones.'
+[189,408][380,465]       TextView         clickable=false text='dow jones' desc=''
+[922,368][1048,505]      ImageView        clickable=true  text='' desc='Show predictions for dow jones'
+[21,505][1059,642]       RelativeLayout   clickable=true  text='' desc='Search dune 3 2026 film.'
+[189,523][500,580]       TextView         clickable=false text='Dune: Part Three' desc=''
+[189,580][323,623]       TextView         clickable=false text='2026 film' desc=''
+[922,505][1048,642]      ImageView        clickable=true  text='' desc='Show predictions for dune 3'
+[21,642][1059,779]       RelativeLayout   clickable=true  text='' desc='Search dominos.'
+[189,682][353,739]       TextView         clickable=false text='dominos' desc=''
+[922,642][1048,779]      ImageView        clickable=true  text='' desc='Show predictions for dominos'
+[21,800][228,1053]       RelativeLayout   clickable=true  text='' desc='Open Drive.'
+[21,821][228,1032]       TextView         clickable=false text='Drive' desc=''
+[228,800][435,1053]      RelativeLayout   clickable=true  text='' desc='Open Calendar.'
+[228,821][435,1032]      TextView         clickable=false text='Calendar' desc=''
+-- 21 labelled nodes
 === pick the first location row
 [0,357][139,462]         TextView         clickable=true  text='ALL' desc=''
-[139,357][309,462]       TextView         clickable=true  text='NEWS' desc=''
-[309,357][500,462]       TextView         clickable=true  text='VIDEOS' desc=''
-[500,357][699,462]       TextView         clickable=true  text='IMAGES' desc=''
-[699,357][884,462]       TextView         clickable=true  text='BOOKS' desc=''
-[884,357][1080,462]      TextView         clickable=true  text='SHOPPING' desc=''
+[139,357][311,462]       TextView         clickable=true  text='MAPS' desc=''
+[311,357][481,462]       TextView         clickable=true  text='NEWS' desc=''
+[481,357][680,462]       TextView         clickable=true  text='IMAGES' desc=''
+[680,357][918,462]       TextView         clickable=true  text='SHOPPING' desc=''
+[918,357][1080,462]      TextView         clickable=true  text='VIDEOS' desc=''
 [417,63][669,200]        View             clickable=true  text='' desc='Go to Discover'
 [912,63][1059,189]       FrameLayout      clickable=true  text='' desc='Sign in'
 [21,231][147,357]        FrameLayout      clickable=true  text='' desc='Go to Discover'
-[189,231][901,357]       EditText         clickable=true  text='news' desc=''
+[189,231][901,357]       EditText         clickable=true  text='dominos' desc=''
 [922,231][1048,357]      ImageView        clickable=true  text='' desc='Voice Search'
 [32,1647][235,1794]      Button           clickable=true  text='' desc='Discover'
 [67,1737][199,1777]      TextView         clickable=false text='Discover' desc=''
@@ -247,242 +229,39 @@ no match; screen had:
 [907,1737][984,1777]     TextView         clickable=false text='More' desc=''
 -- 21 labelled nodes
 === try to connect (connect button centre + consent dialogs)
-no match; screen had:
-[0,357][139,462]         TextView         clickable=true  text='ALL' desc=''
-[139,357][309,462]       TextView         clickable=true  text='NEWS' desc=''
-[309,357][500,462]       TextView         clickable=true  text='VIDEOS' desc=''
-[500,357][699,462]       TextView         clickable=true  text='IMAGES' desc=''
-[699,357][884,462]       TextView         clickable=true  text='BOOKS' desc=''
-[884,357][1080,462]      TextView         clickable=true  text='SHOPPING' desc=''
-[417,63][669,200]        View             clickable=true  text='' desc='Go to Discover'
-[912,63][1059,189]       FrameLayout      clickable=true  text='' desc='Sign in'
-[0,63][1080,1649]        WebView          clickable=false text='news - Google Search' desc=''
-[0,0][0,0]               View             clickable=true  text='' desc='Skip to main content'
-[23,63][364,35]          TextView         clickable=false text='Skip to main content' desc=''
-[34,547][1048,710]       View             clickable=true  text='' desc='Google News news.google.com'
-[34,636][1048,710]       View             clickable=false text='Google News' desc=''
-[34,550][1048,605]       View             clickable=false text='news.google.com' desc=''
-[34,728][1048,835]       View             clickable=false text='Read full articles, watch videos, browse thousands of titles and more on the "Home page" topic with Google News.' desc=''
-[34,927][1048,1155]      View             clickable=true  text='' desc='Fox News - Breaking News Updates | Latest News Headlines | Photos ... www.foxnews.com'
-[34,1016][1048,1155]     View             clickable=false text='Fox News - Breaking News Updates | Latest News Headlines | Photos ...' desc=''
-[34,930][1048,985]       View             clickable=false text='www.foxnews.com' desc=''
-[34,1176][1048,1333]     View             clickable=false text='1 hour ago · Breaking News, Latest News and Current News from FOXNews.com. Breaking news and video. Latest Current News: U.S., World, Entertainment, Health, Business,\xa0...' desc=''
-[34,1425][1048,1649]     View             clickable=true  text='' desc='ABC News - Breaking News, Latest News and Videos abcnews.com'
-[34,1514][1048,1649]     View             clickable=false text='ABC News - Breaking News, Latest News and Videos' desc=''
-[34,1428][1048,1483]     View             clickable=false text='abcnews.com' desc=''
-[34,1674][1048,1649]     View             clickable=false text='1 hour ago · Your trusted source for breaking news, analysis, exclusive interviews, headlines, and videos at ABCNews.com.' desc=''
-[0,0][0,0]               View             clickable=true  text='' desc='NBC News - Breaking Headlines and Video Reports on World, U.S. and ... www.nbcnews.com'
-[0,0][0,0]               View             clickable=false text='NBC News - Breaking Headlines and Video Reports on World, U.S. and ...' desc=''
-[0,0][0,0]               View             clickable=false text='www.nbcnews.com' desc=''
-[0,0][0,0]               View             clickable=false text='52 minutes ago · Go to NBCNews.com for breaking news, videos, and the latest top stories in world news, business, politics, health and pop culture.' desc=''
-[0,0][0,0]               View             clickable=true  text='' desc='CNN: Breaking News, Latest News and Videos www.cnn.com'
-[0,0][0,0]               View             clickable=false text='CNN: Breaking News, Latest News and Videos' desc=''
-[0,0][0,0]               View             clickable=false text='www.cnn.com' desc=''
-[0,0][0,0]               View             clickable=false text='View the latest news and breaking news today for U.S., world, weather, entertainment, politics and health at CNN.com.' desc=''
-[0,0][0,0]               View             clickable=true  text='' desc='U.S. and World News Headlines : NPR www.npr.org › sections › news'
-[0,0][0,0]               View             clickable=false text='U.S. and World News Headlines : NPR' desc=''
-[0,0][0,0]               View             clickable=false text='www.npr.org › sections › news' desc=''
-[0,0][0,0]               View             clickable=false text='7 minutes ago · Breaking news, top national and world stories, politics, business and culture from NPR. Catch up on demand with NPR News Now, Up First and Consider This.' desc=''
-[0,0][0,0]               View             clickable=true  text='' desc='CBS News | Breaking News, Top Stories & Exclusive Coverage www.cbsnews.com'
-[0,0][0,0]               View             clickable=false text='CBS News | Breaking News, Top Stories & Exclusive Coverage' desc=''
-[0,0][0,0]               View             clickable=false text='www.cbsnews.com' desc=''
-[0,0][0,0]               View             clickable=false text="8 hours ago · Stay informed on today's latest breaking news and exclusive scoops from CBS News. Follow current events in the U.S. and around the world,\xa0..." desc=''
-[0,0][0,0]               View             clickable=false text='Images' desc=''
-[0,0][0,0]               View             clickable=true  text='' desc='View all'
-[0,0][0,0]               TextView         clickable=false text='View all' desc=''
-[0,0][0,0]               View             clickable=true  text='' desc='Fox News - Breaking News Updates | Latest News Headlines ...'
-[0,0][0,0]               Image            clickable=false text='Fox News - Breaking News Updates | Latest News Headlines ...' desc=''
-[0,0][0,0]               View             clickable=true  text='' desc='U.S. News | Latest National News, Videos & Photos - ABC News'
-[0,0][0,0]               Image            clickable=false text='U.S. News | Latest National News, Videos & Photos - ABC News' desc=''
-[0,0][0,0]               View             clickable=true  text='' desc='NPR - Breaking News, Analysis, Music, Arts & Podcasts : NPR'
-[0,0][0,0]               Image            clickable=false text='NPR - Breaking News, Analysis, Music, Arts & Podcasts : NPR' desc=''
-[0,0][0,0]               View             clickable=true  text='' desc='The Washington Post - Breaking news and latest headlines ...'
-[0,0][0,0]               Image            clickable=false text='The Washington Post - Breaking news and latest headlines ...' desc=''
-[0,0][0,0]               View             clickable=true  text='' desc="World news: Latest news, breaking news, today's news stories ..."
-[0,0][0,0]               Image            clickable=false text="World news: Latest news, breaking news, today's news stories ..." desc=''
-[0,0][0,0]               View             clickable=true  text='' desc='NBC News - Breaking Headlines and Video Reports on World ...'
-[0,0][0,0]               Image            clickable=false text='NBC News - Breaking Headlines and Video Reports on World ...' desc=''
-[0,0][0,0]               View             clickable=true  text='' desc='View all'
-[0,0][0,0]               View             clickable=false text='View all' desc=''
-[0,0][0,0]               View             clickable=true  text='' desc='Yahoo News: Latest and Breaking News, Headlines, Live Updates, and More www.yahoo.com › news'
-[0,0][0,0]               View             clickable=false text='Yahoo News: Latest and Breaking News, Headlines, Live Updates, and More' desc=''
-[0,0][0,0]               View             clickable=false text='www.yahoo.com › news' desc=''
-[0,0][0,0]               View             clickable=false text='29 minutes ago · The latest news and headlines from Yahoo News. Get breaking news stories and in-depth coverage with videos and photos.' desc=''
-[0,0][0,0]               View             clickable=false text='People also search for' desc=''
-[0,0][0,0]               View             clickable=true  text='' desc='Local news'
-[0,0][0,0]               View             clickable=false text='Local news' desc=''
-[0,0][0,0]               View             clickable=true  text='' desc='News MSN'
-[0,0][0,0]               View             clickable=false text='News MSN' desc=''
-[0,0][0,0]               View             clickable=true  text='' desc='News NYT'
-[0,0][0,0]               View             clickable=false text='News NYT' desc=''
-[0,0][0,0]               View             clickable=true  text='' desc='News breaking'
-[0,0][0,0]               View             clickable=false text='News breaking' desc=''
-[0,0][0,0]               View             clickable=true  text='' desc='News Yahoo'
-[0,0][0,0]               View             clickable=false text='News Yahoo' desc=''
-[0,0][0,0]               View             clickable=true  text='' desc='News Trump'
-[0,0][0,0]               View             clickable=false text='News Trump' desc=''
-[0,0][0,0]               View             clickable=true  text='' desc='BBC Home | Breaking News, World News, US News, Sports, Business ... www.bbc.com'
-[0,0][0,0]               View             clickable=false text='BBC Home | Breaking News, World News, US News, Sports, Business ...' desc=''
-[0,0][0,0]               View             clickable=false text='www.bbc.com' desc=''
-[0,0][0,0]               View             clickable=false text='3 hours ago · Visit BBC for trusted reporting on the latest world and US news, sports, business, climate, innovation, culture and much more.' desc=''
-[0,0][0,0]               View             clickable=false text='People also search for' desc=''
-[0,0][0,0]               View             clickable=true  text='' desc='News war'
-[0,0][0,0]               View             clickable=false text='News war' desc=''
-[0,0][0,0]               View             clickable=true  text='' desc='News today in the world'
-[0,0][0,0]               View             clickable=false text='News today in the world' desc=''
-[0,0][0,0]               View             clickable=true  text='' desc='Breaking News headlines today'
-[0,0][0,0]               View             clickable=false text='Breaking News headlines today' desc=''
-[0,0][0,0]               View             clickable=true  text='' desc='Next page'
-[0,0][0,0]               TextView         clickable=false text='Next >' desc=''
-[0,0][0,0]               View             clickable=false text='Washington DC (Hagerstown MD), Virginia' desc=''
-[0,0][0,0]               TextView         clickable=false text='From your IP address' desc=''
-[0,0][0,0]               TextView         clickable=false text='\xa0-\xa0' desc=''
-[0,0][0,0]               View             clickable=true  text='' desc='Learn more about this location'
-[0,0][0,0]               TextView         clickable=false text='Learn more' desc=''
-[0,0][0,0]               View             clickable=true  text='' desc='Settings'
-[0,0][0,0]               TextView         clickable=false text='Settings' desc=''
-[0,0][0,0]               View             clickable=true  text='' desc='Privacy'
-[0,0][0,0]               TextView         clickable=false text='Privacy' desc=''
-[0,0][0,0]               View             clickable=true  text='' desc='Terms'
-[0,0][0,0]               TextView         clickable=false text='Terms' desc=''
-[0,0][0,0]               TextView         clickable=false text='Search Modes' desc=''
-[21,231][147,357]        FrameLayout      clickable=true  text='' desc='Go to Discover'
-[189,231][901,357]       EditText         clickable=true  text='news' desc=''
-[922,231][1048,357]      ImageView        clickable=true  text='' desc='Voice Search'
-[32,1647][235,1794]      Button           clickable=true  text='' desc='Discover'
-[67,1737][199,1777]      TextView         clickable=false text='Discover' desc=''
-[235,1647][438,1794]     Button           clickable=true  text='' desc='Updates'
-[273,1737][399,1777]     TextView         clickable=false text='Updates' desc=''
-[438,1647][641,1794]     Button           clickable=true  text='' desc='Search'
-[488,1737][591,1777]     TextView         clickable=false text='Search' desc=''
-[641,1647][844,1794]     Button           clickable=true  text='' desc='Collections'
-[658,1737][827,1777]     TextView         clickable=false text='Collections' desc=''
-[844,1647][1048,1794]    Button           clickable=true  text='' desc='More'
-[907,1737][984,1777]     TextView         clickable=false text='More' desc=''
--- 111 labelled nodes
+  bash arg: -p
+  bash arg: com.solarvpn.client.android
+  bash arg: -c
+  bash arg: android.intent.category.LAUNCHER
+  bash arg: 1
+args: [-p, com.solarvpn.client.android, -c, android.intent.category.LAUNCHER, 1]
+ arg: "-p"
+ arg: "com.solarvpn.client.android"
+ arg: "-c"
+ arg: "android.intent.category.LAUNCHER"
+ arg: "1"
+data="com.solarvpn.client.android"
+data="android.intent.category.LAUNCHER"
+** No activities found to run, monkey aborted.
+tapping (539, 1705) for 'Accept & continue'''
 === screen 5 (after connect)
-[0,357][139,462]         TextView         clickable=true  text='ALL' desc=''
-[139,357][309,462]       TextView         clickable=true  text='NEWS' desc=''
-[309,357][500,462]       TextView         clickable=true  text='VIDEOS' desc=''
-[500,357][699,462]       TextView         clickable=true  text='IMAGES' desc=''
-[699,357][884,462]       TextView         clickable=true  text='BOOKS' desc=''
-[884,357][1080,462]      TextView         clickable=true  text='SHOPPING' desc=''
-[417,63][669,200]        View             clickable=true  text='' desc='Go to Discover'
-[912,63][1059,189]       FrameLayout      clickable=true  text='' desc='Sign in'
-[0,63][1080,1649]        WebView          clickable=false text='news - Google Search' desc=''
-[0,0][0,0]               View             clickable=true  text='' desc='Skip to main content'
-[23,63][364,35]          TextView         clickable=false text='Skip to main content' desc=''
-[34,547][1048,710]       View             clickable=true  text='' desc='Google News news.google.com'
-[34,636][1048,710]       View             clickable=false text='Google News' desc=''
-[34,550][1048,605]       View             clickable=false text='news.google.com' desc=''
-[34,728][1048,835]       View             clickable=false text='Read full articles, watch videos, browse thousands of titles and more on the "Home page" topic with Google News.' desc=''
-[34,927][1048,1155]      View             clickable=true  text='' desc='Fox News - Breaking News Updates | Latest News Headlines | Photos ... www.foxnews.com'
-[34,1016][1048,1155]     View             clickable=false text='Fox News - Breaking News Updates | Latest News Headlines | Photos ...' desc=''
-[34,930][1048,985]       View             clickable=false text='www.foxnews.com' desc=''
-[34,1176][1048,1333]     View             clickable=false text='1 hour ago · Breaking News, Latest News and Current News from FOXNews.com. Breaking news and video. Latest Current News: U.S., World, Entertainment, Health, Business,\xa0...' desc=''
-[34,1425][1048,1649]     View             clickable=true  text='' desc='ABC News - Breaking News, Latest News and Videos abcnews.com'
-[34,1514][1048,1649]     View             clickable=false text='ABC News - Breaking News, Latest News and Videos' desc=''
-[34,1428][1048,1483]     View             clickable=false text='abcnews.com' desc=''
-[34,1674][1048,1649]     View             clickable=false text='1 hour ago · Your trusted source for breaking news, analysis, exclusive interviews, headlines, and videos at ABCNews.com.' desc=''
-[0,0][0,0]               View             clickable=true  text='' desc='NBC News - Breaking Headlines and Video Reports on World, U.S. and ... www.nbcnews.com'
-[0,0][0,0]               View             clickable=false text='NBC News - Breaking Headlines and Video Reports on World, U.S. and ...' desc=''
-[0,0][0,0]               View             clickable=false text='www.nbcnews.com' desc=''
-[0,0][0,0]               View             clickable=false text='52 minutes ago · Go to NBCNews.com for breaking news, videos, and the latest top stories in world news, business, politics, health and pop culture.' desc=''
-[0,0][0,0]               View             clickable=true  text='' desc='CNN: Breaking News, Latest News and Videos www.cnn.com'
-[0,0][0,0]               View             clickable=false text='CNN: Breaking News, Latest News and Videos' desc=''
-[0,0][0,0]               View             clickable=false text='www.cnn.com' desc=''
-[0,0][0,0]               View             clickable=false text='View the latest news and breaking news today for U.S., world, weather, entertainment, politics and health at CNN.com.' desc=''
-[0,0][0,0]               View             clickable=true  text='' desc='U.S. and World News Headlines : NPR www.npr.org › sections › news'
-[0,0][0,0]               View             clickable=false text='U.S. and World News Headlines : NPR' desc=''
-[0,0][0,0]               View             clickable=false text='www.npr.org › sections › news' desc=''
-[0,0][0,0]               View             clickable=false text='7 minutes ago · Breaking news, top national and world stories, politics, business and culture from NPR. Catch up on demand with NPR News Now, Up First and Consider This.' desc=''
-[0,0][0,0]               View             clickable=true  text='' desc='CBS News | Breaking News, Top Stories & Exclusive Coverage www.cbsnews.com'
-[0,0][0,0]               View             clickable=false text='CBS News | Breaking News, Top Stories & Exclusive Coverage' desc=''
-[0,0][0,0]               View             clickable=false text='www.cbsnews.com' desc=''
-[0,0][0,0]               View             clickable=false text="8 hours ago · Stay informed on today's latest breaking news and exclusive scoops from CBS News. Follow current events in the U.S. and around the world,\xa0..." desc=''
-[0,0][0,0]               View             clickable=false text='Images' desc=''
-[0,0][0,0]               View             clickable=true  text='' desc='View all'
-[0,0][0,0]               TextView         clickable=false text='View all' desc=''
-[0,0][0,0]               View             clickable=true  text='' desc='Fox News - Breaking News Updates | Latest News Headlines ...'
-[0,0][0,0]               Image            clickable=false text='Fox News - Breaking News Updates | Latest News Headlines ...' desc=''
-[0,0][0,0]               View             clickable=true  text='' desc='U.S. News | Latest National News, Videos & Photos - ABC News'
-[0,0][0,0]               Image            clickable=false text='U.S. News | Latest National News, Videos & Photos - ABC News' desc=''
-[0,0][0,0]               View             clickable=true  text='' desc='NPR - Breaking News, Analysis, Music, Arts & Podcasts : NPR'
-[0,0][0,0]               Image            clickable=false text='NPR - Breaking News, Analysis, Music, Arts & Podcasts : NPR' desc=''
-[0,0][0,0]               View             clickable=true  text='' desc='The Washington Post - Breaking news and latest headlines ...'
-[0,0][0,0]               Image            clickable=false text='The Washington Post - Breaking news and latest headlines ...' desc=''
-[0,0][0,0]               View             clickable=true  text='' desc="World news: Latest news, breaking news, today's news stories ..."
-[0,0][0,0]               Image            clickable=false text="World news: Latest news, breaking news, today's news stories ..." desc=''
-[0,0][0,0]               View             clickable=true  text='' desc='NBC News - Breaking Headlines and Video Reports on World ...'
-[0,0][0,0]               Image            clickable=false text='NBC News - Breaking Headlines and Video Reports on World ...' desc=''
-[0,0][0,0]               View             clickable=true  text='' desc='View all'
-[0,0][0,0]               View             clickable=false text='View all' desc=''
-[0,0][0,0]               View             clickable=true  text='' desc='Yahoo News: Latest and Breaking News, Headlines, Live Updates, and More www.yahoo.com › news'
-[0,0][0,0]               View             clickable=false text='Yahoo News: Latest and Breaking News, Headlines, Live Updates, and More' desc=''
-[0,0][0,0]               View             clickable=false text='www.yahoo.com › news' desc=''
-[0,0][0,0]               View             clickable=false text='29 minutes ago · The latest news and headlines from Yahoo News. Get breaking news stories and in-depth coverage with videos and photos.' desc=''
-[0,0][0,0]               View             clickable=false text='People also search for' desc=''
-[0,0][0,0]               View             clickable=true  text='' desc='Local news'
-[0,0][0,0]               View             clickable=false text='Local news' desc=''
-[0,0][0,0]               View             clickable=true  text='' desc='News MSN'
-[0,0][0,0]               View             clickable=false text='News MSN' desc=''
-[0,0][0,0]               View             clickable=true  text='' desc='News NYT'
-[0,0][0,0]               View             clickable=false text='News NYT' desc=''
-[0,0][0,0]               View             clickable=true  text='' desc='News breaking'
-[0,0][0,0]               View             clickable=false text='News breaking' desc=''
-[0,0][0,0]               View             clickable=true  text='' desc='News Yahoo'
-[0,0][0,0]               View             clickable=false text='News Yahoo' desc=''
-[0,0][0,0]               View             clickable=true  text='' desc='News Trump'
-[0,0][0,0]               View             clickable=false text='News Trump' desc=''
-[0,0][0,0]               View             clickable=true  text='' desc='BBC Home | Breaking News, World News, US News, Sports, Business ... www.bbc.com'
-[0,0][0,0]               View             clickable=false text='BBC Home | Breaking News, World News, US News, Sports, Business ...' desc=''
-[0,0][0,0]               View             clickable=false text='www.bbc.com' desc=''
-[0,0][0,0]               View             clickable=false text='3 hours ago · Visit BBC for trusted reporting on the latest world and US news, sports, business, climate, innovation, culture and much more.' desc=''
-[0,0][0,0]               View             clickable=false text='People also search for' desc=''
-[0,0][0,0]               View             clickable=true  text='' desc='News war'
-[0,0][0,0]               View             clickable=false text='News war' desc=''
-[0,0][0,0]               View             clickable=true  text='' desc='News today in the world'
-[0,0][0,0]               View             clickable=false text='News today in the world' desc=''
-[0,0][0,0]               View             clickable=true  text='' desc='Breaking News headlines today'
-[0,0][0,0]               View             clickable=false text='Breaking News headlines today' desc=''
-[0,0][0,0]               View             clickable=true  text='' desc='Next page'
-[0,0][0,0]               TextView         clickable=false text='Next >' desc=''
-[0,0][0,0]               View             clickable=false text='Washington DC (Hagerstown MD), Virginia' desc=''
-[0,0][0,0]               TextView         clickable=false text='From your IP address' desc=''
-[0,0][0,0]               TextView         clickable=false text='\xa0-\xa0' desc=''
-[0,0][0,0]               View             clickable=true  text='' desc='Learn more about this location'
-[0,0][0,0]               TextView         clickable=false text='Learn more' desc=''
-[0,0][0,0]               View             clickable=true  text='' desc='Settings'
-[0,0][0,0]               TextView         clickable=false text='Settings' desc=''
-[0,0][0,0]               View             clickable=true  text='' desc='Privacy'
-[0,0][0,0]               TextView         clickable=false text='Privacy' desc=''
-[0,0][0,0]               View             clickable=true  text='' desc='Terms'
-[0,0][0,0]               TextView         clickable=false text='Terms' desc=''
-[0,0][0,0]               TextView         clickable=false text='Search Modes' desc=''
-[21,231][147,357]        FrameLayout      clickable=true  text='' desc='Go to Discover'
-[189,231][901,357]       EditText         clickable=true  text='news' desc=''
-[922,231][1048,357]      ImageView        clickable=true  text='' desc='Voice Search'
-[32,1647][235,1794]      Button           clickable=true  text='' desc='Discover'
-[67,1737][199,1777]      TextView         clickable=false text='Discover' desc=''
-[235,1647][438,1794]     Button           clickable=true  text='' desc='Updates'
-[273,1737][399,1777]     TextView         clickable=false text='Updates' desc=''
-[438,1647][641,1794]     Button           clickable=true  text='' desc='Search'
-[488,1737][591,1777]     TextView         clickable=false text='Search' desc=''
-[641,1647][844,1794]     Button           clickable=true  text='' desc='Collections'
-[658,1737][827,1777]     TextView         clickable=false text='Collections' desc=''
-[844,1647][1048,1794]    Button           clickable=true  text='' desc='More'
-[907,1737][984,1777]     TextView         clickable=false text='More' desc=''
--- 111 labelled nodes
+[42,462][402,533]        TextView         clickable=false text='Turn on sync?' desc=''
+[42,575][1038,632]       TextView         clickable=false text='Sync your passwords, history & more on all devices' desc=''
+[42,632][1038,726]       TextView         clickable=false text='Google may use your history to personalize Search, ads, and other Google services' desc=''
+[42,813][1038,864]       TextView         clickable=false text='You can always choose what to sync in settings.' desc=''
+[42,1626][280,1752]      Button           clickable=true  text='No thanks' desc=''
+[754,1626][1038,1752]    Button           clickable=true  text='Add account' desc=''
+-- 6 labelled nodes
 === vpn state
   NetworkAgentInfo{ ni{[type: MOBILE[LTE], state: CONNECTED/CONNECTED, reason: (unspecified), extra: epc.tmobile.com, failover: false, available: true, roaming: false]}  network{100}  nethandle{432902426637}  lp{{InterfaceName: eth0 LinkAddresses: [ fe80::5054:ff:fe12:3456/64,10.0.2.15/24,fec0::5054:ff:fe12:3456/64 ] DnsAddresses: [ /10.0.2.3 ] Domains: null MTU: 1500 TcpBufferSizes: 524288,1048576,2097152,262144,524288,1048576 Routes: [ ::/0 -> fe80::2 eth0 mtu 1500,0.0.0.0/0 -> 10.0.2.2 eth0 mtu 1500,fe80::/64 -> :: eth0 mtu 0,10.0.2.0/24 -> 0.0.0.0 eth0 mtu 0,fec0::/64 -> :: eth0 mtu 0 ]}}  nc{[ Transports: CELLULAR Capabilities: MMS&SUPL&DUN&FOTA&IMS&CBS&INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VPN&VALIDATED&NOT_ROAMING&NOT_CONGESTED&NOT_SUSPENDED LinkUpBandwidth>=15000Kbps LinkDnBandwidth>=30000Kbps Specifier: <TelephonyNetworkSpecifier [mSubId = 1]> RequestorUid: -1 RequestorPackageName: null]}  Score{50}  everValidated{true}  lastValidated{true}  created{true} lingering{false} explicitlySelected{false} acceptUnvalidated{false} everCaptivePortalDetected{false} lastCaptivePortalDetected{false} partialConnectivity{false} acceptPartialConnectivity{false} clat{mBaseIface: null, mIface: null, mState: IDLE} }
       NetworkRequest [ BACKGROUND_REQUEST id=2, [ Transports: CELLULAR Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VPN AdministratorUids: [] RequestorUid: 1000 RequestorPackageName: android] ]
       NetworkRequest [ LISTEN id=7, [ Transports: CELLULAR Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VPN Uid: 1000 AdministratorUids: [] RequestorUid: 1000 RequestorPackageName: android] ]
-  NetworkAgentInfo{ ni{[type: WIFI[], state: CONNECTED/CONNECTED, reason: (unspecified), extra: , failover: false, available: true, roaming: false]}  network{101}  nethandle{437197393933}  lp{{InterfaceName: wlan0 LinkAddresses: [ fe80::8fb:ab38:2d68:a19d/64,10.0.2.16/24,fec0::986d:6b56:537a:35f9/64,fec0::9574:8b50:1489:a086/64 ] DnsAddresses: [ /10.0.2.3 ] Domains: null MTU: 0 ServerAddress: /10.0.2.2 TcpBufferSizes: 524288,1048576,2097152,262144,524288,1048576 Routes: [ fe80::/64 -> :: wlan0 mtu 0,::/0 -> fe80::2 wlan0 mtu 0,fec0::/64 -> :: wlan0 mtu 0,10.0.2.0/24 -> 0.0.0.0 wlan0 mtu 0,0.0.0.0/0 -> 10.0.2.2 wlan0 mtu 0 ]}}  nc{[ Transports: WIFI Capabilities: NOT_METERED&INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VPN&VALIDATED&NOT_ROAMING&FOREGROUND&NOT_CONGESTED&NOT_SUSPENDED LinkUpBandwidth>=37000Kbps LinkDnBandwidth>=37000Kbps SignalStrength: -50 OwnerUid: 1000 SSID: "AndroidWifi" RequestorUid: -1 RequestorPackageName: null]}  Score{60}  everValidated{true}  lastValidated{true}  created{true} lingering{false} explicitlySelected{false} acceptUnvalidated{false} everCaptivePortalDetected{false} lastCaptivePortalDetected{false} partialConnectivity{false} acceptPartialConnectivity{false} clat{mBaseIface: null, mIface: null, mState: IDLE} }
+  NetworkAgentInfo{ ni{[type: WIFI[], state: CONNECTED/CONNECTED, reason: (unspecified), extra: , failover: false, available: true, roaming: false]}  network{101}  nethandle{437197393933}  lp{{InterfaceName: wlan0 LinkAddresses: [ fe80::ccd4:ccd5:b161:932f/64,10.0.2.16/24,fec0::e1a1:148a:3aa2:3b4a/64,fec0::94b7:ba56:6345:2d61/64 ] DnsAddresses: [ /10.0.2.3 ] Domains: null MTU: 0 ServerAddress: /10.0.2.2 TcpBufferSizes: 524288,1048576,2097152,262144,524288,1048576 Routes: [ fe80::/64 -> :: wlan0 mtu 0,::/0 -> fe80::2 wlan0 mtu 0,fec0::/64 -> :: wlan0 mtu 0,10.0.2.0/24 -> 0.0.0.0 wlan0 mtu 0,0.0.0.0/0 -> 10.0.2.2 wlan0 mtu 0 ]}}  nc{[ Transports: WIFI Capabilities: NOT_METERED&INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VPN&VALIDATED&NOT_ROAMING&FOREGROUND&NOT_CONGESTED&NOT_SUSPENDED LinkUpBandwidth>=37000Kbps LinkDnBandwidth>=37000Kbps SignalStrength: -50 OwnerUid: 1000 SSID: "AndroidWifi" RequestorUid: -1 RequestorPackageName: null]}  Score{60}  everValidated{true}  lastValidated{true}  created{true} lingering{false} explicitlySelected{false} acceptUnvalidated{false} everCaptivePortalDetected{false} lastCaptivePortalDetected{false} partialConnectivity{false} acceptPartialConnectivity{false} clat{mBaseIface: null, mIface: null, mState: IDLE} }
       NetworkRequest [ REQUEST id=1, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VPN AdministratorUids: [] RequestorUid: 1000 RequestorPackageName: android] ]
       NetworkRequest [ LISTEN id=5, [ Capabilities: NOT_RESTRICTED&TRUSTED&NOT_VPN&FOREGROUND Uid: 1000 AdministratorUids: [] RequestorUid: 1000 RequestorPackageName: android] ]
       NetworkRequest [ LISTEN id=6, [ Capabilities: NOT_RESTRICTED&TRUSTED&NOT_VPN&FOREGROUND Uid: 1000 AdministratorUids: [] RequestorUid: 1000 RequestorPackageName: android] ]
-      NetworkRequest [ LISTEN id=11, [ Transports: WIFI Capabilities: NOT_RESTRICTED&TRUSTED&NOT_VPN Uid: 1073 AdministratorUids: [] RequestorUid: 1073 RequestorPackageName: com.google.android.networkstack] ]
-      NetworkRequest [ LISTEN id=12, [ Transports: WIFI Capabilities: NOT_VPN AdministratorUids: [] RequestorUid: 10157 RequestorPackageName: com.android.systemui] ]
+      NetworkRequest [ LISTEN id=8, [ Transports: WIFI Capabilities: NOT_VPN AdministratorUids: [] RequestorUid: 10157 RequestorPackageName: com.android.systemui] ]
+      NetworkRequest [ LISTEN id=14, [ Transports: WIFI Capabilities: NOT_RESTRICTED&TRUSTED&NOT_VPN Uid: 1073 AdministratorUids: [] RequestorUid: 1073 RequestorPackageName: com.google.android.networkstack] ]
       NetworkRequest [ REQUEST id=15, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VPN AdministratorUids: [] RequestorUid: 1073 RequestorPackageName: com.google.android.networkstack] ]
 grep: write error: Broken pipe
 0:	from all lookup local 
@@ -492,129 +271,12 @@ grep: write error: Broken pipe
 10500:	from all iif lo oif eth0 uidrange 0-0 lookup 1014 
 13000:	from all fwmark 0x10063/0x1ffff iif lo lookup 97 
 === logcat after connect
-12-15 22:56:05.570   500  2899 I BootReceiver: Checking for fsck errors
-12-15 22:56:05.988   500   541 I ActivityManager: Start proc 2907:com.google.android.apps.docs/u0a139 for content provider {com.google.android.apps.docs/com.google.android.apps.docs.storagebackend.StorageBackendContentProvider}
+12-15 23:27:23.318   497  1648 E TaskPersister: File error accessing recents directory (directory doesn't exist?).
+12-15 23:27:33.704   497   537 I ActivityManager: Start proc 3054:com.google.android.apps.docs/u0a139 for content provider {com.google.android.apps.docs/com.google.android.apps.docs.storagebackend.StorageBackendContentProvider}
+12-15 23:27:34.207   497  3112 I BootReceiver: Checking for fsck errors
 === app storage
+restarting adbd as root
+tar pull rc=0 size=1024
 === dump the room db (the panel's server list lands here)
 === wg material in app storage
 === full logcat tail
-12-15 22:59:48.357   291  6280 E android.hardware.audio.service.ranchu: device/generic/goldfish/audio/talsa.cpp:pcmRead:189 failure: false
-12-15 22:59:48.357   291  6280 E android.hardware.audio.service.ranchu: pcmRead:188 pcm_read failed with cannot prepare channel: Device or resource busy (-16)
-12-15 22:59:48.357   291  6280 E android.hardware.audio.service.ranchu: device/generic/goldfish/audio/talsa.cpp:pcmRead:189 failure: false
-12-15 22:59:48.357   291  6280 E android.hardware.audio.service.ranchu: pcmRead:188 pcm_read failed with cannot prepare channel: Device or resource busy (-16)
-12-15 22:59:48.357   291  6280 E android.hardware.audio.service.ranchu: device/generic/goldfish/audio/talsa.cpp:pcmRead:189 failure: false
-12-15 22:59:48.357   291  6280 E android.hardware.audio.service.ranchu: pcmRead:188 pcm_read failed with cannot prepare channel: Device or resource busy (-16)
-12-15 22:59:48.357   291  6280 E android.hardware.audio.service.ranchu: device/generic/goldfish/audio/talsa.cpp:pcmRead:189 failure: false
-12-15 22:59:48.357   291  6280 E android.hardware.audio.service.ranchu: pcmRead:188 pcm_read failed with cannot prepare channel: Device or resource busy (-16)
-12-15 22:59:48.357   291  6280 E android.hardware.audio.service.ranchu: device/generic/goldfish/audio/talsa.cpp:pcmRead:189 failure: false
-12-15 22:59:48.357   291  6280 E android.hardware.audio.service.ranchu: pcmRead:188 pcm_read failed with cannot prepare channel: Device or resource busy (-16)
-12-15 22:59:48.357   291  6280 E android.hardware.audio.service.ranchu: device/generic/goldfish/audio/talsa.cpp:pcmRead:189 failure: false
-12-15 22:59:48.357   291  6280 E android.hardware.audio.service.ranchu: pcmRead:188 pcm_read failed with cannot prepare channel: Device or resource busy (-16)
-12-15 22:59:48.357   291  6280 E android.hardware.audio.service.ranchu: device/generic/goldfish/audio/talsa.cpp:pcmRead:189 failure: false
-12-15 22:59:48.357   291  6280 E android.hardware.audio.service.ranchu: pcmRead:188 pcm_read failed with cannot prepare channel: Device or resource busy (-16)
-12-15 22:59:48.357   291  6280 E android.hardware.audio.service.ranchu: device/generic/goldfish/audio/talsa.cpp:pcmRead:189 failure: false
-12-15 22:59:48.357   291  6280 E android.hardware.audio.service.ranchu: pcmRead:188 pcm_read failed with cannot prepare channel: Device or resource busy (-16)
-12-15 22:59:48.357   291  6280 E android.hardware.audio.service.ranchu: device/generic/goldfish/audio/talsa.cpp:pcmRead:189 failure: false
-12-15 22:59:48.357   291  6280 E android.hardware.audio.service.ranchu: pcmRead:188 pcm_read failed with cannot prepare channel: Device or resource busy (-16)
-12-15 22:59:48.357   291  6280 E android.hardware.audio.service.ranchu: device/generic/goldfish/audio/talsa.cpp:pcmRead:189 failure: false
-12-15 22:59:48.357   291  6280 E android.hardware.audio.service.ranchu: pcmRead:188 pcm_read failed with cannot prepare channel: Device or resource busy (-16)
-12-15 22:59:48.357   291  6280 E android.hardware.audio.service.ranchu: device/generic/goldfish/audio/talsa.cpp:pcmRead:189 failure: false
-12-15 22:59:48.357   291  6280 E android.hardware.audio.service.ranchu: pcmRead:188 pcm_read failed with cannot prepare channel: Device or resource busy (-16)
-12-15 22:59:48.357   291  6280 E android.hardware.audio.service.ranchu: device/generic/goldfish/audio/talsa.cpp:pcmRead:189 failure: false
-12-15 22:59:48.357   291  6280 E android.hardware.audio.service.ranchu: pcmRead:188 pcm_read failed with cannot prepare channel: Device or resource busy (-16)
-12-15 22:59:48.357   291  6280 E android.hardware.audio.service.ranchu: device/generic/goldfish/audio/talsa.cpp:pcmRead:189 failure: false
-12-15 22:59:48.357   291  6280 E android.hardware.audio.service.ranchu: pcmRead:188 pcm_read failed with cannot prepare channel: Device or resource busy (-16)
-12-15 22:59:48.357   291  6280 E android.hardware.audio.service.ranchu: device/generic/goldfish/audio/talsa.cpp:pcmRead:189 failure: false
-12-15 22:59:48.357   291  6280 E android.hardware.audio.service.ranchu: pcmRead:188 pcm_read failed with cannot prepare channel: Device or resource busy (-16)
-12-15 22:59:48.357   291  6280 E android.hardware.audio.service.ranchu: device/generic/goldfish/audio/talsa.cpp:pcmRead:189 failure: false
-12-15 22:59:48.357   291  6280 E android.hardware.audio.service.ranchu: pcmRead:188 pcm_read failed with cannot prepare channel: Device or resource busy (-16)
-12-15 22:59:48.357   291  6280 E android.hardware.audio.service.ranchu: device/generic/goldfish/audio/talsa.cpp:pcmRead:189 failure: false
-12-15 22:59:48.357   291  6280 E android.hardware.audio.service.ranchu: pcmRead:188 pcm_read failed with cannot prepare channel: Device or resource busy (-16)
-12-15 22:59:48.357   291  6280 E android.hardware.audio.service.ranchu: device/generic/goldfish/audio/talsa.cpp:pcmRead:189 failure: false
-12-15 22:59:48.357   291  6280 E android.hardware.audio.service.ranchu: pcmRead:188 pcm_read failed with cannot prepare channel: Device or resource busy (-16)
-12-15 22:59:48.357   291  6280 E android.hardware.audio.service.ranchu: device/generic/goldfish/audio/talsa.cpp:pcmRead:189 failure: false
-12-15 22:59:48.357   291  6280 E android.hardware.audio.service.ranchu: pcmRead:188 pcm_read failed with cannot prepare channel: Device or resource busy (-16)
-12-15 22:59:48.357   291  6280 E android.hardware.audio.service.ranchu: device/generic/goldfish/audio/talsa.cpp:pcmRead:189 failure: false
-12-15 22:59:48.357   291  6280 E android.hardware.audio.service.ranchu: pcmRead:188 pcm_read failed with cannot prepare channel: Device or resource busy (-16)
-12-15 22:59:48.357   291  6280 E android.hardware.audio.service.ranchu: device/generic/goldfish/audio/talsa.cpp:pcmRead:189 failure: false
-12-15 22:59:48.357   291  6280 E android.hardware.audio.service.ranchu: pcmRead:188 pcm_read failed with cannot prepare channel: Device or resource busy (-16)
-12-15 22:59:48.357   291  6280 E android.hardware.audio.service.ranchu: device/generic/goldfish/audio/talsa.cpp:pcmRead:189 failure: false
-12-15 22:59:48.357   291  6280 E android.hardware.audio.service.ranchu: pcmRead:188 pcm_read failed with cannot prepare channel: Device or resource busy (-16)
-12-15 22:59:48.357   291  6280 E android.hardware.audio.service.ranchu: device/generic/goldfish/audio/talsa.cpp:pcmRead:189 failure: false
-12-15 22:59:48.357   291  6280 E android.hardware.audio.service.ranchu: pcmRead:188 pcm_read failed with cannot prepare channel: Device or resource busy (-16)
-12-15 22:59:48.357   291  6280 E android.hardware.audio.service.ranchu: device/generic/goldfish/audio/talsa.cpp:pcmRead:189 failure: false
-12-15 22:59:48.357   291  6280 E android.hardware.audio.service.ranchu: pcmRead:188 pcm_read failed with cannot prepare channel: Device or resource busy (-16)
-12-15 22:59:48.357   291  6280 E android.hardware.audio.service.ranchu: device/generic/goldfish/audio/talsa.cpp:pcmRead:189 failure: false
-12-15 22:59:48.357   291  6280 E android.hardware.audio.service.ranchu: pcmRead:188 pcm_read failed with cannot prepare channel: Device or resource busy (-16)
-12-15 22:59:48.357   291  6280 E android.hardware.audio.service.ranchu: device/generic/goldfish/audio/talsa.cpp:pcmRead:189 failure: false
-12-15 22:59:48.357   291  6280 E android.hardware.audio.service.ranchu: pcmRead:188 pcm_read failed with cannot prepare channel: Device or resource busy (-16)
-12-15 22:59:48.357   291  6280 E android.hardware.audio.service.ranchu: device/generic/goldfish/audio/talsa.cpp:pcmRead:189 failure: false
-12-15 22:59:48.357   291  6280 E android.hardware.audio.service.ranchu: pcmRead:188 pcm_read failed with cannot prepare channel: Device or resource busy (-16)
-12-15 22:59:48.357   291  6280 E android.hardware.audio.service.ranchu: device/generic/goldfish/audio/talsa.cpp:pcmRead:189 failure: false
-12-15 22:59:48.357   291  6280 E android.hardware.audio.service.ranchu: pcmRead:188 pcm_read failed with cannot prepare channel: Device or resource busy (-16)
-12-15 22:59:48.357   291  6280 E android.hardware.audio.service.ranchu: device/generic/goldfish/audio/talsa.cpp:pcmRead:189 failure: false
-12-15 22:59:48.357   291  6280 E android.hardware.audio.service.ranchu: pcmRead:188 pcm_read failed with cannot prepare channel: Device or resource busy (-16)
-12-15 22:59:48.357   291  6280 E android.hardware.audio.service.ranchu: device/generic/goldfish/audio/talsa.cpp:pcmRead:189 failure: false
-12-15 22:59:48.357   291  6280 E android.hardware.audio.service.ranchu: pcmRead:188 pcm_read failed with cannot prepare channel: Device or resource busy (-16)
-12-15 22:59:48.357   291  6280 E android.hardware.audio.service.ranchu: device/generic/goldfish/audio/talsa.cpp:pcmRead:189 failure: false
-12-15 22:59:48.357   291  6280 E android.hardware.audio.service.ranchu: pcmRead:188 pcm_read failed with cannot prepare channel: Device or resource busy (-16)
-12-15 22:59:48.357   291  6280 E android.hardware.audio.service.ranchu: device/generic/goldfish/audio/talsa.cpp:pcmRead:189 failure: false
-12-15 22:59:48.357   291  6280 E android.hardware.audio.service.ranchu: pcmRead:188 pcm_read failed with cannot prepare channel: Device or resource busy (-16)
-12-15 22:59:48.357   291  6280 E android.hardware.audio.service.ranchu: device/generic/goldfish/audio/talsa.cpp:pcmRead:189 failure: false
-12-15 22:59:48.357   291  6280 E android.hardware.audio.service.ranchu: pcmRead:188 pcm_read failed with cannot prepare channel: Device or resource busy (-16)
-12-15 22:59:48.357   291  6280 E android.hardware.audio.service.ranchu: device/generic/goldfish/audio/talsa.cpp:pcmRead:189 failure: false
-12-15 22:59:48.357   291  6280 E android.hardware.audio.service.ranchu: pcmRead:188 pcm_read failed with cannot prepare channel: Device or resource busy (-16)
-12-15 22:59:48.357   291  6280 E android.hardware.audio.service.ranchu: device/generic/goldfish/audio/talsa.cpp:pcmRead:189 failure: false
-12-15 22:59:48.357   291  6280 E android.hardware.audio.service.ranchu: pcmRead:188 pcm_read failed with cannot prepare channel: Device or resource busy (-16)
-12-15 22:59:48.357   291  6280 E android.hardware.audio.service.ranchu: pcmRead:188 pcm_read failed with cannot prepare channel: Device or resource busy (-16)
-12-15 22:59:48.357   291  6280 E android.hardware.audio.service.ranchu: device/generic/goldfish/audio/talsa.cpp:pcmRead:189 failure: false
-12-15 22:59:48.357   291  6280 E android.hardware.audio.service.ranchu: pcmRead:188 pcm_read failed with cannot prepare channel: Device or resource busy (-16)
-12-15 22:59:48.357   291  6280 E android.hardware.audio.service.ranchu: device/generic/goldfish/audio/talsa.cpp:pcmRead:189 failure: false
-12-15 22:59:48.357   291  6280 E android.hardware.audio.service.ranchu: pcmRead:188 pcm_read failed with cannot prepare channel: Device or resource busy (-16)
-12-15 22:59:48.357   291  6280 E android.hardware.audio.service.ranchu: device/generic/goldfish/audio/talsa.cpp:pcmRead:189 failure: false
-12-15 22:59:48.357   291  6280 E android.hardware.audio.service.ranchu: pcmRead:188 pcm_read failed with cannot prepare channel: Device or resource busy (-16)
-12-15 22:59:48.357   291  6280 E android.hardware.audio.service.ranchu: device/generic/goldfish/audio/talsa.cpp:pcmRead:189 failure: false
-12-15 22:59:48.357   291  6280 E android.hardware.audio.service.ranchu: pcmRead:188 pcm_read failed with cannot prepare channel: Device or resource busy (-16)
-12-15 22:59:48.357   291  6280 E android.hardware.audio.service.ranchu: device/generic/goldfish/audio/talsa.cpp:pcmRead:189 failure: false
-12-15 22:59:48.357   291  6280 E android.hardware.audio.service.ranchu: pcmRead:188 pcm_read failed with cannot prepare channel: Device or resource busy (-16)
-12-15 22:59:48.357   291  6280 E android.hardware.audio.service.ranchu: device/generic/goldfish/audio/talsa.cpp:pcmRead:189 failure: false
-12-15 22:59:48.357   291  6280 E android.hardware.audio.service.ranchu: pcmRead:188 pcm_read failed with cannot prepare channel: Device or resource busy (-16)
-12-15 22:59:48.357   291  6280 E android.hardware.audio.service.ranchu: device/generic/goldfish/audio/talsa.cpp:pcmRead:189 failure: false
-12-15 22:59:48.357   291  6280 E android.hardware.audio.service.ranchu: pcmRead:188 pcm_read failed with cannot prepare channel: Device or resource busy (-16)
-12-15 22:59:48.357   291  6280 E android.hardware.audio.service.ranchu: device/generic/goldfish/audio/talsa.cpp:pcmRead:189 failure: false
-12-15 22:59:48.357   291  6280 E android.hardware.audio.service.ranchu: pcmRead:188 pcm_read failed with cannot prepare channel: Device or resource busy (-16)
-12-15 22:59:48.357   291  6280 E android.hardware.audio.service.ranchu: device/generic/goldfish/audio/talsa.cpp:pcmRead:189 failure: false
-12-15 22:59:48.357   291  6280 E android.hardware.audio.service.ranchu: pcmRead:188 pcm_read failed with cannot prepare channel: Device or resource busy (-16)
-12-15 22:59:48.357   291  6280 E android.hardware.audio.service.ranchu: device/generic/goldfish/audio/talsa.cpp:pcmRead:189 failure: false
-12-15 22:59:48.357   291  6280 E android.hardware.audio.service.ranchu: pcmRead:188 pcm_read failed with cannot prepare channel: Device or resource busy (-16)
-12-15 22:59:48.357   291  6280 E android.hardware.audio.service.ranchu: device/generic/goldfish/audio/talsa.cpp:pcmRead:189 failure: false
-12-15 22:59:48.357   291  6280 E android.hardware.audio.service.ranchu: pcmRead:188 pcm_read failed with cannot prepare channel: Device or resource busy (-16)
-12-15 22:59:48.357   291  6280 E android.hardware.audio.service.ranchu: device/generic/goldfish/audio/talsa.cpp:pcmRead:189 failure: false
-12-15 22:59:48.357   291  6280 E android.hardware.audio.service.ranchu: pcmRead:188 pcm_read failed with cannot prepare channel: Device or resource busy (-16)
-12-15 22:59:48.357   291  6280 E android.hardware.audio.service.ranchu: device/generic/goldfish/audio/talsa.cpp:pcmRead:189 failure: false
-12-15 22:59:48.357   291  6280 E android.hardware.audio.service.ranchu: pcmRead:188 pcm_read failed with cannot prepare channel: Device or resource busy (-16)
-12-15 22:59:48.357   291  6280 E android.hardware.audio.service.ranchu: device/generic/goldfish/audio/talsa.cpp:pcmRead:189 failure: false
-12-15 22:59:48.357   291  6280 E android.hardware.audio.service.ranchu: pcmRead:188 pcm_read failed with cannot prepare channel: Device or resource busy (-16)
-12-15 22:59:48.357   291  6280 E android.hardware.audio.service.ranchu: device/generic/goldfish/audio/talsa.cpp:pcmRead:189 failure: false
-12-15 22:59:48.357   291  6280 E android.hardware.audio.service.ranchu: pcmRead:188 pcm_read failed with cannot prepare channel: Device or resource busy (-16)
-12-15 22:59:48.357   291  6280 E android.hardware.audio.service.ranchu: device/generic/goldfish/audio/talsa.cpp:pcmRead:189 failure: false
-12-15 22:59:48.358   291  6280 E android.hardware.audio.service.ranchu: pcmRead:188 pcm_read failed with cannot prepare channel: Device or resource busy (-16)
-12-15 22:59:48.358   291  6280 E android.hardware.audio.service.ranchu: device/generic/goldfish/audio/talsa.cpp:pcmRead:189 failure: false
-12-15 22:59:48.358   291  6280 E android.hardware.audio.service.ranchu: pcmRead:188 pcm_read failed with cannot prepare channel: Device or resource busy (-16)
-12-15 22:59:48.358   291  6280 E android.hardware.audio.service.ranchu: device/generic/goldfish/audio/talsa.cpp:pcmRead:189 failure: false
-12-15 22:59:48.358   291  6280 E android.hardware.audio.service.ranchu: pcmRead:188 pcm_read failed with cannot prepare channel: Device or resource busy (-16)
-12-15 22:59:48.358   291  6280 E android.hardware.audio.service.ranchu: device/generic/goldfish/audio/talsa.cpp:pcmRead:189 failure: false
-12-15 22:59:48.358   291  6280 E android.hardware.audio.service.ranchu: pcmRead:188 pcm_read failed with cannot prepare channel: Device or resource busy (-16)
-12-15 22:59:48.358   291  6280 E android.hardware.audio.service.ranchu: device/generic/goldfish/audio/talsa.cpp:pcmRead:189 failure: false
-12-15 22:59:48.358   291  6280 E android.hardware.audio.service.ranchu: pcmRead:188 pcm_read failed with cannot prepare channel: Device or resource busy (-16)
-12-15 22:59:48.358   291  6280 E android.hardware.audio.service.ranchu: device/generic/goldfish/audio/talsa.cpp:pcmRead:189 failure: false
-12-15 22:59:48.358   291  6280 E android.hardware.audio.service.ranchu: pcmRead:188 pcm_read failed with cannot prepare channel: Device or resource busy (-16)
-12-15 22:59:48.358   291  6280 E android.hardware.audio.service.ranchu: device/generic/goldfish/audio/talsa.cpp:pcmRead:189 failure: false
-12-15 22:59:48.358   291  6280 E android.hardware.audio.service.ranchu: pcmRead:188 pcm_read failed with cannot prepare channel: Device or resource busy (-16)
-12-15 22:59:48.358   291  6280 E android.hardware.audio.service.ranchu: device/generic/goldfish/audio/talsa.cpp:pcmRead:189 failure: false
-12-15 22:59:48.358   291  6280 E android.hardware.audio.service.ranchu: pcmRead:188 pcm_read failed with cannot prepare channel: Device or resource busy (-16)
-12-15 22:59:48.358   291  6280 E android.hardware.audio.service.ranchu: device/generic/goldfish/audio/talsa.cpp:pcmRead:189 failure: false
-12-15 22:59:48.358   291  6280 E android.hardware.audio.service.ranchu: pcmRead:188 pcm_read failed with cannot prepare channel: Device or resource busy (-16)
-12-15 22:59:48.358   291  6280 E android.hardware.audio.service.ranchu: device/generic/goldfish/audio/talsa.cpp:pcmRead:189 failure: false
-12-15 22:59:48.358   291  6280 E android.hardware.audio.service.ranchu: pcmRead:188 pcm_read failed with cannot prepare channel: Device or resource busy (-16)
-12-15 22:59:48.358   291  6280 E android.hardware.audio.service.ranchu: device/generic/goldfish/audio/talsa.cpp:pcmRead:189 failure: false

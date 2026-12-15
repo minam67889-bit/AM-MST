@@ -1,4 +1,2 @@
-find: ‘/tmp/appdata’: No such file or directory
 no solarvpn.db
 --- secret_shared_prefs
-find: ‘/tmp/appdata’: No such file or directory
