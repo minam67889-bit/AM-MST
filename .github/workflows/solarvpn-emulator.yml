@@ -148,12 +148,20 @@ jobs:
           adb exec-out screencap -p > /tmp/s1.png
           echo "=== screen 1"
           python3 "$GITHUB_WORKSPACE/tools/android_tap.py" list
-          echo "=== dismiss policy/dialogs"
-          python3 "$GITHUB_WORKSPACE/tools/android_tap.py" tap --text-re "(?i)agree|accept|ok|continue|start|skip|allow|later" --index 0
+          echo "=== agree on the privacy dialog (exact button + coordinate fallback)"
+          python3 "$GITHUB_WORKSPACE/tools/android_tap.py" tap --text-re "^Agree & Continue$" --index 0
+          sleep 3
+          adb shell input tap 540 1696
           sleep 15
           adb exec-out screencap -p > /tmp/s2.png
           echo "=== screen 2"
           python3 "$GITHUB_WORKSPACE/tools/android_tap.py" list
+          echo "=== maybe a sign-in wall: try to reach registration"
+          python3 "$GITHUB_WORKSPACE/tools/android_tap.py" tap --text-re "(?i)sign up|register|create account|get started" --index 0
+          sleep 8
+          python3 "$GITHUB_WORKSPACE/tools/android_tap.py" list
+          python3 "$GITHUB_WORKSPACE/tools/android_tap.py" tap --text-re "(?i)^skip$|later|guest|continue without|maybe later" --index 0
+          sleep 8
           echo "=== give the app time to fetch the server list"
           sleep 45
           adb exec-out screencap -p > /tmp/s3.png
@@ -161,6 +169,8 @@ jobs:
           python3 "$GITHUB_WORKSPACE/tools/android_tap.py" list
           echo "=== logcat"
           adb logcat -d | grep -iE "okhttp|web-api|solarvpn|wireguard|wg-|418|403|error|exception" | tail -80
+          echo "=== did the panel answer the app?"
+          adb logcat -d | grep -iE "web-api|module_server|module_auth|get-list|request-wg" | tail -40
           echo "=== try to connect"
           python3 "$GITHUB_WORKSPACE/tools/android_tap.py" tap --text-re "(?i)fastest|server|location|country" --index 0
           sleep 8
