@@ -1,0 +1,52 @@
+== https://web-api.solarvpn.com/
+http=418 type= size=0
+
+
+== https://web-api.solarvpn.com/api
+http=418 type= size=0
+
+
+== https://web-api.solarvpn.com/v1
+http=418 type= size=0
+
+
+== https://web-api.solarvpn.com/api/v1
+http=418 type= size=0
+
+
+== https://web-api.solarvpn.com/api/v1/servers
+http=418 type= size=0
+
+
+== https://web-api.solarvpn.com/servers
+http=418 type= size=0
+
+
+== https://web-api.solarvpn.com/api/servers
+http=418 type= size=0
+
+
+== https://web-api.solarvpn.com/v1/servers
+http=418 type= size=0
+
+
+== https://web-api.solarvpn.com/api/v1/configs
+http=418 type= size=0
+
+
+== https://web-api.solarvpn.com/configs
+http=418 type= size=0
+
+
+== https://web-api.solarvpn.com/api/v1/user
+http=418 type= size=0
+
+
+== https://web-api.solarvpn.com/user
+http=418 type= size=0
+
+
+== DNS
+web-api.solarvpn.com -> 2606:4700:3030::6815:2001
+solarvpn.com -> 2606:4700:3030::6815:1001
+solarvpn-7d681.appspot.com -> 2607:f8b0:400a:808::2014
