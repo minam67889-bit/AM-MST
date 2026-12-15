@@ -271,6 +271,29 @@ jobs:
           wc -l "$R/api-key-candidates.txt"
           head -30 "$R/api-key-candidates.txt"
 
+      - name: Exact request shape of the app
+        run: |
+          set +e
+          cd /tmp/svx/src
+          R="$GITHUB_WORKSPACE/analysis-solarvpn/report"
+          {
+            echo "=================== smali/wc/a.smali (interceptor)"
+            cat smali/wc/a.smali 2>/dev/null
+            echo "=================== smali/ga/z.smali"
+            cat smali/ga/z.smali 2>/dev/null | head -150
+            echo
+            echo "### every User-Agent context"
+            grep -rn -B 8 -A 8 '"User-Agent"' smali --include="*.smali" | head -120
+            echo
+            echo "### okhttp version string"
+            grep -rn "okhttp/" smali --include="*.smali" | head -10
+            echo
+            echo "### Accept / Accept-Language / Accept-Encoding setters"
+            grep -rn -B 4 -A 4 '"Accept-Language"\|"Accept-Encoding"' smali/wc smali/ga smali/s6 --include="*.smali" 2>/dev/null | head -60
+          } > "$R/ua-shape.txt" 2>&1
+          wc -l "$R/ua-shape.txt"
+          head -100 "$R/ua-shape.txt"
+
       - name: TLS impersonation (utls okhttp) and the full API flow
         run: |
           set +e
@@ -342,6 +365,7 @@ jobs:
           cp api-key-src.txt "$DEST/" 2>/dev/null
           cp api-key-candidates.txt "$DEST/" 2>/dev/null
           cp api-key-probe.txt "$DEST/" 2>/dev/null
+          cp ua-shape.txt "$DEST/" 2>/dev/null
           cp api-calls.log "$DEST/" 2>/dev/null
           cp api-probe2.log "$DEST/" 2>/dev/null
           cp api-register.log "$DEST/" 2>/dev/null
