@@ -7,6 +7,8 @@ package main
 
 import (
 	"bufio"
+	"bytes"
+	"compress/gzip"
 	"crypto/tls"
 	"encoding/json"
 	"flag"
@@ -21,6 +23,7 @@ import (
 
 	utls "github.com/refraction-networking/utls"
 	"golang.org/x/net/http2"
+	"golang.org/x/net/http2/hpack"
 )
 
 const base = "https://web-api.solarvpn.com"
@@ -43,6 +46,7 @@ type fingerprint struct {
 	spec utls.ClientHelloID // HelloRandomized etc.
 	plainTLS bool
 	alpnH2   bool           // same hello as `spec`, but offering ALPN h2 like real okhttp
+	framed   bool           // speak h2 with okhttp's frame fingerprint, not net/http's
 }
 
 // specWithH2 returns the spec of fp with ALPN swapped to ["h2","http/1.1"].
@@ -51,10 +55,16 @@ func (fp fingerprint) specWithH2() (*utls.ClientHelloSpec, error) {
 	if err != nil {
 		return nil, err
 	}
+	found := false
 	for index, ext := range spec.Extensions {
 		if _, isAlpn := ext.(*utls.ALPNExtension); isAlpn {
 			spec.Extensions[index] = &utls.ALPNExtension{AlpnProtocols: []string{"h2", "http/1.1"}}
+			found = true
 		}
+	}
+	if !found {
+		spec.Extensions = append(spec.Extensions,
+			&utls.ALPNExtension{AlpnProtocols: []string{"h2", "http/1.1"}})
 	}
 	return &spec, nil
 }
@@ -200,6 +210,118 @@ func h2Do(client *http.Client, step, method, path string, headers map[string]str
 	return resp.StatusCode, string(raw)
 }
 
+// rawH2Do reproduces okhttp's HTTP/2 client fingerprint: settings
+// 1:65536,2:0,4:6291456,6:262144, connection window update 15663105 and the
+// pseudo-header order :method,:authority,:scheme,:path. Used when plain
+// net/http h2 fingerprints are still rejected.
+func rawH2Do(fp fingerprint, step, method, path string, extra [][2]string, body string) (int, string) {
+	conn, proto, err := fp.dial()
+	if err != nil {
+		logrec(step, method, path, 0, "dial: "+err.Error())
+		return 0, ""
+	}
+	defer conn.Close()
+	if proto != "h2" {
+		logrec(step, method, path, 0, "framed-h2 needs ALPN h2, got "+proto)
+		return 0, ""
+	}
+	conn.SetDeadline(time.Now().Add(30 * time.Second))
+	if _, err := conn.Write([]byte(http2.ClientPreface)); err != nil {
+		logrec(step, method, path, 0, "preface: "+err.Error())
+		return 0, ""
+	}
+	framer := http2.NewFramer(conn, conn)
+	framer.WriteSettings(
+		http2.Setting{ID: http2.SettingHeaderTableSize, Val: 65536},
+		http2.Setting{ID: http2.SettingEnablePush, Val: 0},
+		http2.Setting{ID: http2.SettingInitialWindowSize, Val: 6291456},
+		http2.Setting{ID: http2.SettingMaxHeaderListSize, Val: 262144},
+	)
+	framer.WriteWindowUpdate(0, 15663105)
+
+	var block bytes.Buffer
+	encoder := hpack.NewEncoder(&block)
+	// pseudo-header order m,a,s,p (okhttp)
+	_ = encoder.WriteField(hpack.HeaderField{Name: ":method", Value: method})
+	_ = encoder.WriteField(hpack.HeaderField{Name: ":authority", Value: "web-api.solarvpn.com"})
+	_ = encoder.WriteField(hpack.HeaderField{Name: ":scheme", Value: "https"})
+	_ = encoder.WriteField(hpack.HeaderField{Name: ":path", Value: path})
+	_ = encoder.WriteField(hpack.HeaderField{Name: "content-type", Value: "application/json"})
+	for _, kv := range extra {
+		_ = encoder.WriteField(hpack.HeaderField{Name: strings.ToLower(kv[0]), Value: kv[1]})
+	}
+	_ = encoder.WriteField(hpack.HeaderField{Name: "accept", Value: "application/json"})
+	_ = encoder.WriteField(hpack.HeaderField{Name: "accept-encoding", Value: "gzip"})
+	_ = encoder.WriteField(hpack.HeaderField{Name: "user-agent", Value: "okhttp/4.12.0"})
+
+	endStream := body == ""
+	if err := framer.WriteHeaders(http2.HeadersFrameParam{
+		StreamID:      1,
+		BlockFragment: block.Bytes(),
+		EndStream:     endStream,
+		EndHeaders:    true,
+	}); err != nil {
+		logrec(step, method, path, 0, "headers: "+err.Error())
+		return 0, ""
+	}
+	if !endStream {
+		framer.WriteData(1, true, []byte(body))
+	}
+
+	var payload bytes.Buffer
+	var headers bytes.Buffer
+	statusCode := 0
+	for {
+		frame, err := framer.ReadFrame()
+		if err != nil {
+			logrec(step, method, path, 0, "frames: "+err.Error())
+			return 0, ""
+		}
+		switch typed := frame.(type) {
+		case *http2.SettingsFrame:
+			if !typed.IsAck() {
+				framer.WriteSettingsAck()
+			}
+		case *http2.HeadersFrame:
+			headers.Write(typed.HeaderBlockFragment())
+			if typed.StreamEnded() {
+				goto done
+			}
+		case *http2.DataFrame:
+			payload.Write(typed.Data())
+			if typed.StreamEnded() {
+				goto done
+			}
+		case *http2.GoAwayFrame:
+			logrec(step, method, path, 0, fmt.Sprintf("goaway code=%v", typed.ErrCode))
+			return 0, ""
+		case *http2.RSTStreamFrame:
+			logrec(step, method, path, 0, "rst stream")
+			return 0, ""
+		}
+	}
+done:
+	decoder := hpack.NewDecoder(4096, nil)
+	fields, err := decoder.DecodeFull(headers.Bytes())
+	if err == nil {
+		for _, field := range fields {
+			if field.Name == ":status" {
+				fmt.Sscanf(field.Value, "%d", &statusCode)
+			}
+		}
+	}
+	raw := payload.Bytes()
+	if bytes.Contains(raw, []byte{0x1f, 0x8b}) { // gzip magic
+		if reader, err := gzip.NewReader(bytes.NewReader(raw)); err == nil {
+			if decoded, err := io.ReadAll(io.LimitReader(reader, 400_000)); err == nil {
+				raw = decoded
+			}
+		}
+	}
+	logrec(step, method, path, statusCode, string(raw))
+	return statusCode, string(raw)
+}
+
 // probeOnce issues one GET against path with fp's stack (h1 raw or h2).
 func probeOnce(fp fingerprint, path string) (int, string, string) {
 	conn, proto, err := fp.dial()
@@ -207,6 +329,10 @@ func probeOnce(fp fingerprint, path string) (int, string, string) {
 		return 0, "dial: " + err.Error(), ""
 	}
 	defer conn.Close()
+	if proto == "h2" && fp.framed {
+		status, body := rawH2Do(fp, "probe", "GET", path, nil, "")
+		return status, body, proto
+	}
 	if proto == "h2" {
 		// one-shot h2 request via a transport pinned to this fingerprint
 		client := h2Client(fp)
@@ -288,7 +414,8 @@ func main() {
 	}
 
 	fingerprints = append(fingerprints,
-		fingerprint{name: "android11-okhttp+alpn-h2", spec: utls.HelloAndroid_11_OkHttp, alpnH2: true})
+		fingerprint{name: "android11-okhttp+alpn-h2", spec: utls.HelloAndroid_11_OkHttp, alpnH2: true},
+		fingerprint{name: "okhttp-h2-framed", spec: utls.HelloAndroid_11_OkHttp, alpnH2: true, framed: true})
 
 	// control: is the marketing website open from this network at all?
 	{
