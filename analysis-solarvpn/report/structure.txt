@@ -2,26 +2,189 @@
 /tmp/sv/manifest.bin: Android binary XML
 
 ### manifest (decoded)
-<?xml version="1.0" encoding="utf-8" standalone="no"?><manifest xmlns:android="http://schemas.android.com/apk/res/android" android:splitTypes="base__density" package="com.solarvpn.client.android" split="config.xxhdpi">
-    <application android:extractNativeLibs="true" android:hasCode="false">
+<?xml version="1.0" encoding="utf-8" standalone="no"?><manifest xmlns:android="http://schemas.android.com/apk/res/android" android:compileSdkVersion="34" android:compileSdkVersionCodename="14" android:requiredSplitTypes="base__abi,base__density" android:splitTypes="" package="com.solarvpn.client.android" platformBuildVersionCode="34" platformBuildVersionName="14">
+    <uses-permission android:name="android.permission.INTERNET"/>
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE"/>
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SYSTEM_EXEMPTED"/>
+    <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM"/>
+    <uses-permission android:name="android.permission.USE_EXACT_ALARM"/>
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED"/>
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE"/>
+    <uses-permission android:name="com.google.android.providers.gsf.permission.READ_GSERVICES"/>
+    <uses-permission android:name="android.permission.WAKE_LOCK"/>
+    <uses-permission android:name="com.google.android.gms.permission.AD_ID"/>
+    <uses-permission android:name="android.permission.ACCESS_ADSERVICES_ATTRIBUTION"/>
+    <uses-permission android:name="android.permission.ACCESS_ADSERVICES_AD_ID"/>
+    <uses-permission android:name="com.google.android.finsky.permission.BIND_GET_INSTALL_REFERRER_SERVICE"/>
+    <permission android:name="com.solarvpn.client.android.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION" android:protectionLevel="signature"/>
+    <uses-permission android:name="com.solarvpn.client.android.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"/>
+    <application android:allowBackup="false" android:appComponentFactory="androidx.core.app.CoreComponentFactory" android:dataExtractionRules="@xml/data_extraction_rules" android:enableOnBackInvokedCallback="true" android:extractNativeLibs="true" android:fullBackupContent="false" android:icon="@mipmap/ic_launcher" android:label="@string/app_name" android:name="com.solarvpn.client.android.App" android:roundIcon="@mipmap/ic_launcher_round" android:supportsRtl="true" android:theme="@style/Theme.SolarVPN">
+        <activity android:exported="true" android:name="com.solarvpn.client.android.ui.activity.MainActivity" android:windowSoftInputMode="adjustPan">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity>
+        <service android:exported="false" android:foregroundServiceType="" android:name="com.solarvpn.client.android.vpn.openvpn.OVPNService" android:permission="android.permission.BIND_VPN_SERVICE">
+            <intent-filter>
+                <action android:name="android.net.VpnService"/>
+            </intent-filter>
+        </service>
+        <service android:exported="false" android:foregroundServiceType="" android:name="com.wireguard.android.backend.GoBackend$VpnService" android:permission="android.permission.BIND_VPN_SERVICE">
+            <intent-filter>
+                <action android:name="android.net.VpnService"/>
+            </intent-filter>
+        </service>
+        <service android:exported="false" android:foregroundServiceType="" android:name="com.solarvpn.client.android.vpn.wireguard.WireguardService"/>
+        <service android:exported="false" android:foregroundServiceType="" android:name="com.solarvpn.client.android.vpn.manager.InternetService" android:permission="android.permission.BIND_JOB_SERVICE"/>
+        <service android:exported="false" android:foregroundServiceType="" android:name="com.solarvpn.client.android.vpn.manager.VpnManagerService"/>
+        <activity android:excludeFromRecents="true" android:exported="false" android:name="com.google.android.gms.auth.api.signin.internal.SignInHubActivity" android:theme="@android:style/Theme.Translucent.NoTitleBar"/>
+        <service android:exported="true" android:name="com.google.android.gms.auth.api.signin.RevocationBoundService" android:permission="com.google.android.gms.auth.api.signin.permission.REVOCATION_NOTIFICATION" android:visibleToInstantApps="true"/>
+        <activity android:excludeFromRecents="true" android:exported="true" android:launchMode="singleTask" android:name="com.google.firebase.auth.internal.GenericIdpActivity" android:theme="@android:style/Theme.Translucent.NoTitleBar">
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <category android:name="android.intent.category.BROWSABLE"/>
+                <data android:host="firebase.auth" android:path="/" android:scheme="genericidp"/>
+            </intent-filter>
+        </activity>
+        <activity android:excludeFromRecents="true" android:exported="true" android:launchMode="singleTask" android:name="com.google.firebase.auth.internal.RecaptchaActivity" android:theme="@android:style/Theme.Translucent.NoTitleBar">
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <category android:name="android.intent.category.BROWSABLE"/>
+                <data android:host="firebase.auth" android:path="/" android:scheme="recaptcha"/>
+            </intent-filter>
+        </activity>
+        <service android:directBootAware="true" android:exported="false" android:name="com.google.firebase.components.ComponentDiscoveryService">
+            <meta-data android:name="com.google.firebase.components:com.google.firebase.auth.FirebaseAuthRegistrar" android:value="com.google.firebase.components.ComponentRegistrar"/>
+            <meta-data android:name="com.google.firebase.components:com.google.firebase.crashlytics.FirebaseCrashlyticsKtxRegistrar" android:value="com.google.firebase.components.ComponentRegistrar"/>
+            <meta-data android:name="com.google.firebase.components:com.google.firebase.crashlytics.CrashlyticsRegistrar" android:value="com.google.firebase.components.ComponentRegistrar"/>
+            <meta-data android:name="com.google.firebase.components:com.google.firebase.analytics.connector.internal.AnalyticsConnectorRegistrar" android:value="com.google.firebase.components.ComponentRegistrar"/>
+            <meta-data android:name="com.google.firebase.components:com.google.firebase.sessions.FirebaseSessionsRegistrar" android:value="com.google.firebase.components.ComponentRegistrar"/>
+            <meta-data android:name="com.google.firebase.components:com.google.firebase.installations.FirebaseInstallationsKtxRegistrar" android:value="com.google.firebase.components.ComponentRegistrar"/>
+            <meta-data android:name="com.google.firebase.components:com.google.firebase.installations.FirebaseInstallationsRegistrar" android:value="com.google.firebase.components.ComponentRegistrar"/>
+            <meta-data android:name="com.google.firebase.components:com.google.firebase.ktx.FirebaseCommonLegacyRegistrar" android:value="com.google.firebase.components.ComponentRegistrar"/>
+            <meta-data android:name="com.google.firebase.components:com.google.firebase.FirebaseCommonKtxRegistrar" android:value="com.google.firebase.components.ComponentRegistrar"/>
+            <meta-data android:name="com.google.firebase.components:com.google.firebase.datatransport.TransportRegistrar" android:value="com.google.firebase.components.ComponentRegistrar"/>
+        </service>
+        <activity android:exported="false" android:name="com.google.android.gms.common.api.GoogleApiActivity" android:theme="@android:style/Theme.Translucent.NoTitleBar"/>
+        <property android:name="android.adservices.AD_SERVICES_CONFIG" android:resource="@xml/ga_ad_services_config"/>
+        <service android:enabled="true" android:exported="false" android:name="com.google.firebase.sessions.SessionLifecycleService"/>
+        <provider android:authorities="com.solarvpn.client.android.firebaseinitprovider" android:directBootAware="true" android:exported="false" android:initOrder="100" android:name="com.google.firebase.provider.FirebaseInitProvider"/>
+        <service android:directBootAware="true" android:exported="false" android:name="androidx.room.MultiInstanceInvalidationService"/>
+        <provider android:authorities="com.solarvpn.client.android.androidx-startup" android:exported="false" android:name="androidx.startup.InitializationProvider">
+            <meta-data android:name="androidx.emoji2.text.EmojiCompatInitializer" android:value="androidx.startup"/>
+            <meta-data android:name="androidx.lifecycle.ProcessLifecycleInitializer" android:value="androidx.startup"/>
+            <meta-data android:name="androidx.profileinstaller.ProfileInstallerInitializer" android:value="androidx.startup"/>
+        </provider>
+        <receiver android:enabled="true" android:exported="false" android:name="com.google.android.gms.measurement.AppMeasurementReceiver"/>
+        <service android:enabled="true" android:exported="false" android:name="com.google.android.gms.measurement.AppMeasurementService"/>
+        <service android:enabled="true" android:exported="false" android:name="com.google.android.gms.measurement.AppMeasurementJobService" android:permission="android.permission.BIND_JOB_SERVICE"/>
+        <uses-library android:name="androidx.window.extensions" android:required="false"/>
+        <uses-library android:name="androidx.window.sidecar" android:required="false"/>
+        <uses-library android:name="android.ext.adservices" android:required="false"/>
+        <meta-data android:name="com.google.android.gms.version" android:value="@integer/google_play_services_version"/>
+        <service android:exported="false" android:name="com.google.android.datatransport.runtime.backends.TransportBackendDiscovery">
+            <meta-data android:name="backend:com.google.android.datatransport.cct.CctBackendFactory" android:value="cct"/>
+        </service>
+        <receiver android:directBootAware="false" android:enabled="true" android:exported="true" android:name="androidx.profileinstaller.ProfileInstallReceiver" android:permission="android.permission.DUMP">
+            <intent-filter>
+                <action android:name="androidx.profileinstaller.action.INSTALL_PROFILE"/>
+            </intent-filter>
+            <intent-filter>
+                <action android:name="androidx.profileinstaller.action.SKIP_FILE"/>
+            </intent-filter>
+            <intent-filter>
+                <action android:name="androidx.profileinstaller.action.SAVE_PROFILE"/>
+            </intent-filter>
+            <intent-filter>
+                <action android:name="androidx.profileinstaller.action.BENCHMARK_OPERATION"/>
+            </intent-filter>
+        </receiver>
+        <service android:exported="false" android:name="com.google.android.datatransport.runtime.scheduling.jobscheduling.JobInfoSchedulerService" android:permission="android.permission.BIND_JOB_SERVICE"/>
+        <receiver android:exported="false" android:name="com.google.android.datatransport.runtime.scheduling.jobscheduling.AlarmManagerSchedulerBroadcastReceiver"/>
+        <meta-data android:name="com.android.vending.splits.required" android:value="true"/>
+        <meta-data android:name="com.android.stamp.source" android:value="https://play.google.com/store"/>
+        <meta-data android:name="com.android.stamp.type" android:value="STAMP_TYPE_DISTRIBUTION_APK"/>
+        <meta-data android:name="com.android.vending.splits" android:resource="@xml/splits0"/>
         <meta-data android:name="com.android.vending.derived.apk.id" android:value="3"/>
     </application>
 </manifest>
 ### top-level tree of the decode
 /tmp/svx/src
-/tmp/svx/src/res
-/tmp/svx/src/res/drawable-xxhdpi
-/tmp/svx/src/res/drawable-anydpi
-/tmp/svx/src/res/values-hdpi
-/tmp/svx/src/res/drawable-ldrtl-xxhdpi
-/tmp/svx/src/res/drawable-xhdpi
-/tmp/svx/src/res/values
-/tmp/svx/src/original
-/tmp/svx/src/original/META-INF
+/tmp/svx/src/smali_classes2
+/tmp/svx/src/smali_classes2/j$
+/tmp/svx/src/smali_classes2/j$/util
+/tmp/svx/src/smali_classes2/j$/com
+/tmp/svx/src/smali_classes2/j$/time
+/tmp/svx/src/smali_classes2/j$/lang
+/tmp/svx/src/smali_classes2/j$/sun
+/tmp/svx/src/smali_classes2/java
+/tmp/svx/src/smali_classes2/java/util
+/tmp/svx/src/assets
+/tmp/svx/src/assets/dexopt
+/tmp/svx/src/META-INF
+/tmp/svx/src/META-INF/services
 /tmp/svx/src/unknown
+/tmp/svx/src/unknown/okhttp3
+/tmp/svx/src/unknown/okhttp3/internal
+/tmp/svx/src/kotlin
+/tmp/svx/src/kotlin/collections
+/tmp/svx/src/kotlin/coroutines
+/tmp/svx/src/kotlin/ranges
+/tmp/svx/src/kotlin/reflect
+/tmp/svx/src/kotlin/annotation
+/tmp/svx/src/kotlin/internal
+/tmp/svx/src/res
+/tmp/svx/src/res/drawable-hdpi
+/tmp/svx/src/res/mipmap-hdpi
+/tmp/svx/src/res/values-h550dp-port
+/tmp/svx/src/res/navigation
+/tmp/svx/src/res/values-v26
+/tmp/svx/src/res/animator
+/tmp/svx/src/res/color-v31
+/tmp/svx/src/res/mipmap-xhdpi
+/tmp/svx/src/res/drawable
+/tmp/svx/src/res/values-v27
+/tmp/svx/src/res/mipmap-anydpi-v26
+/tmp/svx/src/res/values-xlarge
+/tmp/svx/src/res/values-w600dp-land
+/tmp/svx/src/res/mipmap-mdpi
+/tmp/svx/src/res/values-w320dp-land
+/tmp/svx/src/res/color
+/tmp/svx/src/res/values-small
+/tmp/svx/src/res/values-land
+/tmp/svx/src/res/values-w360dp-port
+/tmp/svx/src/res/drawable-v24
+/tmp/svx/src/res/values-h480dp-land
+/tmp/svx/src/res/values-v29
+/tmp/svx/src/res/drawable-anydpi-v24
+/tmp/svx/src/res/font
+/tmp/svx/src/res/values-v31
+/tmp/svx/src/res/interpolator
+/tmp/svx/src/res/xml
+/tmp/svx/src/res/values-port
+/tmp/svx/src/res/color-night
+/tmp/svx/src/res/mipmap-xxxhdpi
+/tmp/svx/src/res/layout-v26
+/tmp/svx/src/res/values-v34
+/tmp/svx/src/res/drawable-watch
+/tmp/svx/src/res/values-sw360dp
+/tmp/svx/src/res/values-v25
+find: ‘standard output’: Broken pipe
+find: write error
 
 ### assets
+total 28
+drwxr-xr-x 2 runner runner 4096 Dec 15 15:00 dexopt
+-rw-r--r-- 1 runner runner 5560 Dec 15 15:00 pie_openvpn.arm64-v8a
+-rw-r--r-- 1 runner runner 3788 Dec 15 15:00 pie_openvpn.armeabi-v7a
+-rw-r--r-- 1 runner runner 3816 Dec 15 15:00 pie_openvpn.x86
+-rw-r--r-- 1 runner runner 5120 Dec 15 15:00 pie_openvpn.x86_64
 
 ### native libs
+Archive:  x/com.solarvpn.client.android.20.apk
 
 ### biggest files in the decode

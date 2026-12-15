@@ -1,11 +1,155 @@
 {
  "root": "/tmp/svx/src",
- "files_scanned": 5,
+ "files_scanned": 9275,
  "wg_keys": [],
  "urls": [
   {
    "url": "http://schemas.android.com/apk/res/android",
    "file": "AndroidManifest.xml"
+  },
+  {
+   "url": "https://play.google.com/store",
+   "file": "AndroidManifest.xml"
+  },
+  {
+   "url": "https://android.googlesource.com/toolchain/llvm-project",
+   "file": "assets/pie_openvpn.armeabi-v7a"
+  },
+  {
+   "url": "http://www.apache.org/licenses/LICENSE-2.0",
+   "file": "unknown/client_analytics.proto"
+  },
+  {
+   "url": "https://youtrack.jetbrains.com/issue/KT-46465",
+   "file": "kotlin/kotlin.kotlin_builtins"
+  },
+  {
+   "url": "https://firebase-settings.crashlytics.com/spi/v2/platforms/android/gmp/%s/settings",
+   "file": "smali/e7/c.smali"
+  },
+  {
+   "url": "https://firebase.google.com/docs/crashlytics/get-started?platform=android#add-plugin",
+   "file": "smali/e7/c.smali"
+  },
+  {
+   "url": "https://%s:%s",
+   "file": "smali/va/o.smali"
+  },
+  {
+   "url": "https://firebase.google.com/support/privacy/init-options.",
+   "file": "smali/a8/a.smali"
+  },
+  {
+   "url": "http://ns.adobe.com/xap/1.0/",
+   "file": "smali/d1/g.smali"
+  },
+  {
+   "url": "https://pagead2.googlesyndication.com/pagead/gen_204?id=gmob-apps",
+   "file": "smali/t2/a.smali"
+  },
+  {
+   "url": "https://accounts.google.com/o/oauth2/revoke?token=",
+   "file": "smali/f4/d.smali"
+  },
+  {
+   "url": "https://%s/%s/%s",
+   "file": "smali/c8/c.smali"
+  },
+  {
+   "url": "https://web-api.solarvpn.com/",
+   "file": "smali/s6/r.smali"
+  },
+  {
+   "url": "https://issuetracker.google.com/issues/116541301",
+   "file": "smali/u0/i.smali"
+  },
+  {
+   "url": "https://issuetracker.google.com/issues/new?component=907884&template=1466542",
+   "file": "smali/w0/w.smali"
+  },
+  {
+   "url": "https://app-measurement.com/a",
+   "file": "smali/x4/w.smali"
+  },
+  {
+   "url": "https://www.googleadservices.com/pagead/conversion/app/deeplink?id_type=adid&sdk_version=%s&rdid=%s&bundleid=%s&retry=%s",
+   "file": "smali/x4/w4.smali"
+  },
+  {
+   "url": "https://google.com/search?",
+   "file": "smali/x4/c6.smali"
+  },
+  {
+   "url": "https://www.google.com",
+   "file": "smali/x4/p7.smali"
+  },
+  {
+   "url": "https://goo.gl/NAOOOI.",
+   "file": "smali/x4/p7.smali"
+  },
+  {
+   "url": "https://goo.gl/NAOOOI",
+   "file": "smali/x4/p7.smali"
+  },
+  {
+   "url": "https://firebase.google.com/support/guides/disable-analytics",
+   "file": "smali/x4/t3.smali"
+  },
+  {
+   "url": "https://ipinfo.io/json",
+   "file": "smali/s9/a.smali"
+  },
+  {
+   "url": "https://solarvpn.com/",
+   "file": "smali/com/solarvpn/client/android/feature/setting/SettingFragment.smali"
+  },
+  {
+   "url": "https://www.recaptcha.net/recaptcha/api3",
+   "file": "smali/com/google/android/recaptcha/internal/zzam.smali"
+  },
+  {
+   "url": "http://schemas.android.com/apk/res-auto",
+   "file": "smali/com/google/android/material/chip/Chip.smali"
+  },
+  {
+   "url": "https://developer.android.com/google/play/integrity/reference/com/google/android/play/core/integrity/model/StandardIntegrityErro",
+   "file": "smali/com/google/android/play/core/integrity/model/b.smali"
+  },
+  {
+   "url": "https://developer.android.com/google/play/integrity/reference/com/google/android/play/core/integrity/model/IntegrityErrorCode.ht",
+   "file": "smali/com/google/android/play/core/integrity/model/a.smali"
+  },
+  {
+   "url": "https://firebase.google.com/docs/analytics",
+   "file": "smali/com/google/android/gms/internal/measurement/zzdf.smali"
+  },
+  {
+   "url": "https://github.com/tink-crypto/tink-java",
+   "file": "smali/com/google/android/gms/internal/firebase-auth-api/zzcu.smali"
+  },
+  {
+   "url": "http://localhost",
+   "file": "smali/com/google/android/gms/internal/firebase-auth-api/zzags.smali"
+  },
+  {
+   "url": "https://www.googleapis.com/auth/games_lite",
+   "file": "smali/com/google/android/gms/auth/api/signin/GoogleSignInOptions.smali"
+  },
+  {
+   "url": "https://www.googleapis.com/auth/games",
+   "file": "smali/com/google/android/gms/auth/api/signin/GoogleSignInOptions.smali"
+  },
+  {
+   "url": "http://schemas.android.com/tools",
+   "file": "res/raw/firebase_common_keep.xml"
+  },
+  {
+   "url": "https://publicsuffix.org/list/public_suffix_list.dat",
+   "file": "unknown/okhttp3/internal/publicsuffix/NOTICE"
+  },
+  {
+   "url": "https://mozilla.org/MPL/2.0/",
+   "file": "unknown/okhttp3/internal/publicsuffix/NOTICE"
   }
  ],
  "ip_endpoints": [],
@@ -13,13 +157,3084 @@
   {
    "host": "schemas.android.com",
    "file": "AndroidManifest.xml"
+  },
+  {
+   "host": "androidx.core.app",
+   "file": "AndroidManifest.xml"
+  },
+  {
+   "host": "android.net",
+   "file": "AndroidManifest.xml"
+  },
+  {
+   "host": "play.google.com",
+   "file": "AndroidManifest.xml"
+  },
+  {
+   "host": "firebase-settings.crashlytics.com",
+   "file": "smali/e7/c.smali"
+  },
+  {
+   "host": "firebase.google.com",
+   "file": "smali/e7/c.smali"
+  },
+  {
+   "host": "javax.net",
+   "file": "smali/mc/l.smali"
+  },
+  {
+   "host": "org.openjsse.net",
+   "file": "smali/mc/k.smali"
+  },
+  {
+   "host": "com.android.org",
+   "file": "smali/mc/c.smali"
+  },
+  {
+   "host": "type.googleapis.com",
+   "file": "smali/f6/h.smali"
+  },
+  {
+   "host": "java.io",
+   "file": "smali/j8/n.smali"
+  },
+  {
+   "host": "openvpn.example.com",
+   "file": "smali/va/a.smali"
+  },
+  {
+   "host": "proxy.example.com",
+   "file": "smali/va/a.smali"
+  },
+  {
+   "host": "libcore.io",
+   "file": "smali/m2/d.smali"
+  },
+  {
+   "host": "android.app",
+   "file": "smali/a/l.smali"
+  },
+  {
+   "host": "7uvf3aa05t8hdv2k1ut715iqu4u27vp5.apps.googleusercontent.com",
+   "file": "smali/f7/c.smali"
+  },
+  {
+   "host": "ns.adobe.com",
+   "file": "smali/d1/g.smali"
+  },
+  {
+   "host": "kotlinx.coroutines.io",
+   "file": "smali/bc/c.smali"
+  },
+  {
+   "host": "pagead2.googlesyndication.com",
+   "file": "smali/t2/a.smali"
+  },
+  {
+   "host": "accounts.google.com",
+   "file": "smali/f4/d.smali"
+  },
+  {
+   "host": "github.com",
+   "file": "smali/a7/m.smali"
+  },
+  {
+   "host": "playgames.google.com",
+   "file": "smali/a7/w.smali"
+  },
+  {
+   "host": "twitter.com",
+   "file": "smali/a7/z.smali"
+  },
+  {
+   "host": "google.com",
+   "file": "smali/a7/n.smali"
+  },
+  {
+   "host": "facebook.com",
+   "file": "smali/a7/e.smali"
+  },
+  {
+   "host": "firebaseinstallations.googleapis.com",
+   "file": "smali/c8/c.smali"
+  },
+  {
+   "host": "web-api.solarvpn.com",
+   "file": "smali/s6/r.smali"
+  },
+  {
+   "host": "java.net",
+   "file": "smali/vc/s.smali"
+  },
+  {
+   "host": "issuetracker.google.com",
+   "file": "smali/u0/i.smali"
+  },
+  {
+   "host": "androidx.fragment.app",
+   "file": "smali/w0/r.smali"
+  },
+  {
+   "host": "androidx.appcompat.app",
+   "file": "smali/d0/k.smali"
+  },
+  {
+   "host": "com.google.android.wearable.app",
+   "file": "smali/g4/f.smali"
+  },
+  {
+   "host": "com.google.app",
+   "file": "smali/g4/f.smali"
+  },
+  {
+   "host": "android.com",
+   "file": "smali/g4/q.smali"
+  },
+  {
+   "host": "debug.firebase.analytics.app",
+   "file": "smali/x4/h7.smali"
+  },
+  {
+   "host": "app-measurement.com",
+   "file": "smali/x4/w.smali"
+  },
+  {
+   "host": "google-analytics.com",
+   "file": "smali/x4/w.smali"
+  },
+  {
+   "host": "jp.ne.ibis.ibispaintx.app",
+   "file": "smali/x4/w.smali"
+  },
+  {
+   "host": "measurement.collection.enable_session_stitching_token.client.dev",
+   "file": "smali/x4/w.smali"
+  },
+  {
+   "host": "measurement.sgtm.client.dev",
+   "file": "smali/x4/w.smali"
+  },
+  {
+   "host": "measurement.sgtm.preview_mode_enabled.dev",
+   "file": "smali/x4/w.smali"
+  },
+  {
+   "host": "measurement.gbraid_campaign.gbraid.client.dev",
+   "file": "smali/x4/w.smali"
+  },
+  {
+   "host": "measurement.tcf.client.dev",
+   "file": "smali/x4/w.smali"
+  },
+  {
+   "host": "www.googleadservices.com",
+   "file": "smali/x4/w4.smali"
+  },
+  {
+   "host": "www.google.com",
+   "file": "smali/x4/p7.smali"
+  },
+  {
+   "host": "ipinfo.io",
+   "file": "smali/s9/a.smali"
+  },
+  {
+   "host": "com.google.android.gms.org",
+   "file": "smali/a2/a.smali"
+  },
+  {
+   "host": "solarvpn.com",
+   "file": "smali/com/solarvpn/client/android/feature/setting/SettingFragment.smali"
+  },
+  {
+   "host": "www.gstatic.com",
+   "file": "smali/com/google/android/recaptcha/internal/zzfb.smali"
+  },
+  {
+   "host": "www.recaptcha.net",
+   "file": "smali/com/google/android/recaptcha/internal/zzfb.smali"
+  },
+  {
+   "host": "developer.android.com",
+   "file": "smali/com/google/android/play/core/integrity/model/b.smali"
+  },
+  {
+   "host": "firebaseapp.com",
+   "file": "smali/com/google/android/gms/internal/firebase-auth-api/zzacg.smali"
+  },
+  {
+   "host": "web.app",
+   "file": "smali/com/google/android/gms/internal/firebase-auth-api/zzacg.smali"
+  },
+  {
+   "host": "www.googleapis.com",
+   "file": "smali/com/google/android/gms/internal/firebase-auth-api/zzaec.smali"
+  },
+  {
+   "host": "identitytoolkit.googleapis.com",
+   "file": "smali/com/google/android/gms/internal/firebase-auth-api/zzaec.smali"
+  },
+  {
+   "host": "securetoken.googleapis.com",
+   "file": "smali/com/google/android/gms/internal/firebase-auth-api/zzaec.smali"
+  },
+  {
+   "host": "solarvpn-7d681.appspot.com",
+   "file": "res/values/strings.xml"
+  },
+  {
+   "host": "eightbitlab.com",
+   "file": "res/layout/fragment_home.xml"
+  },
+  {
+   "host": "publicsuffix.org",
+   "file": "unknown/okhttp3/internal/publicsuffix/NOTICE"
+  },
+  {
+   "host": "mozilla.org",
+   "file": "unknown/okhttp3/internal/publicsuffix/NOTICE"
   }
  ],
  "keyword_hits": [
   {
+   "file": "apktool.yml",
+   "keyword": "solar",
+   "context": "!!brut.androlib.meta.MetaInfo apkFileName: com.solarvpn.client.android.20.apk compressionType: false doNotCompress: - classes.d"
+  },
+  {
+   "file": "AndroidManifest.xml",
+   "keyword": "wireguard",
+   "context": "ice android:exported=\"false\" android:foregroundServiceType=\"\" android:name=\"com.wireguard.android.backend.GoBackend$VpnService\" android:permission=\"android.perm"
+  },
+  {
    "file": "AndroidManifest.xml",
    "keyword": "solar",
-   "context": "as.android.com/apk/res/android\" android:splitTypes=\"base__density\" package=\"com.solarvpn.client.android\" split=\"config.xxhdpi\">     <application android:extract"
+   "context": "requiredSplitTypes=\"base__abi,base__density\" android:splitTypes=\"\" package=\"com.solarvpn.client.android\" platformBuildVersionCode=\"34\" platformBuildVersionName="
+  },
+  {
+   "file": "smali/z9/a.smali",
+   "keyword": "solar",
+   "context": "     if-eqz v0, :cond_28      .line 937     .line 938     new-instance v0, Lcom/solarvpn/data/util/BooleanAdapter;      .line 939     .line 940     invoke-direc"
+  },
+  {
+   "file": "smali/e7/c.smali",
+   "keyword": "solar",
+   "context": "   :goto_0     return-void      .line 45     :pswitch_1     check-cast v3, Lcom/solarvpn/client/android/feature/city/CitiesDialogFragment;      .line 46     .li"
+  },
+  {
+   "file": "smali/o8/d.smali",
+   "keyword": "solar",
+   "context": "ne 40     .line 41     move-object v0, p0      .line 42     check-cast v0, Lcom/solarvpn/client/android/feature/force_update_dialog/ForceUpdateAppDialog;      ."
+  },
+  {
+   "file": "smali/o8/e.smali",
+   "keyword": "solar",
+   "context": "p2      .line 43     const-string p3, \"null cannot be cast to non-null type com.solarvpn.client.android.databinding.ItemUpdateAppFeatureBinding\"      .line 44  "
+  },
+  {
+   "file": "smali/o8/a.smali",
+   "keyword": "solar",
+   "context": " # interfaces .implements Lm1/g;   # instance fields .field public final a:Lcom/solarvpn/domain/model/ForceUpdateData;   # direct methods .method public constru"
+  },
+  {
+   "file": "smali/n8/b.smali",
+   "keyword": "solar",
+   "context": " # interfaces .implements Lm1/g;   # instance fields .field public final a:Lcom/solarvpn/client/android/util/navigation/Screen;   # direct methods .method publi"
+  },
+  {
+   "file": "smali/n8/a.smali",
+   "keyword": "solar",
+   "context": "ne 40     .line 41     move-object v0, p0      .line 42     check-cast v0, Lcom/solarvpn/client/android/feature/dialog/require_sign_in/RequireSignInDialog;     "
+  },
+  {
+   "file": "smali/b8/b.smali",
+   "keyword": "publickey",
+   "context": "ecurity/KeyFactory;->generatePublic(Ljava/security/spec/KeySpec;)Ljava/security/PublicKey;      .line 35     .line 36     .line 37     move-result-object v1    "
+  },
+  {
+   "file": "smali/j8/m.smali",
+   "keyword": "solar",
+   "context": "# interfaces .implements Lm1/i0;   # instance fields .field public final a:Lcom/solarvpn/client/android/util/navigation/Screen;   # direct methods .method publi"
+  },
+  {
+   "file": "smali/j8/o.smali",
+   "keyword": "solar",
+   "context": "# interfaces .implements Lm1/i0;   # instance fields .field public final a:Lcom/solarvpn/client/android/util/navigation/Screen;   # direct methods .method publi"
+  },
+  {
+   "file": "smali/j8/k.smali",
+   "keyword": "solar",
+   "context": "   .line 18     throw v0      .line 19     :pswitch_0     new-instance v4, Lcom/solarvpn/client/android/feature/splash/SplashViewModel;      .line 20     .line "
+  },
+  {
+   "file": "smali/j8/n.smali",
+   "keyword": "solar",
+   "context": "# interfaces .implements Lm1/i0;   # instance fields .field public final a:Lcom/solarvpn/domain/model/ForceUpdateData;  .field public final b:I   # direct metho"
+  },
+  {
+   "file": "smali/j8/a.smali",
+   "keyword": "solar",
+   "context": "/p;   # instance fields .field public a:I  .field public final synthetic b:Lcom/solarvpn/client/android/App;   # direct methods .method public constructor <init"
+  },
+  {
+   "file": "smali/j8/p.smali",
+   "keyword": "solar",
+   "context": "# interfaces .implements Lm1/i0;   # instance fields .field public final a:Lcom/solarvpn/client/android/util/navigation/Screen;   # direct methods .method publi"
+  },
+  {
+   "file": "smali/j8/c.smali",
+   "keyword": "solar",
+   "context": "od public final a()Lc6/s;     .locals 12      .line 1     const-string v0, \"com.solarvpn.client.android.feature.city.CityViewModel\"      const-string v1, \"com.s"
+  },
+  {
+   "file": "smali/j8/i.smali",
+   "keyword": "solar",
+   "context": "lang/Object;)V      .line 696     .line 697     .line 698     const-string v8, \"solarvpn.db\"      .line 699     .line 700     invoke-static {v8}, Ltb/i;->L(Ljav"
+  },
+  {
+   "file": "smali/w9/d.smali",
+   "keyword": "solar",
+   "context": "e 124     .line 125 .end method   # virtual methods .method public final a(Lcom/solarvpn/data/model/TokensData;)V     .locals 4      .line 1     iget-object v0,"
+  },
+  {
+   "file": "smali/w9/c.smali",
+   "keyword": "solar",
+   "context": "File\"  # interfaces .implements Llb/p;   # instance fields .field public a:Lcom/solarvpn/data/model/AuthenticationData;  .field public b:I  .field public final "
+  },
+  {
+   "file": "smali/ba/o.smali",
+   "keyword": "privatekey",
+   "context": "ng/String;Ljava/lang/String;)V     .locals 1      .line 1     const-string v0, \"privateKey\"      invoke-static {p1, v0}, Ls6/m;->k(Ljava/lang/Object;Ljava/lang/"
+  },
+  {
+   "file": "smali/ba/e.smali",
+   "keyword": "solar",
+   "context": "0     if-eq v3, v2, :cond_0      .line 59     .line 60     sget-object v8, Lcom/solarvpn/domain/model/City;->CREATOR:Landroid/os/Parcelable$Creator;      .line "
+  },
+  {
+   "file": "smali/ba/p.smali",
+   "keyword": "endpoint",
+   "context": "2, v0}, Ls6/m;->k(Ljava/lang/Object;Ljava/lang/String;)V      const-string v0, \"endpoint\"      invoke-static {p3, v0}, Ls6/m;->k(Ljava/lang/Object;Ljava/lang/St"
+  },
+  {
+   "file": "smali/ba/p.smali",
+   "keyword": "persistent",
+   "context": "/StringBuilder;      .line 31     .line 32     .line 33     const-string v1, \", persistentKeepAlive=\"      .line 34     .line 35     invoke-virtual {v0, v1}, Lj"
+  },
+  {
+   "file": "smali/ba/p.smali",
+   "keyword": "publickey",
+   "context": "g/String;Ljava/lang/String;I)V     .locals 1      .line 1     const-string v0, \"publicKey\"      invoke-static {p1, v0}, Ls6/m;->k(Ljava/lang/Object;Ljava/lang/S"
+  },
+  {
+   "file": "smali/ba/i.smali",
+   "keyword": "solar",
+   "context": "ang/Object; .source \"SourceFile\"   # instance fields .field public final a:Lcom/solarvpn/domain/model/Location;  .field public final b:Lcom/solarvpn/domain/mode"
+  },
+  {
+   "file": "smali/va/m.smali",
+   "keyword": "solar",
+   "context": "x/Pattern;      return-void .end method  .method public constructor <init>(Lcom/solarvpn/client/android/vpn/openvpn/OVPNService;[Ljava/lang/String;Ljava/lang/St"
+  },
+  {
+   "file": "smali/va/o.smali",
+   "keyword": "privatekey",
+   "context": "esult-object v0      .line 24     iget-object v9, v9, Lua/c;->v0:Ljava/security/PrivateKey;      .line 25     :try_start_2     invoke-interface {v9}, Ljava/secu"
+  },
+  {
+   "file": "smali/va/o.smali",
+   "keyword": "solar",
+   "context": "tor;      return-void .end method  .method public constructor <init>(Lua/c;Lcom/solarvpn/client/android/vpn/openvpn/OVPNService;)V     .locals 2      .line 1   "
+  },
+  {
+   "file": "smali/va/l.smali",
+   "keyword": "solar",
+   "context": "ine 43     :cond_0     move-object v3, v7      .line 44     check-cast v3, Lcom/solarvpn/client/android/vpn/openvpn/OVPNService;      .line 45     .line 46     "
+  },
+  {
+   "file": "smali/va/r.smali",
+   "keyword": "solar",
+   "context": "    return-void .end method  .method public static declared-synchronized a(Lcom/solarvpn/client/android/vpn/openvpn/OVPNService;)V     .locals 2      .line 1   "
+  },
+  {
+   "file": "smali/v1/l0.smali",
+   "keyword": "solar",
+   "context": " .line 42     goto :goto_0      .line 43     :pswitch_0     check-cast p1, Lcom/solarvpn/domain/model/Location;      .line 44     .line 45     check-cast p2, Lc"
+  },
+  {
+   "file": "smali/x5/i.smali",
+   "keyword": "solar",
+   "context": " .line 12     goto :goto_0      .line 13     :pswitch_0     check-cast v3, Lcom/solarvpn/client/android/util/custom/DotLoadingView;      .line 14     .line 15  "
+  },
+  {
+   "file": "smali/a/d0.smali",
+   "keyword": "solar",
+   "context": "newInstance\"      .line 20     .line 21     const-string v0, \"newInstance()Lcom/solarvpn/client/android/feature/multinode/MultiNodeFragment;\"      .line 22     "
+  },
+  {
+   "file": "smali/a/l.smali",
+   "keyword": "solar",
+   "context": " La/l;->b:Ljava/lang/Object;      .line 48     .line 49     check-cast v0, Lcom/solarvpn/client/android/util/custom/LocationView;      .line 50     .line 51    "
+  },
+  {
+   "file": "smali/a/d.smali",
+   "keyword": "solar",
+   "context": " La/d;->b:Ljava/lang/Object;      .line 37     .line 38     check-cast v0, Lcom/solarvpn/client/android/util/custom/DotLoadingTextView;      .line 39     .line "
+  },
+  {
+   "file": "smali/a/q.smali",
+   "keyword": "solar",
+   "context": "t-string v0, \"EXTRA_LOCATION\"      .line 2     .line 3     const-class v1, Lcom/solarvpn/domain/model/Location;      .line 4     .line 5     invoke-virtual {p0,"
+  },
+  {
+   "file": "smali/m0/b2.smali",
+   "keyword": "wireguard",
+   "context": "thod  .method public static bridge synthetic o(Lcom/solarvpn/client/android/vpn/wireguard/WireguardService;Landroid/app/Notification;)V     .locals 2      .line"
+  },
+  {
+   "file": "smali/m0/b2.smali",
+   "keyword": "solar",
+   "context": "I)V      return-void .end method  .method public static bridge synthetic o(Lcom/solarvpn/client/android/vpn/wireguard/WireguardService;Landroid/app/Notification"
+  },
+  {
+   "file": "smali/da/b.smali",
+   "keyword": "solar",
+   "context": "Lz9/c;->a:Ljava/lang/Object;      .line 83     .line 84     check-cast p1, Lcom/solarvpn/data/model/CheckEmailData;      .line 85     .line 86     iget-object p"
+  },
+  {
+   "file": "smali/da/t.smali",
+   "keyword": "solar",
+   "context": "Lz9/c;->a:Ljava/lang/Object;      .line 82     .line 83     check-cast p1, Lcom/solarvpn/data/model/VerifyEmailToken;      .line 84     .line 85     const-strin"
+  },
+  {
+   "file": "smali/da/n.smali",
+   "keyword": "solar",
+   "context": "z9/c;->a:Ljava/lang/Object;      .line 99     .line 100     check-cast p1, Lcom/solarvpn/data/model/UserData;      .line 101     .line 102     const-string p2, "
+  },
+  {
+   "file": "smali/da/j.smali",
+   "keyword": "solar",
+   "context": "g v1, \"KEY_USER_LOGIN_INFO\"      .line 11     .line 12     const-class v2, Lcom/solarvpn/data/model/UserData;      .line 13     .line 14     invoke-static {v0, "
+  },
+  {
+   "file": "smali/yb/t.smali",
+   "keyword": "solar",
+   "context": "-cast v8, Ljava/util/List;      .line 201     .line 202     check-cast v9, Lcom/solarvpn/domain/model/Location;      .line 203     .line 204     check-cast v3, "
+  },
+  {
+   "file": "smali/pa/d.smali",
+   "keyword": "solar",
+   "context": "t v5, v2, Lj8/l;->c:Lj8/k;      .line 69     .line 70     const-string v6, \"com.solarvpn.client.android.feature.city.CityViewModel\"      .line 71     .line 72  "
+  },
+  {
+   "file": "smali/q9/a.smali",
+   "keyword": "solar",
+   "context": "o(La2/h;Ljava/lang/Object;)V     .locals 5      .line 1     check-cast p2, Lcom/solarvpn/data/model/LocationData;      .line 2     .line 3     iget-object v0, p"
+  },
+  {
+   "file": "smali/k3/a.smali",
+   "keyword": "endpoint",
+   "context": "nstance p0, Ljava/lang/IllegalArgumentException;      const-string v0, \"Missing endpoint in CCTDestination extras\"      invoke-direct {p0, v0}, Ljava/lang/Illeg"
+  },
+  {
+   "file": "smali/x9/o.smali",
+   "keyword": "solar",
+   "context": "I  .field public final synthetic b:Lx9/v;  .field public final synthetic c:Lcom/solarvpn/data/model/AuthenticationData;   # direct methods .method public constr"
+  },
+  {
+   "file": "smali/x9/b.smali",
+   "keyword": "solar",
+   "context": "Lz9/c;->a:Ljava/lang/Object;      .line 71     .line 72     check-cast p1, Lcom/solarvpn/data/util/ResponseObject;      .line 73     .line 74     iget-object p1"
+  },
+  {
+   "file": "smali/x9/l.smali",
+   "keyword": "solar",
+   "context": "File\"  # interfaces .implements Llb/p;   # instance fields .field public a:Lcom/solarvpn/data/model/AuthenticationData;  .field public b:I  .field public final "
+  },
+  {
+   "file": "smali/x9/u.smali",
+   "keyword": "solar",
+   "context": "Lz9/c;->a:Ljava/lang/Object;      .line 67     .line 68     check-cast p1, Lcom/solarvpn/data/util/ResponseObject;      .line 69     .line 70     iget-object p1"
+  },
+  {
+   "file": "smali/x9/d.smali",
+   "keyword": "solar",
+   "context": "Lz9/c;->a:Ljava/lang/Object;      .line 69     .line 70     check-cast p1, Lcom/solarvpn/data/util/ResponseObject;      .line 71     .line 72     iget-object p1"
+  },
+  {
+   "file": "smali/x9/n.smali",
+   "keyword": "solar",
+   "context": "File\"  # interfaces .implements Llb/p;   # instance fields .field public a:Lcom/solarvpn/data/model/AuthenticationData;  .field public b:I  .field public final "
+  },
+  {
+   "file": "smali/x9/j.smali",
+   "keyword": "solar",
+   "context": "Lz9/c;->a:Ljava/lang/Object;      .line 67     .line 68     check-cast p1, Lcom/solarvpn/data/util/ResponseObject;      .line 69     .line 70     iget-object p1"
+  },
+  {
+   "file": "smali/x9/q.smali",
+   "keyword": "solar",
+   "context": "File\"  # interfaces .implements Llb/p;   # instance fields .field public a:Lcom/solarvpn/data/model/AuthenticationData;  .field public b:I  .field public final "
+  },
+  {
+   "file": "smali/g9/b.smali",
+   "keyword": "solar",
+   "context": " fields .field public final synthetic a:I  .field public final synthetic b:Lcom/solarvpn/client/android/util/custom/ButtonConnectView;   # direct methods .metho"
+  },
+  {
+   "file": "smali/g9/a.smali",
+   "keyword": "solar",
+   "context": "synthetic b:Landroid/widget/LinearLayout;  .field public final synthetic c:Lcom/solarvpn/client/android/util/custom/BottomNavAnimation;   # direct methods .meth"
+  },
+  {
+   "file": "smali/g9/c.smali",
+   "keyword": "solar",
+   "context": " fields .field public final synthetic a:I  .field public final synthetic b:Lcom/solarvpn/client/android/util/custom/TabLayout;   # direct methods .method public"
+  },
+  {
+   "file": "smali/f9/c.smali",
+   "keyword": "solar",
+   "context": "uper Lf9/d; .source \"SourceFile\"   # instance fields .field public final a:Lcom/solarvpn/domain/model/City;  .field public final b:Lcom/solarvpn/domain/model/Lo"
+  },
+  {
+   "file": "smali/a9/h.smali",
+   "keyword": "solar",
+   "context": "stance fields .field public synthetic a:Z  .field public final synthetic b:Lcom/solarvpn/client/android/feature/setting/child_settings/profile/MyProfileFragment"
+  },
+  {
+   "file": "smali/a9/b.smali",
+   "keyword": "solar",
+   "context": "eld public synthetic a:Ljava/lang/Object;  .field public final synthetic b:Lcom/solarvpn/client/android/feature/setting/child_settings/profile/MyProfileFragment"
+  },
+  {
+   "file": "smali/a9/k.smali",
+   "keyword": "solar",
+   "context": "/p;   # instance fields .field public a:I  .field public final synthetic b:Lcom/solarvpn/client/android/feature/setting/child_settings/profile/MyProfileFragment"
+  },
+  {
+   "file": "smali/a9/f.smali",
+   "keyword": "solar",
+   "context": "eld public synthetic a:Ljava/lang/Object;  .field public final synthetic b:Lcom/solarvpn/client/android/feature/setting/child_settings/profile/MyProfileFragment"
+  },
+  {
+   "file": "smali/a9/g.smali",
+   "keyword": "solar",
+   "context": "/p;   # instance fields .field public a:I  .field public final synthetic b:Lcom/solarvpn/client/android/feature/setting/child_settings/profile/MyProfileFragment"
+  },
+  {
+   "file": "smali/a9/e.smali",
+   "keyword": "solar",
+   "context": "/p;   # instance fields .field public a:I  .field public final synthetic b:Lcom/solarvpn/client/android/feature/setting/child_settings/profile/MyProfileFragment"
+  },
+  {
+   "file": "smali/a9/j.smali",
+   "keyword": "solar",
+   "context": "eld public synthetic a:Ljava/lang/Object;  .field public final synthetic b:Lcom/solarvpn/client/android/feature/setting/child_settings/profile/MyProfileFragment"
+  },
+  {
+   "file": "smali/a9/a.smali",
+   "keyword": "solar",
+   "context": "ne 40     .line 41     move-object v0, p0      .line 42     check-cast v0, Lcom/solarvpn/client/android/feature/setting/child_settings/profile/MyProfileFragment"
+  },
+  {
+   "file": "smali/a9/c.smali",
+   "keyword": "solar",
+   "context": "/p;   # instance fields .field public a:I  .field public final synthetic b:Lcom/solarvpn/client/android/feature/setting/child_settings/profile/MyProfileFragment"
+  },
+  {
+   "file": "smali/a9/i.smali",
+   "keyword": "solar",
+   "context": "/p;   # instance fields .field public a:I  .field public final synthetic b:Lcom/solarvpn/client/android/feature/setting/child_settings/profile/MyProfileFragment"
+  },
+  {
+   "file": "smali/ic/k.smali",
+   "keyword": "publickey",
+   "context": "188     .line 189     invoke-virtual {p1}, Ljava/security/cert/Certificate;->getPublicKey()Ljava/security/PublicKey;      .line 190     .line 191     .line 192 "
+  },
+  {
+   "file": "smali/v9/b.smali",
+   "keyword": "solar",
+   "context": "Lz9/c;->a:Ljava/lang/Object;      .line 55     .line 56     check-cast p1, Lcom/solarvpn/data/util/ResponseObject;      .line 57     .line 58     iget-object p1"
+  },
+  {
+   "file": "smali/v9/d.smali",
+   "keyword": "solar",
+   "context": "Lz9/c;->a:Ljava/lang/Object;      .line 53     .line 54     check-cast p1, Lcom/solarvpn/data/util/ResponseObject;      .line 55     .line 56     iget-object p1"
+  },
+  {
+   "file": "smali/fa/c.smali",
+   "keyword": "wireguard",
+   "context": "object v0, Lfa/c;->a:Lfa/c;      new-instance v1, Lfa/c;      const-string v3, \"WIREGUARD\"      const/4 v4, 0x1      invoke-direct {v1, v3, v4}, Lfa/c;-><init>("
+  },
+  {
+   "file": "smali/w1/x.smali",
+   "keyword": "solar",
+   "context": " Lf/m;->b:Ljava/lang/Object;      .line 82     .line 83     check-cast p1, Lcom/solarvpn/data/local/database/AppDatabase_Impl;      .line 84     .line 85     ig"
+  },
+  {
+   "file": "smali/o7/a.smali",
+   "keyword": "solar",
+   "context": "locals 0      .line 1     check-cast p1, Ljava/lang/Boolean;      sget p1, Lcom/solarvpn/client/android/feature/home/HomeFragment;->y0:I      return-void .end m"
+  },
+  {
+   "file": "smali/x8/m.smali",
+   "keyword": "solar",
+   "context": "ne 40     .line 41     move-object v0, p0      .line 42     check-cast v0, Lcom/solarvpn/client/android/feature/register/RegisterFragment;      .line 43     .li"
+  },
+  {
+   "file": "smali/x8/h.smali",
+   "keyword": "solar",
+   "context": " # interfaces .implements Lm1/g;   # instance fields .field public final a:Lcom/solarvpn/client/android/util/navigation/Screen;   # direct methods .method publi"
+  },
+  {
+   "file": "smali/x8/o.smali",
+   "keyword": "solar",
+   "context": "eld public synthetic a:Ljava/lang/Object;  .field public final synthetic b:Lcom/solarvpn/client/android/feature/register/RegisterFragment;   # direct methods .m"
+  },
+  {
+   "file": "smali/x8/b.smali",
+   "keyword": "solar",
+   "context": " fields .field public final synthetic a:I  .field public final synthetic b:Lcom/solarvpn/client/android/feature/register/CheckAccountFragment;   # direct method"
+  },
+  {
+   "file": "smali/x8/l.smali",
+   "keyword": "solar",
+   "context": "ne 40     .line 41     move-object v0, p0      .line 42     check-cast v0, Lcom/solarvpn/client/android/feature/register/CheckAccountFragment;      .line 43    "
+  },
+  {
+   "file": "smali/x8/t.smali",
+   "keyword": "solar",
+   "context": " # interfaces .implements Lm1/g;   # instance fields .field public final a:Lcom/solarvpn/client/android/util/navigation/Screen;  .field public final b:Ljava/lan"
+  },
+  {
+   "file": "smali/x8/f.smali",
+   "keyword": "solar",
+   "context": "eld public synthetic a:Ljava/lang/Object;  .field public final synthetic b:Lcom/solarvpn/client/android/feature/register/CheckAccountFragment;   # direct method"
+  },
+  {
+   "file": "smali/x8/d.smali",
+   "keyword": "solar",
+   "context": "eld public synthetic a:Ljava/lang/Object;  .field public final synthetic b:Lcom/solarvpn/client/android/feature/register/CheckAccountFragment;   # direct method"
+  },
+  {
+   "file": "smali/x8/r.smali",
+   "keyword": "solar",
+   "context": "/p;   # instance fields .field public a:I  .field public final synthetic b:Lcom/solarvpn/client/android/feature/register/RegisterFragment;   # direct methods .m"
+  },
+  {
+   "file": "smali/x8/x.smali",
+   "keyword": "solar",
+   "context": "l;   # instance fields .field public a:Ljava/lang/Object;  .field public b:Lcom/solarvpn/client/android/feature/register/RegisterViewModel;  .field public c:Lja"
+  },
+  {
+   "file": "smali/x8/z.smali",
+   "keyword": "solar",
+   "context": "l;   # instance fields .field public a:Ljava/lang/Object;  .field public b:Lcom/solarvpn/client/android/feature/register/RegisterViewModel;  .field public c:Lja"
+  },
+  {
+   "file": "smali/x8/g.smali",
+   "keyword": "solar",
+   "context": "/p;   # instance fields .field public a:I  .field public final synthetic b:Lcom/solarvpn/client/android/feature/register/CheckAccountFragment;   # direct method"
+  },
+  {
+   "file": "smali/x8/n.smali",
+   "keyword": "solar",
+   "context": "c constructor <clinit>()V     .locals 3      .line 1     invoke-static {}, Lcom/solarvpn/client/android/util/navigation/Screen;->values()[Lcom/solarvpn/client/a"
+  },
+  {
+   "file": "smali/x8/e.smali",
+   "keyword": "solar",
+   "context": "/p;   # instance fields .field public a:I  .field public final synthetic b:Lcom/solarvpn/client/android/feature/register/CheckAccountFragment;   # direct method"
+  },
+  {
+   "file": "smali/x8/a.smali",
+   "keyword": "solar",
+   "context": "c constructor <clinit>()V     .locals 3      .line 1     invoke-static {}, Lcom/solarvpn/client/android/util/navigation/Screen;->values()[Lcom/solarvpn/client/a"
+  },
+  {
+   "file": "smali/x8/p.smali",
+   "keyword": "solar",
+   "context": "/p;   # instance fields .field public a:I  .field public final synthetic b:Lcom/solarvpn/client/android/feature/register/RegisterFragment;   # direct methods .m"
+  },
+  {
+   "file": "smali/x8/c.smali",
+   "keyword": "solar",
+   "context": "/p;   # instance fields .field public a:I  .field public final synthetic b:Lcom/solarvpn/client/android/feature/register/CheckAccountFragment;   # direct method"
+  },
+  {
+   "file": "smali/x8/q.smali",
+   "keyword": "solar",
+   "context": "eld public synthetic a:Ljava/lang/Object;  .field public final synthetic b:Lcom/solarvpn/client/android/feature/register/RegisterFragment;   # direct methods .m"
+  },
+  {
+   "file": "smali/x8/y.smali",
+   "keyword": "solar",
+   "context": "l;   # instance fields .field public a:Ljava/lang/Object;  .field public b:Lcom/solarvpn/client/android/feature/register/RegisterViewModel;  .field public c:I  "
+  },
+  {
+   "file": "smali/x8/i.smali",
+   "keyword": "solar",
+   "context": "# interfaces .implements Lm1/i0;   # instance fields .field public final a:Lcom/solarvpn/client/android/util/navigation/Screen;  .field public final b:Ljava/lan"
+  },
+  {
+   "file": "smali/m8/o.smali",
+   "keyword": "solar",
+   "context": "ne 40     .line 41     move-object v0, p0      .line 42     check-cast v0, Lcom/solarvpn/client/android/feature/city/CitiesDialogFragment;      .line 43     .li"
+  },
+  {
+   "file": "smali/m8/l.smali",
+   "keyword": "solar",
+   "context": " # interfaces .implements Lm1/g;   # instance fields .field public final a:Lcom/solarvpn/domain/model/Location;   # direct methods .method public constructor <i"
+  },
+  {
+   "file": "smali/m8/f.smali",
+   "keyword": "solar",
+   "context": "/p;   # instance fields .field public a:I  .field public final synthetic b:Lcom/solarvpn/client/android/feature/city/CitiesDialogFragment;   # direct methods .m"
+  },
+  {
+   "file": "smali/m8/d.smali",
+   "keyword": "solar",
+   "context": "22     .line 23     move-result-object v2      .line 24     check-cast v2, Lcom/solarvpn/domain/model/City;      .line 25     .line 26     invoke-virtual {v1}, "
+  },
+  {
+   "file": "smali/m8/g.smali",
+   "keyword": "solar",
+   "context": "/p;   # instance fields .field public a:I  .field public final synthetic b:Lcom/solarvpn/client/android/feature/city/CitiesDialogFragment;   # direct methods .m"
+  },
+  {
+   "file": "smali/m8/n.smali",
+   "keyword": "solar",
+   "context": "c a:Ljava/lang/Object;  .field public b:I  .field public final synthetic c:Lcom/solarvpn/client/android/feature/city/CityViewModel;  .field public final synthet"
+  },
+  {
+   "file": "smali/m8/e.smali",
+   "keyword": "solar",
+   "context": "eld public synthetic a:Ljava/lang/Object;  .field public final synthetic b:Lcom/solarvpn/client/android/feature/city/CitiesDialogFragment;   # direct methods .m"
+  },
+  {
+   "file": "smali/m8/a.smali",
+   "keyword": "solar",
+   "context": "_0     check-cast v2, Lr8/e;      .line 14     .line 15     check-cast v1, Lcom/solarvpn/domain/model/Location;      .line 16     .line 17     sget p1, Lr8/d;->"
+  },
+  {
+   "file": "smali/u9/d.smali",
+   "keyword": "solar",
+   "context": "ds .field public final synthetic a:Lu9/e;  .field public final synthetic b:Lcom/solarvpn/data/model/IpInfoData;   # direct methods .method public constructor <i"
+  },
+  {
+   "file": "smali/u9/e.smali",
+   "keyword": "solar",
+   "context": "st-string v2, \"KEY_IP_INFO\"      .line 60     .line 61     const-class v5, Lcom/solarvpn/data/model/IpInfoData;      .line 62     .line 63     invoke-static {p1"
+  },
+  {
+   "file": "smali/u9/c.smali",
+   "keyword": "solar",
+   "context": "Lu9/c;->a:Ljava/lang/Object;      .line 28     .line 29     check-cast v0, Lcom/solarvpn/data/model/IpInfoData;      .line 30     .line 31     invoke-static/ran"
+  },
+  {
+   "file": "smali/w8/h.smali",
+   "keyword": "solar",
+   "context": "ne 40     .line 41     move-object v0, p0      .line 42     check-cast v0, Lcom/solarvpn/client/android/feature/options_dialog/ConnectOptionsDialogFragment;    "
+  },
+  {
+   "file": "smali/w8/d.smali",
+   "keyword": "solar",
+   "context": "# interfaces .implements Lm1/i0;   # instance fields .field public final a:Lcom/solarvpn/domain/model/Location;  .field public final b:I   # direct methods .met"
+  },
+  {
+   "file": "smali/b3/t.smali",
+   "keyword": "wireguard",
+   "context": "4     .line 65     .line 66     check-cast v4, Lcom/solarvpn/client/android/vpn/wireguard/WireguardService;      .line 67     .line 68     :try_start_1     sget"
+  },
+  {
+   "file": "smali/b3/t.smali",
+   "keyword": "solar",
+   "context": "/net/Network;)V      .line 18     .line 19     .line 20     check-cast v4, Lcom/solarvpn/client/android/vpn/manager/VpnManagerService;      .line 21     .line 2"
+  },
+  {
+   "file": "smali/e9/f.smali",
+   "keyword": "solar",
+   "context": ".line 3     .line 4     move-object p1, p0      .line 5     check-cast p1, Lcom/solarvpn/client/android/ui/activity/MainActivity;      .line 6     .line 7     s"
+  },
+  {
+   "file": "smali/e9/a.smali",
+   "keyword": "solar",
+   "context": "ne 26     .line 27     move-object v1, p1      .line 28     check-cast v1, Lcom/solarvpn/client/android/ui/activity/MainActivity;      .line 29     .line 30    "
+  },
+  {
+   "file": "smali/e9/c.smali",
+   "keyword": "solar",
+   "context": "ne 26     .line 27     move-object v1, p1      .line 28     check-cast v1, Lcom/solarvpn/client/android/ui/activity/MainActivity;      .line 29     .line 30    "
+  },
+  {
+   "file": "smali/t4/e0.smali",
+   "keyword": "publickey",
+   "context": " v1, v1, [Ljava/lang/Object;      aput-object p0, v1, v2      const-string p0, \"PublicKeyCredentialType %s not supported\"      invoke-static {p0, v1}, Ljava/lan"
+  },
+  {
+   "file": "smali/ea/k.smali",
+   "keyword": "solar",
+   "context": "9/c;->a:Ljava/lang/Object;      .line 112     .line 113     check-cast p2, Lcom/solarvpn/data/model/ConnectionWgData;      .line 114     .line 115     const/4 v"
+  },
+  {
+   "file": "smali/ea/f.smali",
+   "keyword": "solar",
+   "context": "ng v1, \"KEY_SERVER_CONNECT\"      .line 13     .line 14     const-class v2, Lcom/solarvpn/data/model/ConnectInfoData;      .line 15     .line 16     invoke-stati"
+  },
+  {
+   "file": "smali/ea/d.smali",
+   "keyword": "solar",
+   "context": ", \"KEY_AUTO_CONNECT_SERVER\"      .line 13     .line 14     const-class v2, Lcom/solarvpn/data/model/ConnectInfoData;      .line 15     .line 16     invoke-stati"
+  },
+  {
+   "file": "smali/ea/g.smali",
+   "keyword": "solar",
+   "context": "ring v1, \"KEY_APP_SETTINGS\"      .line 11     .line 12     const-class v2, Lcom/solarvpn/data/model/AppSettings;      .line 13     .line 14     invoke-static {v"
+  },
+  {
+   "file": "smali/ea/n.smali",
+   "keyword": "solar",
+   "context": "a/n;->a:Ly9/a;      return-void .end method  .method public static a(Lea/n;Lcom/solarvpn/domain/model/Location;Lcom/solarvpn/domain/model/City;Ljava/lang/Long;L"
+  },
+  {
+   "file": "smali/ea/i.smali",
+   "keyword": "solar",
+   "context": "ring v1, \"KEY_APP_SETTINGS\"      .line 68     .line 69     const-class v4, Lcom/solarvpn/data/model/AppSettings;      .line 70     .line 71     invoke-static {v"
+  },
+  {
+   "file": "smali/t8/b.smali",
+   "keyword": "solar",
+   "context": "c constructor <clinit>()V     .locals 3      .line 1     invoke-static {}, Lcom/solarvpn/client/android/util/navigation/Screen;->values()[Lcom/solarvpn/client/a"
+  },
+  {
+   "file": "smali/t8/k.smali",
+   "keyword": "solar",
+   "context": "l;   # instance fields .field public a:Ljava/lang/Object;  .field public b:Lcom/solarvpn/client/android/feature/login/LoginViewModel;  .field public c:Ljava/lan"
+  },
+  {
+   "file": "smali/t8/f.smali",
+   "keyword": "solar",
+   "context": "/p;   # instance fields .field public a:I  .field public final synthetic b:Lcom/solarvpn/client/android/feature/login/LoginFragment;   # direct methods .method "
+  },
+  {
+   "file": "smali/t8/d.smali",
+   "keyword": "solar",
+   "context": "/p;   # instance fields .field public a:I  .field public final synthetic b:Lcom/solarvpn/client/android/feature/login/LoginFragment;   # direct methods .method "
+  },
+  {
+   "file": "smali/t8/g.smali",
+   "keyword": "solar",
+   "context": " # interfaces .implements Lm1/g;   # instance fields .field public final a:Lcom/solarvpn/client/android/util/navigation/Screen;   # direct methods .method publi"
+  },
+  {
+   "file": "smali/t8/e.smali",
+   "keyword": "solar",
+   "context": "eld public synthetic a:Ljava/lang/Object;  .field public final synthetic b:Lcom/solarvpn/client/android/feature/login/LoginFragment;   # direct methods .method "
+  },
+  {
+   "file": "smali/t8/j.smali",
+   "keyword": "solar",
+   "context": "l;   # instance fields .field public a:Ljava/lang/Object;  .field public b:Lcom/solarvpn/client/android/feature/login/LoginViewModel;  .field public c:Ljava/lan"
+  },
+  {
+   "file": "smali/t8/a.smali",
+   "keyword": "solar",
+   "context": "ne 40     .line 41     move-object v0, p0      .line 42     check-cast v0, Lcom/solarvpn/client/android/feature/login/LoginFragment;      .line 43     .line 44 "
+  },
+  {
+   "file": "smali/t8/c.smali",
+   "keyword": "solar",
+   "context": " fields .field public final synthetic a:I  .field public final synthetic b:Lcom/solarvpn/client/android/feature/login/LoginFragment;   # direct methods .method "
+  },
+  {
+   "file": "smali/ua/a.smali",
+   "keyword": "solar",
+   "context": "ng/Object;      return-void .end method  .method public constructor <init>(Lcom/solarvpn/client/android/vpn/openvpn/OVPNService;)V     .locals 5      const/4 v0"
+  },
+  {
+   "file": "smali/ua/c.smali",
+   "keyword": "privatekey",
+   "context": "  .field public v:Ljava/lang/String;  .field public transient v0:Ljava/security/PrivateKey;  .field public w:Ljava/lang/String;  .field public w0:Ljava/util/UUI"
+  },
+  {
+   "file": "smali/ua/c.smali",
+   "keyword": "solar",
+   "context": " .line 524     .line 525     .line 526 .end method  .method public final m(Lcom/solarvpn/client/android/vpn/openvpn/OVPNService;Ljava/io/OutputStream;)V     .lo"
+  },
+  {
+   "file": "smali/pc/b.smali",
+   "keyword": "publickey",
+   "context": "     :try_start_0     invoke-virtual {v3}, Ljava/security/cert/Certificate;->getPublicKey()Ljava/security/PublicKey;      move-result-object v3      invoke-virt"
+  },
+  {
+   "file": "smali/pc/a.smali",
+   "keyword": "publickey",
+   "context": "     :try_start_0     invoke-virtual {v6}, Ljava/security/cert/Certificate;->getPublicKey()Ljava/security/PublicKey;      .line 98     .line 99     .line 100   "
+  },
+  {
+   "file": "smali/b9/m.smali",
+   "keyword": "solar",
+   "context": "ces .implements Llb/p;   # instance fields .field public final synthetic a:Lcom/solarvpn/client/android/feature/splash/SplashViewModel;  .field public final syn"
+  },
+  {
+   "file": "smali/b9/b.smali",
+   "keyword": "solar",
+   "context": "eld public synthetic a:Ljava/lang/Object;  .field public final synthetic b:Lcom/solarvpn/client/android/feature/splash/SplashFragment;   # direct methods .metho"
+  },
+  {
+   "file": "smali/b9/l.smali",
+   "keyword": "solar",
+   "context": "ces .implements Llb/p;   # instance fields .field public final synthetic a:Lcom/solarvpn/client/android/feature/splash/SplashViewModel;  .field public final syn"
+  },
+  {
+   "file": "smali/b9/k.smali",
+   "keyword": "solar",
+   "context": "/p;   # instance fields .field public a:I  .field public final synthetic b:Lcom/solarvpn/client/android/feature/splash/SplashViewModel;  .field public final syn"
+  },
+  {
+   "file": "smali/b9/d.smali",
+   "keyword": "solar",
+   "context": "/p;   # instance fields .field public a:I  .field public final synthetic b:Lcom/solarvpn/client/android/feature/splash/SplashFragment;   # direct methods .metho"
+  },
+  {
+   "file": "smali/b9/a.smali",
+   "keyword": "solar",
+   "context": "ne 40     .line 41     move-object v0, p0      .line 42     check-cast v0, Lcom/solarvpn/client/android/feature/splash/SplashFragment;      .line 43     .line 4"
+  },
+  {
+   "file": "smali/b9/c.smali",
+   "keyword": "solar",
+   "context": "/p;   # instance fields .field public a:I  .field public final synthetic b:Lcom/solarvpn/client/android/feature/splash/SplashFragment;   # direct methods .metho"
+  },
+  {
+   "file": "smali/ca/m.smali",
+   "keyword": "solar",
+   "context": ";      return-void .end method   # virtual methods .method public final a()Lcom/solarvpn/domain/model/Location;     .locals 3      .line 1     iget-object v0, p"
+  },
+  {
+   "file": "smali/ca/o.smali",
+   "keyword": "solar",
+   "context": "     .line 113     move-result-object p2      .line 114     check-cast p2, Lcom/solarvpn/data/model/ServerRemote;      .line 115     .line 116     const-string "
+  },
+  {
+   "file": "smali/ca/l.smali",
+   "keyword": "solar",
+   "context": "8     .line 99     move-result-object v1      .line 100     check-cast v1, Lcom/solarvpn/data/model/MultiNodeConnectData;      .line 101     .line 102     const"
+  },
+  {
+   "file": "smali/ca/r.smali",
+   "keyword": "wireguard",
+   "context": "   .line 19     goto :goto_0      .line 20     :sswitch_0     const-string v1, \"WIREGUARD\"      .line 21     .line 22     invoke-virtual {v0, v1}, Ljava/lang/St"
+  },
+  {
+   "file": "smali/ca/g.smali",
+   "keyword": "solar",
+   "context": "Lz9/c;->a:Ljava/lang/Object;      .line 83     .line 84     check-cast p1, Lcom/solarvpn/data/model/AppSettingData;      .line 85     .line 86     const-string "
+  },
+  {
+   "file": "smali/ca/e.smali",
+   "keyword": "solar",
+   "context": "Lz9/c;->a:Ljava/lang/Object;      .line 82     .line 83     check-cast p1, Lcom/solarvpn/data/model/IpInfoData;      .line 84     .line 85     iget-object p1, p"
+  },
+  {
+   "file": "smali/ca/j.smali",
+   "keyword": "solar",
+   "context": "v7      .line 128     move-object v8, v7      .line 129     check-cast v8, Lcom/solarvpn/data/model/LocationData;      .line 130     .line 131     iget-object v"
+  },
+  {
+   "file": "smali/ca/a.smali",
+   "keyword": "solar",
+   "context": "Lz9/c;->a:Ljava/lang/Object;      .line 82     .line 83     check-cast p1, Lcom/solarvpn/data/model/LatestVersionRemote;      .line 84     .line 85     const-st"
+  },
+  {
+   "file": "smali/ca/c.smali",
+   "keyword": "solar",
+   "context": "e 67     if-eqz v2, :cond_3      .line 68     .line 69     sget-object v2, Lcom/solarvpn/data/util/DeviceUtil;->a:Lcom/solarvpn/data/util/DeviceUtil;      .line"
+  },
+  {
+   "file": "smali/q8/m.smali",
+   "keyword": "solar",
+   "context": "/p;   # instance fields .field public a:I  .field public final synthetic b:Lcom/solarvpn/client/android/feature/home/HomeViewModel;   # direct methods .method p"
+  },
+  {
+   "file": "smali/q8/h.smali",
+   "keyword": "solar",
+   "context": "/p;   # instance fields .field public a:I  .field public final synthetic b:Lcom/solarvpn/client/android/feature/home/HomeFragment;  .field public final syntheti"
+  },
+  {
+   "file": "smali/q8/o.smali",
+   "keyword": "solar",
+   "context": "eld public synthetic a:Ljava/lang/Object;  .field public final synthetic b:Lcom/solarvpn/client/android/feature/home/HomeViewModel;   # direct methods .method p"
+  },
+  {
+   "file": "smali/q8/s.smali",
+   "keyword": "solar",
+   "context": "/l;   # instance fields .field public a:I  .field public final synthetic b:Lcom/solarvpn/client/android/feature/home/HomeViewModel;  .field public final synthet"
+  },
+  {
+   "file": "smali/q8/t.smali",
+   "keyword": "solar",
+   "context": "/p;   # instance fields .field public a:I  .field public final synthetic b:Lcom/solarvpn/client/android/feature/home/HomeViewModel;   # direct methods .method p"
+  },
+  {
+   "file": "smali/q8/f.smali",
+   "keyword": "solar",
+   "context": "eld public synthetic a:Ljava/lang/Object;  .field public final synthetic b:Lcom/solarvpn/client/android/feature/home/HomeFragment;   # direct methods .method pu"
+  },
+  {
+   "file": "smali/q8/d.smali",
+   "keyword": "solar",
+   "context": " fields .field public final synthetic a:I  .field public final synthetic b:Lcom/solarvpn/client/android/feature/home/HomeFragment;   # direct methods .method pu"
+  },
+  {
+   "file": "smali/q8/r.smali",
+   "keyword": "solar",
+   "context": "  .field public final synthetic c:Lyb/g0;  .field public final synthetic d:Lcom/solarvpn/client/android/feature/home/HomeViewModel;   # direct methods .method p"
+  },
+  {
+   "file": "smali/q8/g.smali",
+   "keyword": "solar",
+   "context": "/p;   # instance fields .field public a:I  .field public final synthetic b:Lcom/solarvpn/client/android/feature/home/HomeFragment;   # direct methods .method pu"
+  },
+  {
+   "file": "smali/q8/n.smali",
+   "keyword": "solar",
+   "context": "/p;   # instance fields .field public a:I  .field public final synthetic b:Lcom/solarvpn/client/android/feature/home/HomeViewModel;   # direct methods .method p"
+  },
+  {
+   "file": "smali/q8/e.smali",
+   "keyword": "solar",
+   "context": "/p;   # instance fields .field public a:I  .field public final synthetic b:Lcom/solarvpn/client/android/feature/home/HomeFragment;   # direct methods .method pu"
+  },
+  {
+   "file": "smali/q8/a.smali",
+   "keyword": "solar",
+   "context": "ne 40     .line 41     move-object v0, p0      .line 42     check-cast v0, Lcom/solarvpn/client/android/feature/home/HomeFragment;      .line 43     .line 44   "
+  },
+  {
+   "file": "smali/q8/q.smali",
+   "keyword": "solar",
+   "context": "eld public synthetic a:Ljava/lang/Object;  .field public final synthetic b:Lcom/solarvpn/client/android/feature/home/HomeViewModel;   # direct methods .method p"
+  },
+  {
+   "file": "smali/m1/v.smali",
+   "keyword": "solar",
+   "context": "e 326     .line 327 .end method   # virtual methods .method public final a(Lcom/solarvpn/domain/model/City;)V     .locals 5      .line 1     iget v0, p0, Lm1/v;"
+  },
+  {
+   "file": "smali/m9/h.smali",
+   "keyword": "solar",
+   "context": "/p;   # instance fields .field public a:I  .field public final synthetic b:Lcom/solarvpn/client/android/vpn/openvpn/OVPNService;   # direct methods .method publ"
+  },
+  {
+   "file": "smali/m9/f.smali",
+   "keyword": "solar",
+   "context": "/p;   # instance fields .field public a:I  .field public final synthetic b:Lcom/solarvpn/client/android/vpn/openvpn/OVPNService;   # direct methods .method publ"
+  },
+  {
+   "file": "smali/m9/d.smali",
+   "keyword": "solar",
+   "context": " fields .field public final synthetic a:I  .field public final synthetic b:Lcom/solarvpn/client/android/vpn/openvpn/OVPNService;   # direct methods .method publ"
+  },
+  {
+   "file": "smali/m9/g.smali",
+   "keyword": "solar",
+   "context": "/p;   # instance fields .field public a:I  .field public final synthetic b:Lcom/solarvpn/client/android/vpn/openvpn/OVPNService;   # direct methods .method publ"
+  },
+  {
+   "file": "smali/m9/e.smali",
+   "keyword": "solar",
+   "context": "/p;   # instance fields .field public a:I  .field public final synthetic b:Lcom/solarvpn/client/android/vpn/openvpn/OVPNService;  .field public final synthetic "
+  },
+  {
+   "file": "smali/m9/j.smali",
+   "keyword": "solar",
+   "context": "ces .implements Llb/p;   # instance fields .field public final synthetic a:Lcom/solarvpn/client/android/vpn/openvpn/OVPNService;   # direct methods .method publ"
+  },
+  {
+   "file": "smali/m9/a.smali",
+   "keyword": "solar",
+   "context": "ne 13     .line 14     move-object v1, p0      .line 15     check-cast v1, Lcom/solarvpn/client/android/vpn/openvpn/OVPNService;      .line 16     .line 17     "
+  },
+  {
+   "file": "smali/m9/c.smali",
+   "keyword": "solar",
+   "context": "/c; .super Leb/c; .source \"SourceFile\"   # instance fields .field public a:Lcom/solarvpn/client/android/vpn/openvpn/OVPNService;  .field public b:Lva/k;  .field"
+  },
+  {
+   "file": "smali/m9/q.smali",
+   "keyword": "solar",
+   "context": "(Ljava/lang/Object;)V      .line 33     .line 34     .line 35     sget v0, Lcom/solarvpn/client/android/vpn/openvpn/OVPNService;->f0:I      .line 36     .line 3"
+  },
+  {
+   "file": "smali/m9/i.smali",
+   "keyword": "solar",
+   "context": "/p;   # instance fields .field public a:I  .field public final synthetic b:Lcom/solarvpn/client/android/vpn/openvpn/OVPNService;   # direct methods .method publ"
+  },
+  {
+   "file": "smali/n9/m.smali",
+   "keyword": "wireguard",
+   "context": "etic b:Llb/p;  .field public final synthetic c:Lcom/solarvpn/client/android/vpn/wireguard/WireguardService;   # direct methods .method public constructor <init>"
+  },
+  {
+   "file": "smali/n9/m.smali",
+   "keyword": "solar",
+   "context": "I  .field public final synthetic b:Llb/p;  .field public final synthetic c:Lcom/solarvpn/client/android/vpn/wireguard/WireguardService;   # direct methods .meth"
+  },
+  {
+   "file": "smali/n9/h.smali",
+   "keyword": "wireguard",
+   "context": "synthetic a:I  .field public final synthetic b:Lcom/solarvpn/client/android/vpn/wireguard/WireguardService;   # direct methods .method public synthetic construc"
+  },
+  {
+   "file": "smali/n9/h.smali",
+   "keyword": "solar",
+   "context": " fields .field public final synthetic a:I  .field public final synthetic b:Lcom/solarvpn/client/android/vpn/wireguard/WireguardService;   # direct methods .meth"
+  },
+  {
+   "file": "smali/n9/v.smali",
+   "keyword": "wireguard",
+   "context": "nstance fields .field public final synthetic a:Lcom/solarvpn/client/android/vpn/wireguard/WireguardService;   # direct methods .method public constructor <init>"
+  },
+  {
+   "file": "smali/n9/v.smali",
+   "keyword": "solar",
+   "context": "ces .implements Llb/p;   # instance fields .field public final synthetic a:Lcom/solarvpn/client/android/vpn/wireguard/WireguardService;   # direct methods .meth"
+  },
+  {
+   "file": "smali/n9/o.smali",
+   "keyword": "wireguard",
+   "context": "ld public a:I  .field public final synthetic b:Lcom/solarvpn/client/android/vpn/wireguard/WireguardService;   # direct methods .method public constructor <init>"
+  },
+  {
+   "file": "smali/n9/o.smali",
+   "keyword": "solar",
+   "context": "/p;   # instance fields .field public a:I  .field public final synthetic b:Lcom/solarvpn/client/android/vpn/wireguard/WireguardService;   # direct methods .meth"
+  },
+  {
+   "file": "smali/n9/s.smali",
+   "keyword": "wireguard",
+   "context": "ld public c:I  .field public final synthetic d:Lcom/solarvpn/client/android/vpn/wireguard/WireguardService;   # direct methods .method public constructor <init>"
+  },
+  {
+   "file": "smali/n9/s.smali",
+   "keyword": "solar",
+   "context": "a:J  .field public b:J  .field public c:I  .field public final synthetic d:Lcom/solarvpn/client/android/vpn/wireguard/WireguardService;   # direct methods .meth"
+  },
+  {
+   "file": "smali/n9/w.smali",
+   "keyword": "wireguard",
+   "context": "/lang/Object;  .field public final synthetic c:Lcom/solarvpn/client/android/vpn/wireguard/WireguardService;   # direct methods .method public constructor <init>"
+  },
+  {
+   "file": "smali/n9/w.smali",
+   "keyword": "solar",
+   "context": "eld public synthetic b:Ljava/lang/Object;  .field public final synthetic c:Lcom/solarvpn/client/android/vpn/wireguard/WireguardService;   # direct methods .meth"
+  },
+  {
+   "file": "smali/n9/l.smali",
+   "keyword": "wireguard",
+   "context": "ourceFile\"   # instance fields .field public a:Lcom/solarvpn/client/android/vpn/wireguard/WireguardService;  .field public b:Lba/f;  .field public c:Ljava/util/"
+  },
+  {
+   "file": "smali/n9/l.smali",
+   "keyword": "solar",
+   "context": "/l; .super Leb/c; .source \"SourceFile\"   # instance fields .field public a:Lcom/solarvpn/client/android/vpn/wireguard/WireguardService;  .field public b:Lba/f; "
+  },
+  {
+   "file": "smali/n9/t.smali",
+   "keyword": "wireguard",
+   "context": "ld public a:I  .field public final synthetic b:Lcom/solarvpn/client/android/vpn/wireguard/WireguardService;   # direct methods .method public constructor <init>"
+  },
+  {
+   "file": "smali/n9/t.smali",
+   "keyword": "solar",
+   "context": "/p;   # instance fields .field public a:I  .field public final synthetic b:Lcom/solarvpn/client/android/vpn/wireguard/WireguardService;   # direct methods .meth"
+  },
+  {
+   "file": "smali/n9/u.smali",
+   "keyword": "wireguard",
+   "context": "ld public a:I  .field public final synthetic b:Lcom/solarvpn/client/android/vpn/wireguard/WireguardService;   # direct methods .method public constructor <init>"
+  },
+  {
+   "file": "smali/n9/u.smali",
+   "keyword": "solar",
+   "context": "/p;   # instance fields .field public a:I  .field public final synthetic b:Lcom/solarvpn/client/android/vpn/wireguard/WireguardService;   # direct methods .meth"
+  },
+  {
+   "file": "smali/n9/k.smali",
+   "keyword": "wireguard",
+   "context": "nstance fields .field public final synthetic a:Lcom/solarvpn/client/android/vpn/wireguard/WireguardService;   # direct methods .method public constructor <init>"
+  },
+  {
+   "file": "smali/n9/k.smali",
+   "keyword": "solar",
+   "context": "ces .implements Llb/p;   # instance fields .field public final synthetic a:Lcom/solarvpn/client/android/vpn/wireguard/WireguardService;   # direct methods .meth"
+  },
+  {
+   "file": "smali/n9/r.smali",
+   "keyword": "wireguard",
+   "context": "ourceFile\"   # instance fields .field public a:Lcom/solarvpn/client/android/vpn/wireguard/WireguardService;  .field public synthetic b:Ljava/lang/Object;  .fiel"
+  },
+  {
+   "file": "smali/n9/r.smali",
+   "keyword": "solar",
+   "context": "/r; .super Leb/c; .source \"SourceFile\"   # instance fields .field public a:Lcom/solarvpn/client/android/vpn/wireguard/WireguardService;  .field public synthetic"
+  },
+  {
+   "file": "smali/n9/x.smali",
+   "keyword": "wireguard",
+   "context": "nstance fields .field public final synthetic a:Lcom/solarvpn/client/android/vpn/wireguard/WireguardService;   # direct methods .method public constructor <init>"
+  },
+  {
+   "file": "smali/n9/x.smali",
+   "keyword": "solar",
+   "context": "; .source \"SourceFile\"   # instance fields .field public final synthetic a:Lcom/solarvpn/client/android/vpn/wireguard/WireguardService;   # direct methods .meth"
+  },
+  {
+   "file": "smali/n9/n.smali",
+   "keyword": "wireguard",
+   "context": "ld public a:I  .field public final synthetic b:Lcom/solarvpn/client/android/vpn/wireguard/WireguardService;   # direct methods .method public constructor <init>"
+  },
+  {
+   "file": "smali/n9/n.smali",
+   "keyword": "solar",
+   "context": "/p;   # instance fields .field public a:I  .field public final synthetic b:Lcom/solarvpn/client/android/vpn/wireguard/WireguardService;   # direct methods .meth"
+  },
+  {
+   "file": "smali/n9/e.smali",
+   "keyword": "wireguard",
+   "context": ";      .line 2     .line 3     const-class v1, Lcom/solarvpn/client/android/vpn/wireguard/WireguardService;      .line 4     .line 5     iget-object v2, p0, Ln9"
+  },
+  {
+   "file": "smali/n9/e.smali",
+   "keyword": "solar",
+   "context": " v0, Landroid/content/Intent;      .line 2     .line 3     const-class v1, Lcom/solarvpn/client/android/vpn/wireguard/WireguardService;      .line 4     .line 5"
+  },
+  {
+   "file": "smali/n9/j.smali",
+   "keyword": "wireguard",
+   "context": "ld public a:I  .field public final synthetic b:Lcom/solarvpn/client/android/vpn/wireguard/WireguardService;   # direct methods .method public constructor <init>"
+  },
+  {
+   "file": "smali/n9/j.smali",
+   "keyword": "solar",
+   "context": "/p;   # instance fields .field public a:I  .field public final synthetic b:Lcom/solarvpn/client/android/vpn/wireguard/WireguardService;   # direct methods .meth"
+  },
+  {
+   "file": "smali/n9/p.smali",
+   "keyword": "wireguard",
+   "context": "ld public a:I  .field public final synthetic b:Lcom/solarvpn/client/android/vpn/wireguard/WireguardService;   # direct methods .method public constructor <init>"
+  },
+  {
+   "file": "smali/n9/p.smali",
+   "keyword": "solar",
+   "context": "/p;   # instance fields .field public a:I  .field public final synthetic b:Lcom/solarvpn/client/android/vpn/wireguard/WireguardService;   # direct methods .meth"
+  },
+  {
+   "file": "smali/n9/q.smali",
+   "keyword": "wireguard",
+   "context": "ld public a:I  .field public final synthetic b:Lcom/solarvpn/client/android/vpn/wireguard/WireguardService;   # direct methods .method public constructor <init>"
+  },
+  {
+   "file": "smali/n9/q.smali",
+   "keyword": "solar",
+   "context": "/p;   # instance fields .field public a:I  .field public final synthetic b:Lcom/solarvpn/client/android/vpn/wireguard/WireguardService;   # direct methods .meth"
+  },
+  {
+   "file": "smali/n9/i.smali",
+   "keyword": "wireguard",
+   "context": "ourceFile\"   # instance fields .field public a:Lcom/solarvpn/client/android/vpn/wireguard/WireguardService;  .field public synthetic b:Ljava/lang/Object;  .fiel"
+  },
+  {
+   "file": "smali/n9/i.smali",
+   "keyword": "solar",
+   "context": "/i; .super Leb/c; .source \"SourceFile\"   # instance fields .field public a:Lcom/solarvpn/client/android/vpn/wireguard/WireguardService;  .field public synthetic"
+  },
+  {
+   "file": "smali/r8/h.smali",
+   "keyword": "solar",
+   "context": "->b:Lr8/j;      .line 28     .line 29     invoke-virtual {p1}, Lr8/j;->q0()Lcom/solarvpn/client/android/ui/activity/MainViewModel;      .line 30     .line 31   "
+  },
+  {
+   "file": "smali/r8/b.smali",
+   "keyword": "solar",
+   "context": "16     .line 17     move-result-object v0      .line 18     check-cast v0, Lcom/solarvpn/domain/model/Location;      .line 19     .line 20     const-string v1, "
+  },
+  {
+   "file": "smali/r8/g.smali",
+   "keyword": "solar",
+   "context": "16     .line 17     move-result-object v0      .line 18     check-cast v0, Lcom/solarvpn/client/android/feature/locations_dialog/LocationsViewModel;      .line "
+  },
+  {
+   "file": "smali/r8/e.smali",
+   "keyword": "solar",
+   "context": " 9     .line 10     move-result-object p1      .line 11     check-cast p1, Lcom/solarvpn/domain/model/Location;      .line 12     .line 13     iget-object p1, p"
+  },
+  {
+   "file": "smali/r8/j.smali",
+   "keyword": "solar",
+   "context": "ion/Signature;     value = {         \"Lr8/a<\",         \"Ll8/g0;\",         \"Lcom/solarvpn/client/android/feature/locations_dialog/LocationsViewModel;\",         \""
+  },
+  {
+   "file": "smali/u8/m.smali",
+   "keyword": "solar",
+   "context": "eld public synthetic a:Ljava/lang/Object;  .field public final synthetic b:Lcom/solarvpn/client/android/feature/multinode/MultiNodeViewModel;   # direct methods"
+  },
+  {
+   "file": "smali/u8/h.smali",
+   "keyword": "solar",
+   "context": "   .line 15     .line 16     .line 17     invoke-virtual {v5}, Lu8/i;->r0()Lcom/solarvpn/client/android/feature/multinode/MultiNodeViewModel;      .line 18     "
+  },
+  {
+   "file": "smali/u8/o.smali",
+   "keyword": "solar",
+   "context": "eld public synthetic b:Ljava/lang/Object;  .field public final synthetic c:Lcom/solarvpn/client/android/feature/multinode/MultiNodeViewModel;  .field public d:I"
+  },
+  {
+   "file": "smali/u8/l.smali",
+   "keyword": "solar",
+   "context": "st;  .field public synthetic b:Ljava/util/List;  .field public synthetic c:Lcom/solarvpn/domain/model/Location;  .field public synthetic d:Lcom/solarvpn/domain/"
+  },
+  {
+   "file": "smali/u8/k.smali",
+   "keyword": "solar",
+   "context": "tance fields .field public final a:Ljava/util/List;  .field public final b:Lcom/solarvpn/domain/model/Location;  .field public final c:Lcom/solarvpn/domain/mode"
+  },
+  {
+   "file": "smali/u8/f.smali",
+   "keyword": "solar",
+   "context": "->b:Lu8/i;      .line 28     .line 29     invoke-virtual {p1}, Lu8/i;->q0()Lcom/solarvpn/client/android/ui/activity/MainViewModel;      .line 30     .line 31   "
+  },
+  {
+   "file": "smali/u8/n.smali",
+   "keyword": "solar",
+   "context": "/p;   # instance fields .field public a:I  .field public final synthetic b:Lcom/solarvpn/client/android/feature/multinode/MultiNodeViewModel;   # direct methods"
+  },
+  {
+   "file": "smali/u8/e.smali",
+   "keyword": "solar",
+   "context": "->b:Lu8/i;      .line 11     .line 12     invoke-virtual {v0}, Lu8/i;->r0()Lcom/solarvpn/client/android/feature/multinode/MultiNodeViewModel;      .line 13     "
+  },
+  {
+   "file": "smali/u8/p.smali",
+   "keyword": "solar",
+   "context": "File\"  # interfaces .implements Llb/p;   # instance fields .field public a:Lcom/solarvpn/domain/model/Location;  .field public b:Lcom/solarvpn/domain/model/Loca"
+  },
+  {
+   "file": "smali/u8/c.smali",
+   "keyword": "solar",
+   "context": "   .line 120     .line 121     .line 122     iget-object v1, v2, Lba/i;->a:Lcom/solarvpn/domain/model/Location;      .line 123     .line 124     iget-object v1,"
+  },
+  {
+   "file": "smali/u8/i.smali",
+   "keyword": "solar",
+   "context": "ion/Signature;     value = {         \"Lu8/a<\",         \"Ll8/k0;\",         \"Lcom/solarvpn/client/android/feature/multinode/MultiNodeViewModel;\",         \">;\",   "
+  },
+  {
+   "file": "smali/z1/a.smali",
+   "keyword": "solar",
+   "context": "ng/Object;      return-void .end method  .method public constructor <init>(Lcom/solarvpn/client/android/vpn/openvpn/OVPNService;Ljava/io/File;Landroidx/appcompa"
+  },
+  {
+   "file": "smali/s6/m.smali",
+   "keyword": "wireguard",
+   "context": ">close()V      goto :goto_1      :cond_2     :try_start_1     const-string p0, \"WireGuard/SharedLibraryLoader\"      new-instance v0, Ljava/lang/StringBuilder;  "
+  },
+  {
+   "file": "smali/s6/r.smali",
+   "keyword": "solar",
+   "context": "    .line 150     .line 151     .line 152     const-string v5, \"https://web-api.solarvpn.com/\"      .line 153     .line 154     const/4 v7, 0x0      .line 155  "
+  },
+  {
+   "file": "smali/l9/d0.smali",
+   "keyword": "solar",
+   "context": "/p;   # instance fields .field public a:I  .field public final synthetic b:Lcom/solarvpn/client/android/vpn/manager/VpnManagerService;   # direct methods .metho"
+  },
+  {
+   "file": "smali/l9/b.smali",
+   "keyword": "wireguard",
+   "context": "object v1, p0      .line 81     check-cast v1, Lcom/solarvpn/client/android/vpn/wireguard/WireguardService;      .line 82     .line 83     check-cast v0, Lj8/h;"
+  },
+  {
+   "file": "smali/l9/b.smali",
+   "keyword": "solar",
+   "context": "ne 19     .line 20     move-object v1, p0      .line 21     check-cast v1, Lcom/solarvpn/client/android/vpn/manager/VpnManagerService;      .line 22     .line 2"
+  },
+  {
+   "file": "smali/l9/e0.smali",
+   "keyword": "solar",
+   "context": "/p;   # instance fields .field public a:I  .field public final synthetic b:Lcom/solarvpn/client/android/vpn/manager/VpnManagerService;   # direct methods .metho"
+  },
+  {
+   "file": "smali/l9/a.smali",
+   "keyword": "solar",
+   "context": "ne 13     .line 14     move-object v1, p0      .line 15     check-cast v1, Lcom/solarvpn/client/android/vpn/manager/InternetService;      .line 16     .line 17 "
+  },
+  {
+   "file": "smali/l9/c.smali",
+   "keyword": "solar",
+   "context": " fields .field public final synthetic a:I  .field public final synthetic b:Lcom/solarvpn/client/android/vpn/manager/InternetService;   # direct methods .method "
+  },
+  {
+   "file": "smali/l9/c0.smali",
+   "keyword": "solar",
+   "context": " fields .field public final synthetic a:I  .field public final synthetic b:Lcom/solarvpn/client/android/vpn/manager/VpnManagerService;   # direct methods .metho"
+  },
+  {
+   "file": "smali/l9/b0.smali",
+   "keyword": "wireguard",
+   "context": "Ljava/lang/String;)V      .line 4     .line 5     .line 6     const-string v0, \"wireguardBehavior\"      .line 7     .line 8     invoke-static {p2, v0}, Ls6/m;->"
+  },
+  {
+   "file": "smali/l9/b0.smali",
+   "keyword": "solar",
+   "context": "line 7     if-eqz v0, :cond_0      .line 8     .line 9     sget-object v0, Lcom/solarvpn/client/android/vpn/wireguard/WireguardService;->P:Ljava/util/concurrent"
+  },
+  {
+   "file": "smali/ja/g.smali",
+   "keyword": "preshared",
+   "context": "to_0     check-cast p1, Lka/b;      .line 74     .line 75     const-string v0, \"preshared_key=\"      .line 76     .line 77     invoke-virtual {v3, v0}, Ljava/la"
+  },
+  {
+   "file": "smali/ja/g.smali",
+   "keyword": "endpoint",
+   "context": "ch_1     check-cast p1, Lja/e;      .line 28     .line 29     const-string v0, \"endpoint=\"      .line 30     .line 31     invoke-virtual {v3, v0}, Ljava/lang/St"
+  },
+  {
+   "file": "smali/ja/g.smali",
+   "keyword": "persistent",
+   "context": "k-cast p1, Ljava/lang/Integer;      .line 14     .line 15     const-string v0, \"persistent_keepalive_interval=\"      .line 16     .line 17     invoke-virtual {v"
+  },
+  {
+   "file": "smali/l8/m.smali",
+   "keyword": "solar",
+   "context": "al F:Landroidx/appcompat/widget/AppCompatImageView;  .field public final G:Lcom/solarvpn/client/android/util/custom/SearchButton;  .field public final H:Landroi"
+  },
+  {
+   "file": "smali/l8/v.smali",
+   "keyword": "solar",
+   "context": "ne 28     .line 29     move-object v5, v0      .line 30     check-cast v5, Lcom/solarvpn/client/android/util/custom/DotLoadingView;      .line 31     .line 32  "
+  },
+  {
+   "file": "smali/l8/k0.smali",
+   "keyword": "solar",
+   "context": "lic final N:Landroidx/appcompat/widget/AppCompatTextView;  .field public O:Lcom/solarvpn/client/android/feature/multinode/MultiNodeViewModel;   # direct methods"
+  },
+  {
+   "file": "smali/l8/l0.smali",
+   "keyword": "solar",
+   "context": ".. :try_end_0} :catchall_0      .line 9     iget-object v4, p0, Ll8/k0;->O:Lcom/solarvpn/client/android/feature/multinode/MultiNodeViewModel;      .line 10     "
+  },
+  {
+   "file": "smali/l8/s0.smali",
+   "keyword": "solar",
+   "context": "nal S:Landroidx/constraintlayout/widget/ConstraintLayout;  .field public T:Lcom/solarvpn/client/android/feature/setting/SettingViewModel;  .field public U:Lcom/"
+  },
+  {
+   "file": "smali/l8/t0.smali",
+   "keyword": "solar",
+   "context": ". :try_end_0} :catchall_0      .line 11     iget-object v0, v1, Ll8/s0;->U:Lcom/solarvpn/client/android/ui/activity/MainViewModel;      .line 12     .line 13   "
+  },
+  {
+   "file": "smali/l8/l.smali",
+   "keyword": "solar",
+   "context": "ne 29     .line 30     move-object v5, v0      .line 31     check-cast v5, Lcom/solarvpn/client/android/util/custom/TabLayout;      .line 32     .line 33     co"
+  },
+  {
+   "file": "smali/l8/a1.smali",
+   "keyword": "solar",
+   "context": "ne 17     .line 18     move-object v3, v0      .line 19     check-cast v3, Lcom/solarvpn/client/android/util/custom/CustomSignalBarsView;      .line 20     .lin"
+  },
+  {
+   "file": "smali/l8/n0.smali",
+   "keyword": "solar",
+   "context": " 90     .line 91     move-object v11, v0      .line 92     check-cast v11, Lcom/solarvpn/client/android/util/custom/DotLoadingTextView;      .line 93     .line "
+  },
+  {
+   "file": "smali/l8/u.smali",
+   "keyword": "solar",
+   "context": " .field public final G:Landroid/widget/FrameLayout;  .field public final H:Lcom/solarvpn/client/android/util/custom/DotLoadingView;  .field public final I:Landr"
+  },
+  {
+   "file": "smali/l8/k.smali",
+   "keyword": "solar",
+   "context": "al G:Landroidx/appcompat/widget/AppCompatImageView;  .field public final H:Lcom/solarvpn/client/android/util/custom/TabLayout;  .field public final I:Landroidx/"
+  },
+  {
+   "file": "smali/l8/n.smali",
+   "keyword": "solar",
+   "context": "ne 20     .line 21     move-object v4, v0      .line 22     check-cast v4, Lcom/solarvpn/client/android/util/custom/SearchButton;      .line 23     .line 24    "
+  },
+  {
+   "file": "smali/l8/h0.smali",
+   "keyword": "solar",
+   "context": "ne 19     .line 20     move-object v4, v0      .line 21     check-cast v4, Lcom/solarvpn/client/android/util/custom/SearchButton;      .line 22     .line 23    "
+  },
+  {
+   "file": "smali/l8/z0.smali",
+   "keyword": "solar",
+   "context": "ublic static final synthetic J:I   # instance fields .field public final F:Lcom/solarvpn/client/android/util/custom/CustomSignalBarsView;  .field public final G"
+  },
+  {
+   "file": "smali/l8/g0.smali",
+   "keyword": "solar",
+   "context": "final F:Landroidx/appcompat/widget/AppCompatButton;  .field public final G:Lcom/solarvpn/client/android/util/custom/SearchButton;  .field public final H:Landroi"
+  },
+  {
+   "file": "smali/l8/a0.smali",
+   "keyword": "solar",
+   "context": " public final F:Leightbitlab/com/blurview/BlurView;  .field public final G:Lcom/solarvpn/client/android/util/custom/BottomNavAnimation;  .field public final H:L"
+  },
+  {
+   "file": "smali/l8/b0.smali",
+   "keyword": "solar",
+   "context": "     aget-object v4, v22, v4      .line 26     .line 27     check-cast v4, Lcom/solarvpn/client/android/util/custom/BottomNavAnimation;      .line 28     .line "
+  },
+  {
+   "file": "smali/l8/m0.smali",
+   "keyword": "solar",
+   "context": "nal M:Landroidx/appcompat/widget/AppCompatTextView;  .field public final N:Lcom/solarvpn/client/android/util/custom/DotLoadingTextView;  .field public final O:L"
+  },
+  {
+   "file": "smali/u0/k.smali",
+   "keyword": "solar",
+   "context": " .line 64     .line 65     move-result p1      .line 66     check-cast v2, Lcom/solarvpn/client/android/feature/home/HomeViewModel;      .line 67     .line 68  "
+  },
+  {
+   "file": "smali/ra/a.smali",
+   "keyword": "solar",
+   "context": "roid/content/Context;   # direct methods .method public constructor <init>(Lcom/solarvpn/client/android/App;)V     .locals 0      .line 1     invoke-direct {p0}"
+  },
+  {
+   "file": "smali/z4/h.smali",
+   "keyword": "solar",
+   "context": "ine 1572     move-result-object v1      .line 1573     invoke-static {v1}, Lcom/solarvpn/client/android/util/navigation/Screen;->valueOf(Ljava/lang/String;)Lcom"
+  },
+  {
+   "file": "smali/w0/w.smali",
+   "keyword": "wireguard",
+   "context": "   .line 377     .line 378     sget-object v4, Lcom/solarvpn/client/android/vpn/wireguard/WireguardService;->Q:Ljava/util/concurrent/atomic/AtomicBoolean;      "
+  },
+  {
+   "file": "smali/w0/w.smali",
+   "keyword": "solar",
+   "context": "    check-cast p2, Lk9/e;      .line 377     .line 378     sget-object v4, Lcom/solarvpn/client/android/vpn/wireguard/WireguardService;->Q:Ljava/util/concurrent"
+  },
+  {
+   "file": "smali/w0/r.smali",
+   "keyword": "solar",
+   "context": "e 124     .line 125 .end method   # virtual methods .method public final a(Lcom/solarvpn/domain/model/Location;)V     .locals 11      .line 1     const/4 v0, 0x"
+  },
+  {
+   "file": "smali/w0/z.smali",
+   "keyword": "solar",
+   "context": "Lw0/z;->b:Ljava/lang/Object;      .line 21     .line 22     check-cast v0, Lcom/solarvpn/client/android/feature/setting/child_settings/VpnSettingFragment;      "
+  },
+  {
+   "file": "smali/y9/d.smali",
+   "keyword": "solar",
+   "context": "return-object v12      .line 78     :cond_3     :goto_1     check-cast v0, Lcom/solarvpn/data/util/ResponseObject;      .line 79     .line 80     goto :goto_2  "
+  },
+  {
+   "file": "smali/y9/i.smali",
+   "keyword": "solar",
+   "context": "bject v2, v0, Lz9/c;->a:Ljava/lang/Object;      .line 2     check-cast v2, Lcom/solarvpn/data/util/ResponseObject;      .line 3     iget-object v2, v2, Lcom/sol"
+  },
+  {
+   "file": "smali/p8/b.smali",
+   "keyword": "solar",
+   "context": "/l;   # instance fields .field public a:I  .field public final synthetic b:Lcom/solarvpn/client/android/feature/forgot_password/ForgotPasswordViewModel;  .field"
+  },
+  {
+   "file": "smali/p8/d.smali",
+   "keyword": "solar",
+   "context": "ne 40     .line 41     move-object v0, p0      .line 42     check-cast v0, Lcom/solarvpn/client/android/feature/forgot_password/ForgotPasswordFragment;      .li"
+  },
+  {
+   "file": "smali/p8/c.smali",
+   "keyword": "solar",
+   "context": "ces .implements Llb/p;   # instance fields .field public final synthetic a:Lcom/solarvpn/client/android/feature/forgot_password/ForgotPasswordViewModel;  .field"
+  },
+  {
+   "file": "smali/d9/m.smali",
+   "keyword": "solar",
+   "context": "eld public synthetic a:Ljava/lang/Object;  .field public final synthetic b:Lcom/solarvpn/client/android/ui/activity/MainViewModel;  .field public c:I   # direct"
+  },
+  {
+   "file": "smali/d9/h.smali",
+   "keyword": "solar",
+   "context": "eld public synthetic a:Ljava/lang/Object;  .field public final synthetic b:Lcom/solarvpn/client/android/ui/activity/MainViewModel;   # direct methods .method pu"
+  },
+  {
+   "file": "smali/d9/v.smali",
+   "keyword": "solar",
+   "context": "eld public synthetic f:Ljava/lang/Object;  .field public final synthetic r:Lcom/solarvpn/client/android/ui/activity/MainViewModel;   # direct methods .method pu"
+  },
+  {
+   "file": "smali/d9/o.smali",
+   "keyword": "solar",
+   "context": "/p;   # instance fields .field public a:I  .field public final synthetic b:Lcom/solarvpn/client/android/ui/activity/MainViewModel;  .field public final syntheti"
+  },
+  {
+   "file": "smali/d9/s.smali",
+   "keyword": "solar",
+   "context": "eld public synthetic a:Ljava/lang/Object;  .field public final synthetic b:Lcom/solarvpn/client/android/ui/activity/MainViewModel;  .field public c:I   # direct"
+  },
+  {
+   "file": "smali/d9/w.smali",
+   "keyword": "solar",
+   "context": "l;   # instance fields .field public a:Ljava/lang/Object;  .field public b:Lcom/solarvpn/client/android/ui/activity/MainViewModel;  .field public c:I  .field pu"
+  },
+  {
+   "file": "smali/d9/l.smali",
+   "keyword": "solar",
+   "context": "l;   # instance fields .field public a:Ljava/lang/Object;  .field public b:Lcom/solarvpn/client/android/ui/activity/MainViewModel;  .field public c:I  .field pu"
+  },
+  {
+   "file": "smali/d9/t.smali",
+   "keyword": "solar",
+   "context": "/p;   # instance fields .field public a:I  .field public final synthetic b:Lcom/solarvpn/client/android/ui/activity/MainViewModel;   # direct methods .method pu"
+  },
+  {
+   "file": "smali/d9/u.smali",
+   "keyword": "solar",
+   "context": "/p;   # instance fields .field public a:I  .field public final synthetic b:Lcom/solarvpn/client/android/ui/activity/MainViewModel;   # direct methods .method pu"
+  },
+  {
+   "file": "smali/d9/k.smali",
+   "keyword": "solar",
+   "context": "ces .implements Llb/p;   # instance fields .field public final synthetic a:Lcom/solarvpn/client/android/ui/activity/MainViewModel;   # direct methods .method pu"
+  },
+  {
+   "file": "smali/d9/f.smali",
+   "keyword": "solar",
+   "context": "eld public synthetic a:Ljava/lang/Object;  .field public final synthetic b:Lcom/solarvpn/client/android/ui/activity/MainViewModel;   # direct methods .method pu"
+  },
+  {
+   "file": "smali/d9/d.smali",
+   "keyword": "solar",
+   "context": "eld public synthetic b:Ljava/lang/Object;  .field public final synthetic c:Lcom/solarvpn/client/android/ui/activity/MainViewModel;   # direct methods .method pu"
+  },
+  {
+   "file": "smali/d9/r.smali",
+   "keyword": "solar",
+   "context": "ces .implements Llb/p;   # instance fields .field public final synthetic a:Lcom/solarvpn/client/android/ui/activity/MainViewModel;   # direct methods .method pu"
+  },
+  {
+   "file": "smali/d9/z.smali",
+   "keyword": "solar",
+   "context": "ces .implements Llb/p;   # instance fields .field public final synthetic a:Lcom/solarvpn/client/android/ui/activity/MainViewModel;   # direct methods .method pu"
+  },
+  {
+   "file": "smali/d9/g.smali",
+   "keyword": "solar",
+   "context": "/p;   # instance fields .field public a:I  .field public final synthetic b:Lcom/solarvpn/client/android/ui/activity/MainViewModel;   # direct methods .method pu"
+  },
+  {
+   "file": "smali/d9/n.smali",
+   "keyword": "solar",
+   "context": "ic b:I  .field public final synthetic c:Z  .field public final synthetic d:Lcom/solarvpn/client/android/ui/activity/MainViewModel;   # direct methods .method pu"
+  },
+  {
+   "file": "smali/d9/e.smali",
+   "keyword": "solar",
+   "context": "/p;   # instance fields .field public a:I  .field public final synthetic b:Lcom/solarvpn/client/android/ui/activity/MainViewModel;   # direct methods .method pu"
+  },
+  {
+   "file": "smali/d9/j.smali",
+   "keyword": "solar",
+   "context": "ces .implements Llb/p;   # instance fields .field public final synthetic a:Lcom/solarvpn/client/android/ui/activity/MainViewModel;   # direct methods .method pu"
+  },
+  {
+   "file": "smali/d9/p.smali",
+   "keyword": "solar",
+   "context": "/p;   # instance fields .field public a:I  .field public final synthetic b:Lcom/solarvpn/client/android/ui/activity/MainViewModel;   # direct methods .method pu"
+  },
+  {
+   "file": "smali/d9/c.smali",
+   "keyword": "solar",
+   "context": "/p;   # instance fields .field public a:I  .field public final synthetic b:Lcom/solarvpn/client/android/ui/activity/MainViewModel;   # direct methods .method pu"
+  },
+  {
+   "file": "smali/d9/q.smali",
+   "keyword": "solar",
+   "context": "ces .implements Llb/p;   # instance fields .field public final synthetic a:Lcom/solarvpn/client/android/ui/activity/MainViewModel;   # direct methods .method pu"
+  },
+  {
+   "file": "smali/d9/i.smali",
+   "keyword": "solar",
+   "context": "/p;   # instance fields .field public a:I  .field public final synthetic b:Lcom/solarvpn/client/android/ui/activity/MainViewModel;   # direct methods .method pu"
+  },
+  {
+   "file": "smali/s8/h.smali",
+   "keyword": "solar",
+   "context": "eld public synthetic a:Ljava/lang/Object;  .field public final synthetic b:Lcom/solarvpn/client/android/feature/locations_dialog/LocationsViewModel;   # direct "
+  },
+  {
+   "file": "smali/s8/b.smali",
+   "keyword": "solar",
+   "context": "18     .line 19     move-result-object v0      .line 20     check-cast v0, Lcom/solarvpn/client/android/feature/locations_dialog/LocationsViewModel;      .line "
+  },
+  {
+   "file": "smali/s8/g.smali",
+   "keyword": "solar",
+   "context": "eld public synthetic c:Ljava/lang/String;  .field public final synthetic d:Lcom/solarvpn/client/android/feature/locations_dialog/LocationsViewModel;   # direct "
+  },
+  {
+   "file": "smali/s8/e.smali",
+   "keyword": "solar",
+   "context": ", Ll6/r;->L0(Llb/a;)Lya/d;      move-result-object v0      const-class v1, Lcom/solarvpn/client/android/feature/locations_dialog/LocationsViewModel;      invoke"
+  },
+  {
+   "file": "smali/s8/c.smali",
+   "keyword": "solar",
+   "context": "33     .line 34     move-result-object v1      .line 35     check-cast v1, Lcom/solarvpn/client/android/ui/activity/MainViewModel;      .line 36     .line 37   "
+  },
+  {
+   "file": "smali/s8/i.smali",
+   "keyword": "solar",
+   "context": "/p;   # instance fields .field public a:I  .field public final synthetic b:Lcom/solarvpn/client/android/feature/locations_dialog/LocationsViewModel;   # direct "
+  },
+  {
+   "file": "smali/w5/j.smali",
+   "keyword": "solar",
+   "context": "ss()Ljava/lang/Class;      .line 28     .line 29     .line 30     sget v7, Lcom/solarvpn/client/android/feature/setting/child_settings/KillSwitchFragment;->t0:I"
+  },
+  {
+   "file": "smali/x4/j7.smali",
+   "keyword": "solar",
+   "context": "st v0, Ll8/h0;      .line 4     .line 5     iget-object v0, v0, Ll8/g0;->G:Lcom/solarvpn/client/android/util/custom/SearchButton;      .line 6     .line 7     i"
+  },
+  {
+   "file": "smali/x4/b5.smali",
+   "keyword": "solar",
+   "context": "m16 v27, v0      .line 792     .line 793     :goto_18     new-instance v0, Lcom/solarvpn/data/model/LocationData;      .line 794     .line 795     move-object/f"
+  },
+  {
+   "file": "smali/x4/g.smali",
+   "keyword": "solar",
+   "context": "cast v0, Ll8/n;      .line 4     .line 5     iget-object v0, v0, Ll8/m;->G:Lcom/solarvpn/client/android/util/custom/SearchButton;      .line 6     .line 7     i"
+  },
+  {
+   "file": "smali/i9/a.smali",
+   "keyword": "solar",
+   "context": "6     if-lez v3, :cond_12      .line 207     .line 208     const-class v3, Lcom/solarvpn/client/android/feature/home/HomeFragment;      .line 209     .line 210 "
+  },
+  {
+   "file": "smali/l6/r.smali",
+   "keyword": "solar",
+   "context": "line 19     .line 20     const/4 v2, 0x0      .line 21     const-class v3, Lcom/solarvpn/data/model/MultiNodeConnectData;      .line 22     .line 23     aput-ob"
+  },
+  {
+   "file": "smali/v8/b.smali",
+   "keyword": "solar",
+   "context": "stance fields .field public synthetic a:Z  .field public final synthetic b:Lcom/solarvpn/client/android/feature/notice/NoticeFragment;   # direct methods .metho"
+  },
+  {
+   "file": "smali/v8/d.smali",
+   "keyword": "solar",
+   "context": "/p;   # instance fields .field public a:I  .field public final synthetic b:Lcom/solarvpn/client/android/feature/notice/NoticeFragment;   # direct methods .metho"
+  },
+  {
+   "file": "smali/v8/g.smali",
+   "keyword": "solar",
+   "context": "ces .implements Llb/l;   # instance fields .field public final synthetic a:Lcom/solarvpn/client/android/feature/notice/NoticeViewModel;   # direct methods .meth"
+  },
+  {
+   "file": "smali/v8/e.smali",
+   "keyword": "wireguard",
+   "context": "line 327 .end method  .method public static e(JLcom/solarvpn/client/android/vpn/wireguard/WireguardService;)Ljava/lang/String;     .locals 6      .line 1     lo"
+  },
+  {
+   "file": "smali/v8/e.smali",
+   "keyword": "solar",
+   "context": "line 325     .line 326     .line 327 .end method  .method public static e(JLcom/solarvpn/client/android/vpn/wireguard/WireguardService;)Ljava/lang/String;     ."
+  },
+  {
+   "file": "smali/v8/a.smali",
+   "keyword": "solar",
+   "context": "ne 40     .line 41     move-object v0, p0      .line 42     check-cast v0, Lcom/solarvpn/client/android/feature/notice/NoticeFragment;      .line 43     .line 4"
+  },
+  {
+   "file": "smali/v8/c.smali",
+   "keyword": "solar",
+   "context": "/p;   # instance fields .field public a:I  .field public final synthetic b:Lcom/solarvpn/client/android/feature/notice/NoticeFragment;   # direct methods .metho"
+  },
+  {
+   "file": "smali/z8/m.smali",
+   "keyword": "solar",
+   "context": "ne 40     .line 41     move-object v0, p0      .line 42     check-cast v0, Lcom/solarvpn/client/android/feature/setting/child_settings/ChangePasswordFragment;  "
+  },
+  {
+   "file": "smali/z8/d0.smali",
+   "keyword": "solar",
+   "context": "/p;   # instance fields .field public a:I  .field public final synthetic b:Lcom/solarvpn/client/android/feature/setting/child_settings/ToolsSettingFragment;   #"
+  },
+  {
+   "file": "smali/z8/k0.smali",
+   "keyword": "solar",
+   "context": "eld public synthetic a:Ljava/lang/Object;  .field public final synthetic b:Lcom/solarvpn/client/android/feature/setting/child_settings/VpnSettingFragment;   # d"
+  },
+  {
+   "file": "smali/z8/s.smali",
+   "keyword": "solar",
+   "context": "ne 40     .line 41     move-object v0, p0      .line 42     check-cast v0, Lcom/solarvpn/client/android/feature/setting/child_settings/ToolsSettingFragment;    "
+  },
+  {
+   "file": "smali/z8/b.smali",
+   "keyword": "solar",
+   "context": "/p;   # instance fields .field public a:I  .field public final synthetic b:Lcom/solarvpn/client/android/feature/setting/child_settings/ChangePasswordFragment;  "
+  },
+  {
+   "file": "smali/z8/l0.smali",
+   "keyword": "solar",
+   "context": "/p;   # instance fields .field public a:I  .field public final synthetic b:Lcom/solarvpn/client/android/feature/setting/child_settings/VpnSettingFragment;   # d"
+  },
+  {
+   "file": "smali/z8/f0.smali",
+   "keyword": "solar",
+   "context": "eturn-void .end method  .method public synthetic constructor <init>(Ll8/x0;Lcom/solarvpn/client/android/feature/setting/child_settings/VpnSettingFragment;)V    "
+  },
+  {
+   "file": "smali/z8/t.smali",
+   "keyword": "solar",
+   "context": "ne 40     .line 41     move-object v0, p0      .line 42     check-cast v0, Lcom/solarvpn/client/android/feature/setting/child_settings/VpnSettingFragment;      "
+  },
+  {
+   "file": "smali/z8/k.smali",
+   "keyword": "solar",
+   "context": "  const v0, 0x7f0c0036      iput v0, p0, Lz8/k;->I0:I      const-class v0, Lcom/solarvpn/client/android/ui/activity/MainViewModel;      invoke-static {v0}, Lmb/"
+  },
+  {
+   "file": "smali/z8/f.smali",
+   "keyword": "solar",
+   "context": "Object; .source \"SourceFile\"   # virtual methods .method public abstract g(Lcom/solarvpn/domain/model/City;Lcom/solarvpn/domain/model/Location;)V .end method "
+  },
+  {
+   "file": "smali/z8/d.smali",
+   "keyword": "solar",
+   "context": "/p;   # instance fields .field public a:I  .field public final synthetic b:Lcom/solarvpn/client/android/feature/setting/child_settings/ChangePasswordFragment;  "
+  },
+  {
+   "file": "smali/z8/r.smali",
+   "keyword": "solar",
+   "context": "ne 40     .line 41     move-object v0, p0      .line 42     check-cast v0, Lcom/solarvpn/client/android/feature/setting/child_settings/LanguageSettingFragment; "
+  },
+  {
+   "file": "smali/z8/z.smali",
+   "keyword": "solar",
+   "context": "/lang/String;)V      .line 21     .line 22     .line 23     check-cast v1, Lcom/solarvpn/client/android/feature/setting/child_settings/ToolsSettingFragment;    "
+  },
+  {
+   "file": "smali/z8/g.smali",
+   "keyword": "solar",
+   "context": "14     .line 15     move-result-object v0      .line 16     check-cast v0, Lcom/solarvpn/domain/model/Location;      .line 17     .line 18     goto :goto_1     "
+  },
+  {
+   "file": "smali/z8/j0.smali",
+   "keyword": "solar",
+   "context": "/p;   # instance fields .field public a:I  .field public final synthetic b:Lcom/solarvpn/client/android/feature/setting/child_settings/VpnSettingFragment;   # d"
+  },
+  {
+   "file": "smali/z8/h0.smali",
+   "keyword": "solar",
+   "context": "eld public synthetic a:Ljava/lang/Object;  .field public final synthetic b:Lcom/solarvpn/client/android/feature/setting/child_settings/VpnSettingFragment;   # d"
+  },
+  {
+   "file": "smali/z8/a.smali",
+   "keyword": "solar",
+   "context": "eld public synthetic a:Ljava/lang/Object;  .field public final synthetic b:Lcom/solarvpn/client/android/feature/setting/child_settings/ChangePasswordFragment;  "
+  },
+  {
+   "file": "smali/z8/i0.smali",
+   "keyword": "solar",
+   "context": "/p;   # instance fields .field public a:I  .field public final synthetic b:Lcom/solarvpn/client/android/feature/setting/child_settings/VpnSettingFragment;   # d"
+  },
+  {
+   "file": "smali/z8/a0.smali",
+   "keyword": "solar",
+   "context": "eld public synthetic a:Ljava/lang/Object;  .field public final synthetic b:Lcom/solarvpn/client/android/feature/setting/child_settings/ToolsSettingFragment;   #"
+  },
+  {
+   "file": "smali/z8/c.smali",
+   "keyword": "solar",
+   "context": "eld public synthetic a:Ljava/lang/Object;  .field public final synthetic b:Lcom/solarvpn/client/android/feature/setting/child_settings/ChangePasswordFragment;  "
+  },
+  {
+   "file": "smali/z8/c0.smali",
+   "keyword": "solar",
+   "context": "eld public synthetic a:Ljava/lang/Object;  .field public final synthetic b:Lcom/solarvpn/client/android/feature/setting/child_settings/ToolsSettingFragment;   #"
+  },
+  {
+   "file": "smali/z8/q.smali",
+   "keyword": "solar",
+   "context": "ne 40     .line 41     move-object v0, p0      .line 42     check-cast v0, Lcom/solarvpn/client/android/feature/setting/child_settings/KillSwitchFragment;      "
+  },
+  {
+   "file": "smali/z8/y.smali",
+   "keyword": "solar",
+   "context": " .line 12     goto :goto_0      .line 13     :pswitch_0     check-cast v3, Lcom/solarvpn/client/android/feature/setting/child_settings/ToolsSettingFragment;    "
+  },
+  {
+   "file": "smali/z8/b0.smali",
+   "keyword": "solar",
+   "context": "/p;   # instance fields .field public a:I  .field public final synthetic b:Lcom/solarvpn/client/android/feature/setting/child_settings/ToolsSettingFragment;   #"
+  },
+  {
+   "file": "smali/z8/i.smali",
+   "keyword": "solar",
+   "context": "  const v0, 0x7f0c002f      iput v0, p0, Lz8/i;->I0:I      const-class v0, Lcom/solarvpn/client/android/ui/activity/MainViewModel;      invoke-static {v0}, Lmb/"
+  },
+  {
+   "file": "smali/t5/e.smali",
+   "keyword": "solar",
+   "context": "bject p1, p0      .line 67     :goto_1     :try_start_2     check-cast p2, Lcom/solarvpn/data/util/ResponseObject;      .line 68     .line 69     iget-object v0"
+  },
+  {
+   "file": "smali/f/m.smali",
+   "keyword": "solar",
+   "context": "Lf/m;->a:I      return-void .end method  .method public constructor <init>(Lcom/solarvpn/data/local/database/AppDatabase_Impl;)V     .locals 0      iput-object "
+  },
+  {
+   "file": "smali/f/u0.smali",
+   "keyword": "privatekey",
+   "context": "209     .line 210     :cond_4     iget-object v5, v1, Lua/c;->v0:Ljava/security/PrivateKey;      .line 211     .line 212     if-nez v5, :cond_5      .line 213  "
+  },
+  {
+   "file": "smali/f/u0.smali",
+   "keyword": "solar",
+   "context": ", Lf/u0;->b:Ljava/lang/Object;      .line 2     .line 3     check-cast v0, Lcom/solarvpn/client/android/vpn/openvpn/OVPNService;      .line 4     .line 5     ig"
+  },
+  {
+   "file": "smali/f/p.smali",
+   "keyword": "solar",
+   "context": "     .line 28     return-void      .line 29     :goto_0     check-cast v1, Lcom/solarvpn/client/android/ui/activity/MainActivity;      .line 30     .line 31    "
+  },
+  {
+   "file": "smali/y8/f.smali",
+   "keyword": "solar",
+   "context": "ces .implements Llb/l;   # instance fields .field public final synthetic a:Lcom/solarvpn/client/android/feature/setting/SettingViewModel;  .field public final s"
+  },
+  {
+   "file": "smali/y8/g.smali",
+   "keyword": "solar",
+   "context": "/p;   # instance fields .field public a:I  .field public final synthetic b:Lcom/solarvpn/client/android/feature/setting/SettingViewModel;   # direct methods .me"
+  },
+  {
+   "file": "smali/y8/e.smali",
+   "keyword": "solar",
+   "context": "/p;   # instance fields .field public a:I  .field public final synthetic b:Lcom/solarvpn/client/android/feature/setting/SettingViewModel;  .field public final s"
+  },
+  {
+   "file": "smali/y8/a.smali",
+   "keyword": "solar",
+   "context": "ne 40     .line 41     move-object v0, p0      .line 42     check-cast v0, Lcom/solarvpn/client/android/feature/setting/SettingFragment;      .line 43     .line"
+  },
+  {
+   "file": "smali/y8/c.smali",
+   "keyword": "solar",
+   "context": "c a:Ljava/lang/Object;  .field public b:I  .field public final synthetic c:Lcom/solarvpn/client/android/feature/setting/SettingViewModel;  .field public final s"
+  },
+  {
+   "file": "smali/s9/f.smali",
+   "keyword": "solar",
+   "context": " \"Ljava/lang/String;\",             \"Lcb/d<\",             \"-\",             \"Lcom/solarvpn/data/util/ResponseObject<\",             \"Lcom/solarvpn/data/model/Authe"
+  },
+  {
+   "file": "smali/s9/a.smali",
+   "keyword": "solar",
+   "context": "e = {             \"(\",             \"Lcb/d<\",             \"-\",             \"Lcom/solarvpn/data/util/ResponseObject<\",             \"Lcom/solarvpn/data/model/Verif"
+  },
+  {
+   "file": "smali/k2/c.smali",
+   "keyword": "solar",
+   "context": "     .line 47     return-void      .line 48     :goto_1     check-cast v1, Lcom/solarvpn/client/android/feature/options_dialog/ConnectOptionsDialogFragment;    "
+  },
+  {
+   "file": "smali/t9/g.smali",
+   "keyword": "solar",
+   "context": "t v1      .line 58     move-object v6, v1      .line 59     check-cast v6, Lcom/solarvpn/data/model/LocationData;      .line 60     .line 61     iget-object v6,"
+  },
+  {
+   "file": "smali/t9/e.smali",
+   "keyword": "solar",
+   "context": "Lz9/c;->a:Ljava/lang/Object;      .line 55     .line 56     check-cast p1, Lcom/solarvpn/data/util/ResponseObject;      .line 57     .line 58     iget-object p1"
+  },
+  {
+   "file": "smali/t9/i.smali",
+   "keyword": "solar",
+   "context": "Lz9/c;->a:Ljava/lang/Object;      .line 97     .line 98     check-cast p1, Lcom/solarvpn/data/util/ResponseObject;      .line 99     .line 100     iget-object p"
+  },
+  {
+   "file": "smali/i7/g.smali",
+   "keyword": "solar",
+   "context": "0x7fffffff      :goto_0     return p0 .end method  .method public static H(Lcom/solarvpn/data/model/LocationData;)Lcom/solarvpn/domain/model/Location;     .loca"
+  },
+  {
+   "file": "smali/androidx/databinding/DataBinderMapperImpl.smali",
+   "keyword": "solar",
+   "context": "roidx/databinding/MergedDataBinderMapper;-><init>()V      new-instance v0, Lcom/solarvpn/client/android/DataBinderMapperImpl;      invoke-direct {v0}, Lcom/sola"
+  },
+  {
+   "file": "smali/androidx/appcompat/widget/c3.smali",
+   "keyword": "solar",
+   "context": "_0     if-ne p2, v2, :cond_0      .line 18     .line 19     check-cast v4, Lcom/solarvpn/client/android/feature/register/RegisterFragment;      .line 20     .li"
+  },
+  {
+   "file": "smali/com/wireguard/android/backend/GoBackend$VpnService.smali",
+   "keyword": "wireguard",
+   "context": ".class public Lcom/wireguard/android/backend/GoBackend$VpnService; .super Landroid/net/VpnService; "
+  },
+  {
+   "file": "smali/com/wireguard/android/backend/GoBackend.smali",
+   "keyword": "wireguard",
+   "context": ".class public final Lcom/wireguard/android/backend/GoBackend; .super Ljava/lang/Object; .source \"SourceFi"
+  },
+  {
+   "file": "smali/com/wireguard/android/backend/GoBackend.smali",
+   "keyword": "solar",
+   "context": "1     move-result-object v2      .line 12     const-string v3, \"Bringing tunnel solarvpn_wireguard \"      .line 13     .line 14     invoke-virtual {v3, v2}, Lja"
+  },
+  {
+   "file": "smali/com/solarvpn/client/android/DataBinderMapperImpl.smali",
+   "keyword": "solar",
+   "context": ".class public Lcom/solarvpn/client/android/DataBinderMapperImpl; .super Lu0/b; .source \"SourceFile\""
+  },
+  {
+   "file": "smali/com/solarvpn/client/android/App.smali",
+   "keyword": "solar",
+   "context": ".class public final Lcom/solarvpn/client/android/App; .super Landroid/app/Application; .source \"SourceFil"
+  },
+  {
+   "file": "smali/com/solarvpn/client/android/vpn/manager/InternetService.smali",
+   "keyword": "wireguard",
+   "context": "     .line 91     .line 92     sget-object p1, Lcom/solarvpn/client/android/vpn/wireguard/WireguardService;->P:Ljava/util/concurrent/atomic/AtomicBoolean;      "
+  },
+  {
+   "file": "smali/com/solarvpn/client/android/vpn/manager/InternetService.smali",
+   "keyword": "solar",
+   "context": ".class public final Lcom/solarvpn/client/android/vpn/manager/InternetService; .super Ll9/a; .source \"Sour"
+  },
+  {
+   "file": "smali/com/solarvpn/client/android/vpn/manager/VpnManagerService.smali",
+   "keyword": "solar",
+   "context": ".class public final Lcom/solarvpn/client/android/vpn/manager/VpnManagerService; .super Ll9/b; .source \"So"
+  },
+  {
+   "file": "smali/com/solarvpn/client/android/vpn/openvpn/OVPNService.smali",
+   "keyword": "wireguard",
+   "context": "     .line 66     .line 67     sget-object p1, Lcom/solarvpn/client/android/vpn/wireguard/WireguardService;->P:Ljava/util/concurrent/atomic/AtomicBoolean;      "
+  },
+  {
+   "file": "smali/com/solarvpn/client/android/vpn/openvpn/OVPNService.smali",
+   "keyword": "solar",
+   "context": ".class public final Lcom/solarvpn/client/android/vpn/openvpn/OVPNService; .super Lm9/a; .source \"SourceFi"
+  },
+  {
+   "file": "smali/com/solarvpn/client/android/vpn/wireguard/WireguardService.smali",
+   "keyword": "wireguard",
+   "context": ".class public final Lcom/solarvpn/client/android/vpn/wireguard/WireguardService; .super Ll9/b; .source \"SourceFile\"   # static fields"
+  },
+  {
+   "file": "smali/com/solarvpn/client/android/vpn/wireguard/WireguardService.smali",
+   "keyword": "solar",
+   "context": ".class public final Lcom/solarvpn/client/android/vpn/wireguard/WireguardService; .super Ll9/b; .source \"S"
+  },
+  {
+   "file": "smali/com/solarvpn/client/android/ui/activity/MainViewModel.smali",
+   "keyword": "solar",
+   "context": ".class public final Lcom/solarvpn/client/android/ui/activity/MainViewModel; .super Le9/u; .source \"Source"
+  },
+  {
+   "file": "smali/com/solarvpn/client/android/ui/activity/MainActivity.smali",
+   "keyword": "solar",
+   "context": ".class public final Lcom/solarvpn/client/android/ui/activity/MainActivity; .super Le9/f; .source \"SourceF"
+  },
+  {
+   "file": "smali/com/solarvpn/client/android/feature/city/CitiesDialogFragment.smali",
+   "keyword": "solar",
+   "context": ".class public final Lcom/solarvpn/client/android/feature/city/CitiesDialogFragment; .super Lm8/o; .source"
+  },
+  {
+   "file": "smali/com/solarvpn/client/android/feature/city/CityViewModel.smali",
+   "keyword": "solar",
+   "context": ".class public final Lcom/solarvpn/client/android/feature/city/CityViewModel; .super Landroidx/lifecycle/e"
+  },
+  {
+   "file": "smali/com/solarvpn/client/android/feature/setting/SettingFragment.smali",
+   "keyword": "solar",
+   "context": ".class public final Lcom/solarvpn/client/android/feature/setting/SettingFragment; .super Ly8/a; .source \""
+  },
+  {
+   "file": "smali/com/solarvpn/client/android/feature/setting/SettingViewModel.smali",
+   "keyword": "solar",
+   "context": ".class public final Lcom/solarvpn/client/android/feature/setting/SettingViewModel; .super Le9/u; .source "
+  },
+  {
+   "file": "smali/com/solarvpn/client/android/feature/home/HomeFragment.smali",
+   "keyword": "solar",
+   "context": ".class public final Lcom/solarvpn/client/android/feature/home/HomeFragment; .super Lq8/a; .source \"Source"
+  },
+  {
+   "file": "smali/com/solarvpn/client/android/feature/home/HomeViewModel.smali",
+   "keyword": "solar",
+   "context": ".class public final Lcom/solarvpn/client/android/feature/home/HomeViewModel; .super Le9/u; .source \"Sourc"
+  },
+  {
+   "file": "smali/com/solarvpn/client/android/feature/force_update_dialog/ForceUpdateAppDialog.smali",
+   "keyword": "solar",
+   "context": ".class public final Lcom/solarvpn/client/android/feature/force_update_dialog/ForceUpdateAppDialog; .super"
+  },
+  {
+   "file": "smali/com/solarvpn/client/android/feature/locations_dialog/LocationsViewModel.smali",
+   "keyword": "solar",
+   "context": ".class public final Lcom/solarvpn/client/android/feature/locations_dialog/LocationsViewModel; .super Le9/"
+  },
+  {
+   "file": "smali/com/solarvpn/client/android/feature/multinode/MultiNodeViewModel.smali",
+   "keyword": "solar",
+   "context": ".class public final Lcom/solarvpn/client/android/feature/multinode/MultiNodeViewModel; .super Le9/u; .sou"
+  },
+  {
+   "file": "smali/com/solarvpn/client/android/feature/login/LoginViewModel.smali",
+   "keyword": "solar",
+   "context": ".class public final Lcom/solarvpn/client/android/feature/login/LoginViewModel; .super Le9/u; .source \"Sou"
+  },
+  {
+   "file": "smali/com/solarvpn/client/android/feature/login/LoginFragment.smali",
+   "keyword": "solar",
+   "context": ".class public final Lcom/solarvpn/client/android/feature/login/LoginFragment; .super Lt8/a; .source \"Sour"
+  },
+  {
+   "file": "smali/com/solarvpn/client/android/feature/options_dialog/ConnectOptionsDialogFragment.smali",
+   "keyword": "solar",
+   "context": ".class public final Lcom/solarvpn/client/android/feature/options_dialog/ConnectOptionsDialogFragment; .su"
+  },
+  {
+   "file": "smali/com/solarvpn/client/android/feature/options_dialog/ConnectOptionsViewModel.smali",
+   "keyword": "solar",
+   "context": ".class public final Lcom/solarvpn/client/android/feature/options_dialog/ConnectOptionsViewModel; .super L"
+  },
+  {
+   "file": "smali/com/solarvpn/client/android/feature/options_dialog/MultinodeExplainDialog.smali",
+   "keyword": "solar",
+   "context": ".class public final Lcom/solarvpn/client/android/feature/options_dialog/MultinodeExplainDialog; .super Le"
+  },
+  {
+   "file": "smali/com/solarvpn/client/android/feature/splash/SplashFragment.smali",
+   "keyword": "solar",
+   "context": ".class public final Lcom/solarvpn/client/android/feature/splash/SplashFragment; .super Lb9/a; .source \"So"
+  },
+  {
+   "file": "smali/com/solarvpn/client/android/feature/splash/SplashViewModel.smali",
+   "keyword": "solar",
+   "context": ".class public final Lcom/solarvpn/client/android/feature/splash/SplashViewModel; .super Le9/u; .source \"S"
+  },
+  {
+   "file": "smali/com/solarvpn/client/android/feature/forgot_password/ForgotPasswordFragment.smali",
+   "keyword": "solar",
+   "context": ".class public final Lcom/solarvpn/client/android/feature/forgot_password/ForgotPasswordFragment; .super L"
+  },
+  {
+   "file": "smali/com/solarvpn/client/android/feature/forgot_password/ForgotPasswordViewModel.smali",
+   "keyword": "solar",
+   "context": ".class public final Lcom/solarvpn/client/android/feature/forgot_password/ForgotPasswordViewModel; .super "
+  },
+  {
+   "file": "smali/com/solarvpn/client/android/feature/notice/NoticeViewModel.smali",
+   "keyword": "solar",
+   "context": ".class public final Lcom/solarvpn/client/android/feature/notice/NoticeViewModel; .super Le9/u; .source \"S"
+  },
+  {
+   "file": "smali/com/solarvpn/client/android/feature/notice/NoticeFragment.smali",
+   "keyword": "solar",
+   "context": ".class public final Lcom/solarvpn/client/android/feature/notice/NoticeFragment; .super Lv8/a; .source \"So"
+  },
+  {
+   "file": "smali/com/solarvpn/client/android/feature/register/RegisterViewModel.smali",
+   "keyword": "solar",
+   "context": ".class public final Lcom/solarvpn/client/android/feature/register/RegisterViewModel; .super Le9/u; .sourc"
+  },
+  {
+   "file": "smali/com/solarvpn/client/android/feature/register/RegisterFragment.smali",
+   "keyword": "solar",
+   "context": ".class public final Lcom/solarvpn/client/android/feature/register/RegisterFragment; .super Lx8/m; .source"
+  },
+  {
+   "file": "smali/com/solarvpn/client/android/feature/register/CheckAccountFragment.smali",
+   "keyword": "solar",
+   "context": ".class public final Lcom/solarvpn/client/android/feature/register/CheckAccountFragment; .super Lx8/l; .so"
+  },
+  {
+   "file": "smali/com/solarvpn/client/android/feature/dialog/require_sign_in/RequireSignInDialog.smali",
+   "keyword": "solar",
+   "context": ".class public final Lcom/solarvpn/client/android/feature/dialog/require_sign_in/RequireSignInDialog; .sup"
+  },
+  {
+   "file": "smali/com/solarvpn/client/android/feature/setting/child_settings/ToolsSettingFragment.smali",
+   "keyword": "solar",
+   "context": ".class public final Lcom/solarvpn/client/android/feature/setting/child_settings/ToolsSettingFragment; .su"
+  },
+  {
+   "file": "smali/com/solarvpn/client/android/feature/setting/child_settings/LanguageSettingFragment.smali",
+   "keyword": "solar",
+   "context": ".class public final Lcom/solarvpn/client/android/feature/setting/child_settings/LanguageSettingFragment; "
+  },
+  {
+   "file": "smali/com/solarvpn/client/android/feature/setting/child_settings/KillSwitchFragment.smali",
+   "keyword": "solar",
+   "context": ".class public final Lcom/solarvpn/client/android/feature/setting/child_settings/KillSwitchFragment; .supe"
+  },
+  {
+   "file": "smali/com/solarvpn/client/android/feature/setting/child_settings/VpnSettingFragment.smali",
+   "keyword": "solar",
+   "context": ".class public final Lcom/solarvpn/client/android/feature/setting/child_settings/VpnSettingFragment; .supe"
+  },
+  {
+   "file": "smali/com/solarvpn/client/android/feature/setting/child_settings/ChangePasswordFragment.smali",
+   "keyword": "solar",
+   "context": ".class public final Lcom/solarvpn/client/android/feature/setting/child_settings/ChangePasswordFragment; ."
+  },
+  {
+   "file": "smali/com/solarvpn/client/android/feature/setting/child_settings/profile/MyProfileFragment.smali",
+   "keyword": "solar",
+   "context": ".class public final Lcom/solarvpn/client/android/feature/setting/child_settings/profile/MyProfileFragment"
+  },
+  {
+   "file": "smali/com/solarvpn/client/android/feature/setting/child_settings/profile/DetailDeleteAccountFragment.smali",
+   "keyword": "solar",
+   "context": ".class public final Lcom/solarvpn/client/android/feature/setting/child_settings/profile/DetailDeleteAccou"
+  },
+  {
+   "file": "smali/com/solarvpn/client/android/util/navigation/CustomNavHostFragment.smali",
+   "keyword": "solar",
+   "context": ".class public final Lcom/solarvpn/client/android/util/navigation/CustomNavHostFragment; .super Lo1/m; .so"
+  },
+  {
+   "file": "smali/com/solarvpn/client/android/util/navigation/Screen.smali",
+   "keyword": "solar",
+   "context": ".class public final enum Lcom/solarvpn/client/android/util/navigation/Screen; .super Ljava/lang/Enum; .source "
+  },
+  {
+   "file": "smali/com/solarvpn/client/android/util/custom/TabLayout.smali",
+   "keyword": "solar",
+   "context": ".class public final Lcom/solarvpn/client/android/util/custom/TabLayout; .super Landroid/widget/LinearLayo"
+  },
+  {
+   "file": "smali/com/solarvpn/client/android/util/custom/CustomSignalBarsView.smali",
+   "keyword": "solar",
+   "context": ".class public final Lcom/solarvpn/client/android/util/custom/CustomSignalBarsView; .super Landroid/view/V"
+  },
+  {
+   "file": "smali/com/solarvpn/client/android/util/custom/SearchButton.smali",
+   "keyword": "solar",
+   "context": ".class public final Lcom/solarvpn/client/android/util/custom/SearchButton; .super Landroidx/appcompat/wid"
+  },
+  {
+   "file": "smali/com/solarvpn/client/android/util/custom/DotLoadingTextView.smali",
+   "keyword": "solar",
+   "context": ".class public Lcom/solarvpn/client/android/util/custom/DotLoadingTextView; .super Landroidx/appcomp"
+  },
+  {
+   "file": "smali/com/solarvpn/client/android/util/custom/BottomNavAnimation.smali",
+   "keyword": "solar",
+   "context": ".class public final Lcom/solarvpn/client/android/util/custom/BottomNavAnimation; .super Landroid/widget/L"
+  },
+  {
+   "file": "smali/com/solarvpn/client/android/util/custom/DotLoadingView.smali",
+   "keyword": "solar",
+   "context": ".class public final Lcom/solarvpn/client/android/util/custom/DotLoadingView; .super Landroid/view/View; ."
+  },
+  {
+   "file": "smali/com/solarvpn/client/android/util/custom/ButtonConnectView.smali",
+   "keyword": "solar",
+   "context": ".class public final Lcom/solarvpn/client/android/util/custom/ButtonConnectView; .super Landroid/widget/Fr"
+  },
+  {
+   "file": "smali/com/solarvpn/client/android/util/custom/LocationView.smali",
+   "keyword": "solar",
+   "context": ".class public final Lcom/solarvpn/client/android/util/custom/LocationView; .super Landroidx/appcompat/wid"
+  },
+  {
+   "file": "smali/com/solarvpn/client/android/util/custom/CardGlowView.smali",
+   "keyword": "solar",
+   "context": ".class public final Lcom/solarvpn/client/android/util/custom/CardGlowView; .super Landroidx/constraintlay"
+  },
+  {
+   "file": "smali/com/solarvpn/domain/model/ForceUpdateData.smali",
+   "keyword": "solar",
+   "context": ".class public final Lcom/solarvpn/domain/model/ForceUpdateData; .super Ljava/lang/Object; .source \"Source"
+  },
+  {
+   "file": "smali/com/solarvpn/domain/model/Location.smali",
+   "keyword": "solar",
+   "context": ".class public final Lcom/solarvpn/domain/model/Location; .super Ljava/lang/Object; .source \"SourceFile\"  "
+  },
+  {
+   "file": "smali/com/solarvpn/domain/model/City.smali",
+   "keyword": "solar",
+   "context": ".class public final Lcom/solarvpn/domain/model/City; .super Ljava/lang/Object; .source \"SourceFile\"  # in"
+  },
+  {
+   "file": "smali/com/solarvpn/data/util/ResponseObjectJsonAdapter.smali",
+   "keyword": "solar",
+   "context": ".class public final Lcom/solarvpn/data/util/ResponseObjectJsonAdapter; .super Lga/k; .source \"SourceFile\""
+  },
+  {
+   "file": "smali/com/solarvpn/data/util/ResponseObject.smali",
+   "keyword": "solar",
+   "context": ".class public final Lcom/solarvpn/data/util/ResponseObject; .super Ljava/lang/Object; .source \"SourceFile"
+  },
+  {
+   "file": "smali/com/solarvpn/data/util/DeviceUtil.smali",
+   "keyword": "solar",
+   "context": ".class public final Lcom/solarvpn/data/util/DeviceUtil; .super Ljava/lang/Object; .source \"SourceFile\"   "
+  },
+  {
+   "file": "smali/com/solarvpn/data/util/BooleanAdapter.smali",
+   "keyword": "solar",
+   "context": ".class public final Lcom/solarvpn/data/util/BooleanAdapter; .super Lga/k; .source \"SourceFile\"   # annota"
+  },
+  {
+   "file": "smali/com/solarvpn/data/model/TokensData.smali",
+   "keyword": "solar",
+   "context": ".class public final Lcom/solarvpn/data/model/TokensData; .super Ljava/lang/Object; .source \"SourceFile\"  "
+  },
+  {
+   "file": "smali/com/solarvpn/data/model/AppSettingDataJsonAdapter.smali",
+   "keyword": "solar",
+   "context": ".class public final Lcom/solarvpn/data/model/AppSettingDataJsonAdapter; .super Lga/k; .source \"SourceFile"
+  },
+  {
+   "file": "smali/com/solarvpn/data/model/TokenData.smali",
+   "keyword": "solar",
+   "context": ".class public final Lcom/solarvpn/data/model/TokenData; .super Ljava/lang/Object; .source \"SourceFile\"   "
+  },
+  {
+   "file": "smali/com/solarvpn/data/model/WgPeerDto.smali",
+   "keyword": "endpoint",
+   "context": "    # Ljava/lang/String;         .annotation runtime Lga/i;             name = \"Endpoint\"         .end annotation     .end param     .param p4    # I         .a"
+  },
+  {
+   "file": "smali/com/solarvpn/data/model/WgPeerDto.smali",
+   "keyword": "allowedips",
+   "context": "    # Ljava/lang/String;         .annotation runtime Lga/i;             name = \"AllowedIPs\"         .end annotation     .end param     .param p3    # Ljava/lang"
+  },
+  {
+   "file": "smali/com/solarvpn/data/model/WgPeerDto.smali",
+   "keyword": "persistent",
+   "context": "ram     .param p4    # I         .annotation runtime Lga/i;             name = \"PersistentKeepalive\"         .end annotation     .end param      const-string v0"
+  },
+  {
+   "file": "smali/com/solarvpn/data/model/WgPeerDto.smali",
+   "keyword": "publickey",
+   "context": "    # Ljava/lang/String;         .annotation runtime Lga/i;             name = \"PublicKey\"         .end annotation     .end param     .param p2    # Ljava/lang/"
+  },
+  {
+   "file": "smali/com/solarvpn/data/model/WgPeerDto.smali",
+   "keyword": "solar",
+   "context": ".class public final Lcom/solarvpn/data/model/WgPeerDto; .super Ljava/lang/Object; .source \"SourceFile\"   "
+  },
+  {
+   "file": "smali/com/solarvpn/data/model/IpInfoData.smali",
+   "keyword": "solar",
+   "context": ".class public final Lcom/solarvpn/data/model/IpInfoData; .super Ljava/lang/Object; .source \"SourceFile\"  "
+  },
+  {
+   "file": "smali/com/solarvpn/data/model/VerifyEmailTokenJsonAdapter.smali",
+   "keyword": "solar",
+   "context": ".class public final Lcom/solarvpn/data/model/VerifyEmailTokenJsonAdapter; .super Lga/k; .source \"SourceFi"
+  },
+  {
+   "file": "smali/com/solarvpn/data/model/ConnectionOpenVPNData.smali",
+   "keyword": "solar",
+   "context": ".class public final Lcom/solarvpn/data/model/ConnectionOpenVPNData; .super Ljava/lang/Object; .source \"So"
+  },
+  {
+   "file": "smali/com/solarvpn/data/model/CityDataJsonAdapter.smali",
+   "keyword": "solar",
+   "context": ".class public final Lcom/solarvpn/data/model/CityDataJsonAdapter; .super Lga/k; .source \"SourceFile\"   # "
+  },
+  {
+   "file": "smali/com/solarvpn/data/model/ConnectionOpenVPNDataJsonAdapter.smali",
+   "keyword": "solar",
+   "context": ".class public final Lcom/solarvpn/data/model/ConnectionOpenVPNDataJsonAdapter; .super Lga/k; .source \"Sou"
+  },
+  {
+   "file": "smali/com/solarvpn/data/model/ResetPasswordData.smali",
+   "keyword": "solar",
+   "context": ".class public final Lcom/solarvpn/data/model/ResetPasswordData; .super Ljava/lang/Object; .source \"Source"
+  },
+  {
+   "file": "smali/com/solarvpn/data/model/VpnSetting.smali",
+   "keyword": "solar",
+   "context": ".class public final Lcom/solarvpn/data/model/VpnSetting; .super Ljava/lang/Object; .source \"SourceFile\"  "
+  },
+  {
+   "file": "smali/com/solarvpn/data/model/TokenDataJsonAdapter.smali",
+   "keyword": "solar",
+   "context": ".class public final Lcom/solarvpn/data/model/TokenDataJsonAdapter; .super Lga/k; .source \"SourceFile\"   #"
+  },
+  {
+   "file": "smali/com/solarvpn/data/model/MultiNodeConnectData.smali",
+   "keyword": "solar",
+   "context": ".class public final Lcom/solarvpn/data/model/MultiNodeConnectData; .super Ljava/lang/Object; .source \"Sou"
+  },
+  {
+   "file": "smali/com/solarvpn/data/model/OpenVPNData.smali",
+   "keyword": "solar",
+   "context": ".class public final Lcom/solarvpn/data/model/OpenVPNData; .super Ljava/lang/Object; .source \"SourceFile\" "
+  },
+  {
+   "file": "smali/com/solarvpn/data/model/ConnectInfoData.smali",
+   "keyword": "solar",
+   "context": ".class public final Lcom/solarvpn/data/model/ConnectInfoData; .super Ljava/lang/Object; .source \"SourceFi"
+  },
+  {
+   "file": "smali/com/solarvpn/data/model/WgConfigData.smali",
+   "keyword": "solar",
+   "context": ".class public final Lcom/solarvpn/data/model/WgConfigData; .super Ljava/lang/Object; .source \"SourceFile\""
+  },
+  {
+   "file": "smali/com/solarvpn/data/model/ResetPasswordTokenJsonAdapter.smali",
+   "keyword": "solar",
+   "context": ".class public final Lcom/solarvpn/data/model/ResetPasswordTokenJsonAdapter; .super Lga/k; .source \"Source"
+  },
+  {
+   "file": "smali/com/solarvpn/data/model/LatestVersionRemoteJsonAdapter.smali",
+   "keyword": "solar",
+   "context": ".class public final Lcom/solarvpn/data/model/LatestVersionRemoteJsonAdapter; .super Lga/k; .source \"Sourc"
+  },
+  {
+   "file": "smali/com/solarvpn/data/model/ConnectInfoDataJsonAdapter.smali",
+   "keyword": "solar",
+   "context": ".class public final Lcom/solarvpn/data/model/ConnectInfoDataJsonAdapter; .super Lga/k; .source \"SourceFil"
+  },
+  {
+   "file": "smali/com/solarvpn/data/model/LatestVersionResultJsonAdapter.smali",
+   "keyword": "solar",
+   "context": ".class public final Lcom/solarvpn/data/model/LatestVersionResultJsonAdapter; .super Lga/k; .source \"Sourc"
+  },
+  {
+   "file": "smali/com/solarvpn/data/model/ResetPasswordToken.smali",
+   "keyword": "solar",
+   "context": ".class public final Lcom/solarvpn/data/model/ResetPasswordToken; .super Ljava/lang/Object; .source \"Sourc"
+  },
+  {
+   "file": "smali/com/solarvpn/data/model/WgPeerDtoJsonAdapter.smali",
+   "keyword": "endpoint",
+   "context": "ang/String;)V      invoke-direct {p0}, Lga/k;-><init>()V      const-string v0, \"Endpoint\"      const-string v1, \"PersistentKeepalive\"      const-string v2, \"Pub"
+  },
+  {
+   "file": "smali/com/solarvpn/data/model/WgPeerDtoJsonAdapter.smali",
+   "keyword": "allowedips",
+   "context": " \"PersistentKeepalive\"      const-string v2, \"PublicKey\"      const-string v3, \"AllowedIPs\"      filled-new-array {v2, v3, v0, v1}, [Ljava/lang/String;      mov"
+  },
+  {
+   "file": "smali/com/solarvpn/data/model/WgPeerDtoJsonAdapter.smali",
+   "keyword": "persistent",
+   "context": "{p0}, Lga/k;-><init>()V      const-string v0, \"Endpoint\"      const-string v1, \"PersistentKeepalive\"      const-string v2, \"PublicKey\"      const-string v3, \"Al"
+  },
+  {
+   "file": "smali/com/solarvpn/data/model/WgPeerDtoJsonAdapter.smali",
+   "keyword": "publickey",
+   "context": ", \"Endpoint\"      const-string v1, \"PersistentKeepalive\"      const-string v2, \"PublicKey\"      const-string v3, \"AllowedIPs\"      filled-new-array {v2, v3, v0,"
+  },
+  {
+   "file": "smali/com/solarvpn/data/model/WgPeerDtoJsonAdapter.smali",
+   "keyword": "solar",
+   "context": ".class public final Lcom/solarvpn/data/model/WgPeerDtoJsonAdapter; .super Lga/k; .source \"SourceFile\"   #"
+  },
+  {
+   "file": "smali/com/solarvpn/data/model/ChangePasswordDataJsonAdapter.smali",
+   "keyword": "solar",
+   "context": ".class public final Lcom/solarvpn/data/model/ChangePasswordDataJsonAdapter; .super Lga/k; .source \"Source"
+  },
+  {
+   "file": "smali/com/solarvpn/data/model/CheckEmailData.smali",
+   "keyword": "solar",
+   "context": ".class public final Lcom/solarvpn/data/model/CheckEmailData; .super Ljava/lang/Object; .source \"SourceFil"
+  },
+  {
+   "file": "smali/com/solarvpn/data/model/VerifyEmailToken.smali",
+   "keyword": "solar",
+   "context": ".class public final Lcom/solarvpn/data/model/VerifyEmailToken; .super Ljava/lang/Object; .source \"SourceF"
+  },
+  {
+   "file": "smali/com/solarvpn/data/model/LatestVersionDataJsonAdapter.smali",
+   "keyword": "solar",
+   "context": ".class public final Lcom/solarvpn/data/model/LatestVersionDataJsonAdapter; .super Lga/k; .source \"SourceF"
+  },
+  {
+   "file": "smali/com/solarvpn/data/model/TokenJsonAdapter.smali",
+   "keyword": "solar",
+   "context": ".class public final Lcom/solarvpn/data/model/TokenJsonAdapter; .super Lga/k; .source \"SourceFile\"   # ann"
+  },
+  {
+   "file": "smali/com/solarvpn/data/model/LatestVersionRemote.smali",
+   "keyword": "solar",
+   "context": ".class public final Lcom/solarvpn/data/model/LatestVersionRemote; .super Ljava/lang/Object; .source \"Sour"
+  },
+  {
+   "file": "smali/com/solarvpn/data/model/CountriesData.smali",
+   "keyword": "solar",
+   "context": ".class public final Lcom/solarvpn/data/model/CountriesData; .super Ljava/lang/Object; .source \"SourceFile"
+  },
+  {
+   "file": "smali/com/solarvpn/data/model/CheckEmailDataJsonAdapter.smali",
+   "keyword": "solar",
+   "context": ".class public final Lcom/solarvpn/data/model/CheckEmailDataJsonAdapter; .super Lga/k; .source \"SourceFile"
+  },
+  {
+   "file": "smali/com/solarvpn/data/model/IpInfoIOData.smali",
+   "keyword": "solar",
+   "context": ".class public final Lcom/solarvpn/data/model/IpInfoIOData; .super Ljava/lang/Object; .source \"SourceFile\""
+  },
+  {
+   "file": "smali/com/solarvpn/data/model/WgConfigDataJsonAdapter.smali",
+   "keyword": "solar",
+   "context": ".class public final Lcom/solarvpn/data/model/WgConfigDataJsonAdapter; .super Lga/k; .source \"SourceFile\" "
+  },
+  {
+   "file": "smali/com/solarvpn/data/model/InfoServerData.smali",
+   "keyword": "solar",
+   "context": ".class public final Lcom/solarvpn/data/model/InfoServerData; .super Ljava/lang/Object; .source \"SourceFil"
+  },
+  {
+   "file": "smali/com/solarvpn/data/model/CityData.smali",
+   "keyword": "solar",
+   "context": ".class public final Lcom/solarvpn/data/model/CityData; .super Ljava/lang/Object; .source \"SourceFile\"   #"
+  },
+  {
+   "file": "smali/com/solarvpn/data/model/InfoServerDataJsonAdapter.smali",
+   "keyword": "solar",
+   "context": ".class public final Lcom/solarvpn/data/model/InfoServerDataJsonAdapter; .super Lga/k; .source \"SourceFile"
+  },
+  {
+   "file": "smali/com/solarvpn/data/model/MultiNodeConnectDataJsonAdapter.smali",
+   "keyword": "solar",
+   "context": ".class public final Lcom/solarvpn/data/model/MultiNodeConnectDataJsonAdapter; .super Lga/k; .source \"Sour"
+  },
+  {
+   "file": "smali/com/solarvpn/data/model/DeleteAccountResponseJsonAdapter.smali",
+   "keyword": "solar",
+   "context": ".class public final Lcom/solarvpn/data/model/DeleteAccountResponseJsonAdapter; .super Lga/k; .source \"Sou"
+  },
+  {
+   "file": "smali/com/solarvpn/data/model/ConnectionWgData.smali",
+   "keyword": "solar",
+   "context": ".class public final Lcom/solarvpn/data/model/ConnectionWgData; .super Ljava/lang/Object; .source \"SourceF"
+  },
+  {
+   "file": "smali/com/solarvpn/data/model/AuthenticationDataJsonAdapter.smali",
+   "keyword": "solar",
+   "context": ".class public final Lcom/solarvpn/data/model/AuthenticationDataJsonAdapter; .super Lga/k; .source \"Source"
+  },
+  {
+   "file": "smali/com/solarvpn/data/model/UserData.smali",
+   "keyword": "solar",
+   "context": ".class public final Lcom/solarvpn/data/model/UserData; .super Ljava/lang/Object; .source \"SourceFile\"   #"
+  },
+  {
+   "file": "smali/com/solarvpn/data/model/LocationData.smali",
+   "keyword": "solar",
+   "context": ".class public final Lcom/solarvpn/data/model/LocationData; .super Ljava/lang/Object; .source \"SourceFile\""
+  },
+  {
+   "file": "smali/com/solarvpn/data/model/ServerRemoteJsonAdapter.smali",
+   "keyword": "solar",
+   "context": ".class public final Lcom/solarvpn/data/model/ServerRemoteJsonAdapter; .super Lga/k; .source \"SourceFile\" "
+  },
+  {
+   "file": "smali/com/solarvpn/data/model/AppSettings.smali",
+   "keyword": "solar",
+   "context": ".class public final Lcom/solarvpn/data/model/AppSettings; .super Ljava/lang/Object; .source \"SourceFile\" "
+  },
+  {
+   "file": "smali/com/solarvpn/data/model/UpdateVersionInfoJsonAdapter.smali",
+   "keyword": "solar",
+   "context": ".class public final Lcom/solarvpn/data/model/UpdateVersionInfoJsonAdapter; .super Lga/k; .source \"SourceF"
+  },
+  {
+   "file": "smali/com/solarvpn/data/model/VpnSettingJsonAdapter.smali",
+   "keyword": "solar",
+   "context": ".class public final Lcom/solarvpn/data/model/VpnSettingJsonAdapter; .super Lga/k; .source \"SourceFile\"   "
+  },
+  {
+   "file": "smali/com/solarvpn/data/model/DeleteAccountResponse.smali",
+   "keyword": "solar",
+   "context": ".class public final Lcom/solarvpn/data/model/DeleteAccountResponse; .super Ljava/lang/Object; .source \"So"
+  },
+  {
+   "file": "smali/com/solarvpn/data/model/AppSettingData.smali",
+   "keyword": "solar",
+   "context": ".class public final Lcom/solarvpn/data/model/AppSettingData; .super Ljava/lang/Object; .source \"SourceFil"
+  },
+  {
+   "file": "smali/com/solarvpn/data/model/IpInfoIODataJsonAdapter.smali",
+   "keyword": "solar",
+   "context": ".class public final Lcom/solarvpn/data/model/IpInfoIODataJsonAdapter; .super Lga/k; .source \"SourceFile\" "
+  },
+  {
+   "file": "smali/com/solarvpn/data/model/ChangePasswordData.smali",
+   "keyword": "solar",
+   "context": ".class public final Lcom/solarvpn/data/model/ChangePasswordData; .super Ljava/lang/Object; .source \"Sourc"
+  },
+  {
+   "file": "smali/com/solarvpn/data/model/CountriesDataJsonAdapter.smali",
+   "keyword": "solar",
+   "context": ".class public final Lcom/solarvpn/data/model/CountriesDataJsonAdapter; .super Lga/k; .source \"SourceFile\""
+  },
+  {
+   "file": "smali/com/solarvpn/data/model/TokensDataJsonAdapter.smali",
+   "keyword": "solar",
+   "context": ".class public final Lcom/solarvpn/data/model/TokensDataJsonAdapter; .super Lga/k; .source \"SourceFile\"   "
+  },
+  {
+   "file": "smali/com/solarvpn/data/model/ConnectionWgDataJsonAdapter.smali",
+   "keyword": "solar",
+   "context": ".class public final Lcom/solarvpn/data/model/ConnectionWgDataJsonAdapter; .super Lga/k; .source \"SourceFi"
+  },
+  {
+   "file": "smali/com/solarvpn/data/model/UserDataJsonAdapter.smali",
+   "keyword": "solar",
+   "context": ".class public final Lcom/solarvpn/data/model/UserDataJsonAdapter; .super Lga/k; .source \"SourceFile\"   # "
+  },
+  {
+   "file": "smali/com/solarvpn/data/model/AuthenticationData.smali",
+   "keyword": "solar",
+   "context": ".class public final Lcom/solarvpn/data/model/AuthenticationData; .super Ljava/lang/Object; .source \"Sourc"
+  },
+  {
+   "file": "smali/com/solarvpn/data/model/LatestVersionData.smali",
+   "keyword": "solar",
+   "context": ".class public final Lcom/solarvpn/data/model/LatestVersionData; .super Ljava/lang/Object; .source \"Source"
+  },
+  {
+   "file": "smali/com/solarvpn/data/model/LocationDataJsonAdapter.smali",
+   "keyword": "solar",
+   "context": ".class public final Lcom/solarvpn/data/model/LocationDataJsonAdapter; .super Lga/k; .source \"SourceFile\" "
+  },
+  {
+   "file": "smali/com/solarvpn/data/model/OpenVPNDataJsonAdapter.smali",
+   "keyword": "solar",
+   "context": ".class public final Lcom/solarvpn/data/model/OpenVPNDataJsonAdapter; .super Lga/k; .source \"SourceFile\"  "
+  },
+  {
+   "file": "smali/com/solarvpn/data/model/LatestVersionResult.smali",
+   "keyword": "solar",
+   "context": ".class public final Lcom/solarvpn/data/model/LatestVersionResult; .super Ljava/lang/Object; .source \"Sour"
+  },
+  {
+   "file": "smali/com/solarvpn/data/model/IpInfoDataJsonAdapter.smali",
+   "keyword": "solar",
+   "context": ".class public final Lcom/solarvpn/data/model/IpInfoDataJsonAdapter; .super Lga/k; .source \"SourceFile\"   "
+  },
+  {
+   "file": "smali/com/solarvpn/data/model/ServerRemote.smali",
+   "keyword": "solar",
+   "context": ".class public final Lcom/solarvpn/data/model/ServerRemote; .super Ljava/lang/Object; .source \"SourceFile\""
+  },
+  {
+   "file": "smali/com/solarvpn/data/model/ResetPasswordDataJsonAdapter.smali",
+   "keyword": "solar",
+   "context": ".class public final Lcom/solarvpn/data/model/ResetPasswordDataJsonAdapter; .super Lga/k; .source \"SourceF"
+  },
+  {
+   "file": "smali/com/solarvpn/data/model/WgInterfaceDto.smali",
+   "keyword": "privatekey",
+   "context": "    # Ljava/lang/String;         .annotation runtime Lga/i;             name = \"PrivateKey\"         .end annotation     .end param     .param p2    # Ljava/lang"
+  },
+  {
+   "file": "smali/com/solarvpn/data/model/WgInterfaceDto.smali",
+   "keyword": "solar",
+   "context": ".class public final Lcom/solarvpn/data/model/WgInterfaceDto; .super Ljava/lang/Object; .source \"SourceFil"
+  },
+  {
+   "file": "smali/com/solarvpn/data/model/WgInterfaceDtoJsonAdapter.smali",
+   "keyword": "privatekey",
+   "context": "  const-string v0, \"Address\"      const-string v1, \"DNS\"      const-string v2, \"PrivateKey\"      filled-new-array {v2, v0, v1}, [Ljava/lang/String;      move-re"
+  },
+  {
+   "file": "smali/com/solarvpn/data/model/WgInterfaceDtoJsonAdapter.smali",
+   "keyword": "solar",
+   "context": ".class public final Lcom/solarvpn/data/model/WgInterfaceDtoJsonAdapter; .super Lga/k; .source \"SourceFile"
+  },
+  {
+   "file": "smali/com/solarvpn/data/model/UpdateVersionInfo.smali",
+   "keyword": "solar",
+   "context": ".class public final Lcom/solarvpn/data/model/UpdateVersionInfo; .super Ljava/lang/Object; .source \"Source"
+  },
+  {
+   "file": "smali/com/solarvpn/data/model/AppSettingsJsonAdapter.smali",
+   "keyword": "solar",
+   "context": ".class public final Lcom/solarvpn/data/model/AppSettingsJsonAdapter; .super Lga/k; .source \"SourceFile\"  "
+  },
+  {
+   "file": "smali/com/solarvpn/data/model/Token.smali",
+   "keyword": "solar",
+   "context": ".class public final Lcom/solarvpn/data/model/Token; .super Ljava/lang/Object; .source \"SourceFile\"   # an"
+  },
+  {
+   "file": "smali/com/solarvpn/data/local/database/AppDatabase_Impl.smali",
+   "keyword": "solar",
+   "context": ".class public final Lcom/solarvpn/data/local/database/AppDatabase_Impl; .super Lcom/solarvpn/data/local/d"
+  },
+  {
+   "file": "smali/com/solarvpn/data/local/database/AppDatabase.smali",
+   "keyword": "solar",
+   "context": ".class public abstract Lcom/solarvpn/data/local/database/AppDatabase; .super Lw1/v; .source \"SourceFile\"   #"
+  },
+  {
+   "file": "smali/com/google/android/material/datepicker/m.smali",
+   "keyword": "solar",
+   "context": "   .line 31     .line 32     .line 33     invoke-virtual {v4}, Lr8/j;->q0()Lcom/solarvpn/client/android/ui/activity/MainViewModel;      .line 34     .line 35   "
+  },
+  {
+   "file": "smali/com/google/android/gms/common/internal/f.smali",
+   "keyword": "endpoint",
+   "context": ":Landroid/content/Context;      return-object v0 .end method  .method public getEndpointPackageName()Ljava/lang/String;     .locals 2      invoke-virtual {p0}, "
+  },
+  {
+   "file": "smali/com/google/android/gms/common/api/g.smali",
+   "keyword": "endpoint",
+   "context": " abstract getAvailableFeatures()[Lg4/d; .end method  .method public abstract getEndpointPackageName()Ljava/lang/String; .end method  .method public abstract get"
+  },
+  {
+   "file": "smali/com/google/android/gms/common/api/internal/f0.smali",
+   "keyword": "endpoint",
+   "context": "on/api/g;      invoke-interface {p1}, Lcom/google/android/gms/common/api/g;->getEndpointPackageName()Ljava/lang/String;      :cond_0     const/4 p1, 0x0      th"
+  },
+  {
+   "file": "smali/com/google/android/gms/common/api/internal/a.smali",
+   "keyword": "solar",
+   "context": "e 124     .line 125 .end method   # virtual methods .method public final a(Lcom/solarvpn/client/android/util/navigation/Screen;)Lm1/i0;     .locals 1      .line"
+  },
+  {
+   "file": "smali/com/google/android/gms/internal/firebase-auth-api/zzjg.smali",
+   "keyword": "privatekey",
+   "context": ";      invoke-virtual {v0}, Ljava/security/KeyPair;->getPrivate()Ljava/security/PrivateKey;      move-result-object v0      check-cast v0, Ljava/security/interf"
+  },
+  {
+   "file": "smali/com/google/android/gms/internal/firebase-auth-api/zzjg.smali",
+   "keyword": "publickey",
+   "context": "v0      invoke-virtual {v0}, Ljava/security/KeyPair;->getPublic()Ljava/security/PublicKey;      move-result-object v1      check-cast v1, Ljava/security/interfa"
+  },
+  {
+   "file": "smali/com/google/android/gms/internal/firebase-auth-api/zzcu.smali",
+   "keyword": "privatekey",
+   "context": "      const-string v0, \"manager for key type \"      const-string v1, \" is not a PrivateKeyManager\"      .line 2     invoke-static {v0, p0, v1}, La/h;->l(Ljava/l"
+  },
+  {
+   "file": "smali/com/google/android/gms/internal/firebase-auth-api/zzcu.smali",
+   "keyword": "publickey",
+   "context": "      \"Lcom/google/android/gms/internal/firebase-auth-api/zzakk;\",             \"PublicKeyProtoT::\",             \"Lcom/google/android/gms/internal/firebase-auth-"
+  },
+  {
+   "file": "smali/com/google/android/gms/internal/firebase-auth-api/zzwo.smali",
+   "keyword": "publickey",
+   "context": "eFile\"   # instance fields .field private final zza:Ljava/security/interfaces/ECPublicKey;   # direct methods .method public constructor <init>(Ljava/security/i"
+  },
+  {
+   "file": "smali/com/google/android/gms/internal/firebase-auth-api/zzwn.smali",
+   "keyword": "privatekey",
+   "context": "ogle/android/gms/internal/firebase-auth-api/zzwq;[B)Ljava/security/interfaces/ECPrivateKey;     .locals 1      .line 3     invoke-static {p0}, Lcom/google/andro"
+  },
+  {
+   "file": "smali/com/google/android/gms/internal/firebase-auth-api/zzwn.smali",
+   "keyword": "publickey",
+   "context": "ogle/android/gms/internal/firebase-auth-api/zzwp;[B)Ljava/security/interfaces/ECPublicKey;     .locals 0      .line 4     invoke-static {p0}, Lcom/google/androi"
+  },
+  {
+   "file": "smali/com/google/android/gms/internal/firebase-auth-api/zzwm.smali",
+   "keyword": "publickey",
+   "context": "void .end method  .method public constructor <init>(Ljava/security/interfaces/ECPublicKey;[BLjava/lang/String;Lcom/google/android/gms/internal/firebase-auth-api"
+  },
+  {
+   "file": "smali/com/google/android/gms/internal/firebase-auth-api/zzji.smali",
+   "keyword": "publickey",
+   "context": "java/security/spec/EllipticCurve;)V      new-instance v3, Ljava/security/spec/ECPublicKeySpec;      invoke-direct {v3, p1, v2}, Ljava/security/spec/ECPublicKeyS"
+  },
+  {
+   "file": "smali/com/google/android/gms/internal/firebase-auth-api/zzlk.smali",
+   "keyword": "privatekey",
+   "context": "    .locals 1      const-string v0, \"type.googleapis.com/google.crypto.tink.HpkePrivateKey\"      return-object v0 .end method "
+  },
+  {
+   "file": "smali/com/google/android/gms/internal/firebase-auth-api/zzor.smali",
+   "keyword": "publickey",
+   "context": ",         \"Lcom/google/android/gms/internal/firebase-auth-api/zzakk;\",         \"PublicKeyProtoT::\",         \"Lcom/google/android/gms/internal/firebase-auth-api/"
+  },
+  {
+   "file": "smali/com/google/android/gms/internal/firebase-auth-api/zzkb.smali",
+   "keyword": "privatekey",
+   "context": "    .locals 5      const-string v0, \"type.googleapis.com/google.crypto.tink.HpkePrivateKey\"      invoke-static {v0}, Lcom/google/android/gms/internal/firebase-a"
+  },
+  {
+   "file": "smali/com/google/android/gms/internal/firebase-auth-api/zzkb.smali",
+   "keyword": "publickey",
+   "context": "uth-api/zzxr;      const-string v1, \"type.googleapis.com/google.crypto.tink.HpkePublicKey\"      invoke-static {v1}, Lcom/google/android/gms/internal/firebase-au"
+  },
+  {
+   "file": "smali/com/google/android/gms/internal/firebase-auth-api/zzmn.smali",
+   "keyword": "publickey",
+   "context": "      \"Lcom/google/android/gms/internal/firebase-auth-api/zzakk;\",             \"PublicKeyProtoT::\",             \"Lcom/google/android/gms/internal/firebase-auth-"
+  },
+  {
+   "file": "smali/com/google/android/gms/internal/firebase-auth-api/zzlo.smali",
+   "keyword": "publickey",
+   "context": "    .locals 1      const-string v0, \"type.googleapis.com/google.crypto.tink.HpkePublicKey\"      return-object v0 .end method "
+  },
+  {
+   "file": "smali/com/google/android/gms/internal/firebase-auth-api/zzjq.smali",
+   "keyword": "privatekey",
+   "context": "ls 5      const-string v0, \"type.googleapis.com/google.crypto.tink.EciesAeadHkdfPrivateKey\"      invoke-static {v0}, Lcom/google/android/gms/internal/firebase-a"
+  },
+  {
+   "file": "smali/com/google/android/gms/internal/firebase-auth-api/zzjq.smali",
+   "keyword": "publickey",
+   "context": "zxr;      const-string v1, \"type.googleapis.com/google.crypto.tink.EciesAeadHkdfPublicKey\"      invoke-static {v1}, Lcom/google/android/gms/internal/firebase-au"
+  },
+  {
+   "file": "smali/com/google/android/gms/internal/firebase-auth-api/zzls.smali",
+   "keyword": "privatekey",
+   "context": "ogle/android/gms/internal/firebase-auth-api/zzwq;[B)Ljava/security/interfaces/ECPrivateKey;      move-result-object v0      iget-object v1, p0, Lcom/google/andr"
+  },
+  {
+   "file": "smali/com/google/android/gms/internal/firebase-auth-api/zzls.smali",
+   "keyword": "publickey",
+   "context": "ogle/android/gms/internal/firebase-auth-api/zzwp;[B)Ljava/security/interfaces/ECPublicKey;      move-result-object v1      invoke-static {v0, v1}, Lcom/google/a"
+  },
+  {
+   "file": "smali/com/google/android/gms/internal/firebase-auth-api/zzlc.smali",
+   "keyword": "privatekey",
+   "context": "ew-instance p0, Ljava/lang/IllegalArgumentException;      const-string v0, \"HpkePrivateKey.private_key is empty.\"      invoke-direct {p0, v0}, Ljava/lang/Illega"
+  },
+  {
+   "file": "smali/com/google/android/gms/internal/firebase-auth-api/zzlu.smali",
+   "keyword": "privatekey",
+   "context": "ogle/android/gms/internal/firebase-auth-api/zzwq;[B)Ljava/security/interfaces/ECPrivateKey;      move-result-object p2      invoke-static {v0, p2}, Lcom/google/"
+  },
+  {
+   "file": "smali/com/google/android/gms/internal/firebase-auth-api/zzlu.smali",
+   "keyword": "publickey",
+   "context": "ogle/android/gms/internal/firebase-auth-api/zzwp;[B)Ljava/security/interfaces/ECPublicKey;      move-result-object v0      invoke-static {p2, p0}, Lcom/google/a"
+  },
+  {
+   "file": "smali/com/google/android/gms/internal/firebase-auth-api/zzje.smali",
+   "keyword": "privatekey",
+   "context": "ls 1      const-string v0, \"type.googleapis.com/google.crypto.tink.EciesAeadHkdfPrivateKey\"      return-object v0 .end method "
+  },
+  {
+   "file": "smali/com/google/android/gms/internal/firebase-auth-api/zzwj.smali",
+   "keyword": "privatekey",
+   "context": "zza:[B   # instance fields .field private final zzb:Ljava/security/interfaces/ECPrivateKey;  .field private final zzc:Lcom/google/android/gms/internal/firebase-"
+  },
+  {
+   "file": "smali/com/google/android/gms/internal/firebase-auth-api/zzaec.smali",
+   "keyword": "endpoint",
+   "context": "/IllegalStateException;      const-string v0, \"Tried to get the emulator widget endpoint, but no emulator endpoint overrides found.\"      invoke-direct {p0, v0}"
+  },
+  {
+   "file": "smali/com/google/android/gms/internal/firebase-auth-api/zzwl.smali",
+   "keyword": "privatekey",
+   "context": "\"SourceFile\"   # instance fields .field private zza:Ljava/security/interfaces/ECPrivateKey;   # direct methods .method public constructor <init>(Ljava/security/"
+  },
+  {
+   "file": "smali/com/google/android/gms/internal/firebase-auth-api/zzwl.smali",
+   "keyword": "publickey",
+   "context": "ogle/android/gms/internal/firebase-auth-api/zzwp;[B)Ljava/security/interfaces/ECPublicKey;      move-result-object p6      iget-object v0, p0, Lcom/google/andro"
+  },
+  {
+   "file": "smali/com/google/android/gms/internal/firebase-auth-api/zzoq.smali",
+   "keyword": "publickey",
+   "context": ",         \"Lcom/google/android/gms/internal/firebase-auth-api/zzakk;\",         \"PublicKeyProtoT::\",         \"Lcom/google/android/gms/internal/firebase-auth-api/"
+  },
+  {
+   "file": "smali/com/google/android/gms/internal/firebase-auth-api/zzkj.smali",
+   "keyword": "privatekey",
+   "context": "l zzb:Ljava/lang/String; = \"type.googleapis.com/google.crypto.tink.EciesAeadHkdfPrivateKey\"  .field private static final zzc:Lcom/google/android/gms/internal/fi"
+  },
+  {
+   "file": "smali/com/google/android/gms/internal/firebase-auth-api/zzkj.smali",
+   "keyword": "publickey",
+   "context": "l zza:Ljava/lang/String; = \"type.googleapis.com/google.crypto.tink.EciesAeadHkdfPublicKey\"  .field private static final zzb:Ljava/lang/String; = \"type.googleapi"
+  },
+  {
+   "file": "smali/com/google/android/gms/internal/firebase-auth-api/zzjj.smali",
+   "keyword": "publickey",
+   "context": "ls 1      const-string v0, \"type.googleapis.com/google.crypto.tink.EciesAeadHkdfPublicKey\"      return-object v0 .end method "
+  },
+  {
+   "file": "smali/com/google/android/gms/internal/firebase-auth-api/zzjh.smali",
+   "keyword": "privatekey",
+   "context": "ogle/android/gms/internal/firebase-auth-api/zzwq;[B)Ljava/security/interfaces/ECPrivateKey;      move-result-object v4      new-instance v8, Lcom/google/android"
+  },
+  {
+   "file": "smali/com/google/android/gms/internal/firebase-auth-api/zzlm.smali",
+   "keyword": "privatekey",
+   "context": "_2     invoke-virtual {v7}, Ljava/security/KeyPair;->getPrivate()Ljava/security/PrivateKey;      move-result-object v1      check-cast v1, Ljava/security/interf"
+  },
+  {
+   "file": "smali/com/google/android/gms/internal/firebase-auth-api/zzlm.smali",
+   "keyword": "publickey",
+   "context": "p;      invoke-virtual {v7}, Ljava/security/KeyPair;->getPublic()Ljava/security/PublicKey;      move-result-object v9      check-cast v9, Ljava/security/interfa"
+  },
+  {
+   "file": "smali/com/google/android/gms/internal/firebase-auth-api/zzle.smali",
+   "keyword": "publickey",
+   "context": "ew-instance p0, Ljava/lang/IllegalArgumentException;      const-string v0, \"HpkePublicKey.public_key is empty.\"      invoke-direct {p0, v0}, Ljava/lang/IllegalA"
+  },
+  {
+   "file": "smali/com/google/firebase/auth/internal/RecaptchaActivity.smali",
+   "keyword": "publickey",
+   "context": "30     .line 231     move-result-object v1      .line 232     const-string v2, \"publicKey\"      .line 233     .line 234     invoke-virtual {v1, v2, v6}, Landroi"
+  },
+  {
+   "file": "smali/com/google/firebase/auth/internal/GenericIdpActivity.smali",
+   "keyword": "publickey",
+   "context": "63     .line 364     move-result-object v2      .line 365     const-string v3, \"publicKey\"      .line 366     .line 367     invoke-virtual {v2, v3, v7}, Landroi"
+  },
+  {
+   "file": "res/navigation/nav_main.xml",
+   "keyword": "solar",
+   "context": "om/apk/res-auto\">     <fragment android:label=\"fragment_page\" android:name=\"com.solarvpn.client.android.feature.home.HomeFragment\" android:id=\"@id/homeFragment\""
+  },
+  {
+   "file": "res/values/styles.xml",
+   "keyword": "solar",
+   "context": "\" parent=\"@style/Theme.MaterialComponents.Light\" />     <style name=\"Base.Theme.SolarVPN\" parent=\"@style/Theme.Material3.Light.NoActionBar\">         <item name="
+  },
+  {
+   "file": "res/values/strings.xml",
+   "keyword": "wireguard",
+   "context": "  <string name=\"text_vpn_settings\">VPN SETTINGS</string>     <string name=\"text_wireguard\">WireGuard</string>     <string name=\"text_wrapper\">Wrapper</string>  "
+  },
+  {
+   "file": "res/values/strings.xml",
+   "keyword": "persistent",
+   "context": "g name=\"routes_info_incl\">Routes: %1$s %2$s</string>     <string name=\"screen_nopersistenttun\">Warning: Persistent tun not enabled for this VPN. Traffic will us"
+  },
+  {
+   "file": "res/values/strings.xml",
+   "keyword": "dns_server",
+   "context": "dd DNS Server \\\"%1$s\\\", rejected by the system: %2$s</string>     <string name=\"dns_server_info\">DNS Server: %1$s, Domain: %2$s</string>     <string name=\"don_t"
+  },
+  {
+   "file": "res/values/strings.xml",
+   "keyword": "solar",
+   "context": "ected to improve and troubleshoot our app.</string>     <string name=\"app_name\">SolarVPN</string>     <string name=\"app_no_longer_exists\">Package %s is no longe"
+  },
+  {
+   "file": "res/values/public.xml",
+   "keyword": "wireguard",
+   "context": "ame=\"text_vpn_settings\" id=\"0x7f1201c2\" />     <public type=\"string\" name=\"text_wireguard\" id=\"0x7f1201c3\" />     <public type=\"string\" name=\"text_wrapper\" id=\""
+  },
+  {
+   "file": "res/values/public.xml",
+   "keyword": "persistent",
+   "context": "me=\"perpendicularPath_percent\" id=\"0x7f0303ac\" />     <public type=\"attr\" name=\"persistent\" id=\"0x7f0303ad\" />     <public type=\"attr\" name=\"pivotAnchor\" id=\"0x"
+  },
+  {
+   "file": "res/values/public.xml",
+   "keyword": "dns_server",
+   "context": "string\" name=\"dns_add_error\" id=\"0x7f12006c\" />     <public type=\"string\" name=\"dns_server_info\" id=\"0x7f12006d\" />     <public type=\"string\" name=\"don_t_have_a"
+  },
+  {
+   "file": "res/values/public.xml",
+   "keyword": "solar",
+   "context": "ame=\"default_error_msg\" id=\"0x7f120067\" />     <public type=\"string\" name=\"demo_solarvpn_com\" id=\"0x7f120068\" />     <public type=\"string\" name=\"deprecated_tls_"
+  },
+  {
+   "file": "res/values/attrs.xml",
+   "keyword": "persistent",
+   "context": "/>     <attr name=\"perpendicularPath_percent\" format=\"float\" />     <attr name=\"persistent\" format=\"boolean\" />     <attr name=\"pivotAnchor\" format=\"reference\">"
+  },
+  {
+   "file": "res/layout/fragment_my_profile.xml",
+   "keyword": "solar",
+   "context": "@id/tvEmail\" app:layout_constraintTop_toTopOf=\"@id/tvEmail\" />             <com.solarvpn.client.android.util.custom.DotLoadingTextView android:textColor=\"@color"
+  },
+  {
+   "file": "res/layout/fragment_home.xml",
+   "keyword": "solar",
+   "context": "=\"parent\" app:layout_constraintTop_toBottomOf=\"@id/tvStatusConnect\" />     <com.solarvpn.client.android.util.custom.LocationView android:id=\"@id/img_location\" a"
+  },
+  {
+   "file": "res/layout/fragment_register.xml",
+   "keyword": "solar",
+   "context": "ut_marginTop=\"@dimen/dp_8\" android:text=\"@string/start_protecting_yourself_with_solarvpn\" android:fontFamily=\"@font/pjs_regular_400\" app:layout_constraintEnd_to"
+  },
+  {
+   "file": "res/layout/item_city.xml",
+   "keyword": "solar",
+   "context": "tent\" android:fontFamily=\"@font/pjs_medium_500\" />     </LinearLayout>     <com.solarvpn.client.android.util.custom.CustomSignalBarsView android:id=\"@id/iconEnd"
+  },
+  {
+   "file": "res/layout/fragment_login.xml",
+   "keyword": "solar",
+   "context": "ut_marginTop=\"@dimen/dp_4\" android:text=\"@string/start_protecting_yourself_with_solarvpn\" android:fontFamily=\"@font/pjs_regular_400\" app:layout_constraintEnd_to"
+  },
+  {
+   "file": "res/layout/fragment_locations.xml",
+   "keyword": "solar",
+   "context": "/apk/res/android\" xmlns:app=\"http://schemas.android.com/apk/res-auto\">     <com.solarvpn.client.android.util.custom.SearchButton android:textSize=\"@dimen/sp_13\""
+  },
+  {
+   "file": "res/layout/fragment_forgot_password.xml",
+   "keyword": "solar",
+   "context": "=\"12.0dip\" android:layout_marginRight=\"@dimen/dp_20\" android:hint=\"@string/demo_solarvpn_com\" android:maxLines=\"1\" android:singleLine=\"true\" android:imeOptions="
+  },
+  {
+   "file": "res/layout/dialog_locations.xml",
+   "keyword": "solar",
+   "context": "tStart_toStartOf=\"parent\" app:layout_constraintTop_toTopOf=\"parent\" />     <com.solarvpn.client.android.util.custom.SearchButton android:textSize=\"@dimen/sp_13\""
+  },
+  {
+   "file": "res/layout/layout_bottom_navigation.xml",
+   "keyword": "solar",
+   "context": "width=\"wrap_content\" android:layout_height=\"wrap_content\" android:text=\"@string/solar_vpn\" android:includeFontPadding=\"false\" android:fontFamily=\"@font/pjs_semi"
+  },
+  {
+   "file": "res/layout/fragment_notice.xml",
+   "keyword": "solar",
+   "context": "ayout_marginTop=\"@dimen/dp_20\" android:text=\"@string/this_is_the_cornerstone_of_solarvpn\" android:fontFamily=\"@font/pjs_regular_400\" app:layout_constraintEnd_to"
+  },
+  {
+   "file": "res/layout/fragment_vpn_setting.xml",
+   "keyword": "wireguard",
+   "context": "yout_marginTop=\"@dimen/dp_10\" android:button=\"@null\" android:text=\"@string/text_wireguard\" android:includeFontPadding=\"false\" android:drawableEnd=\"@drawable/rd_"
+  },
+  {
+   "file": "res/layout/activity_main.xml",
+   "keyword": "solar",
+   "context": "coding=\"utf-8\"?> <androidx.fragment.app.FragmentContainerView android:name=\"com.solarvpn.client.android.util.navigation.CustomNavHostFragment\" android:id=\"@id/n"
+  },
+  {
+   "file": "res/layout/layout_loading.xml",
+   "keyword": "solar",
+   "context": "n/dp_16\"   xmlns:android=\"http://schemas.android.com/apk/res/android\">     <com.solarvpn.client.android.util.custom.DotLoadingView android:layout_gravity=\"cente"
+  },
+  {
+   "file": "res/layout/dialog_fragment_connect_options.xml",
+   "keyword": "solar",
+   "context": "ggest\" android:layout_marginStart=\"@dimen/dp_6\" />     </LinearLayout>     <com.solarvpn.client.android.util.custom.TabLayout android:id=\"@id/tabLayout\" android"
+  },
+  {
+   "file": "res/layout/fragment_check_account.xml",
+   "keyword": "solar",
+   "context": "ut_marginTop=\"@dimen/dp_8\" android:text=\"@string/start_protecting_yourself_with_solarvpn\" android:fontFamily=\"@font/pjs_regular_400\" app:layout_constraintEnd_to"
+  },
+  {
+   "file": "smali_classes2/j$/util/concurrent/ThreadLocalRandom.smali",
+   "keyword": "persistent",
+   "context": "der:Ljava/util/concurrent/atomic/AtomicLong;  .field private static final serialPersistentFields:[Ljava/io/ObjectStreamField;  .field private static final seria"
+  },
+  {
+   "file": "smali_classes2/j$/util/concurrent/ConcurrentHashMap.smali",
+   "keyword": "persistent",
+   "context": "e static final U:Lj$/sun/misc/DesugarUnsafe;  .field private static final serialPersistentFields:[Ljava/io/ObjectStreamField;  .field private static final seria"
   }
  ]
 }

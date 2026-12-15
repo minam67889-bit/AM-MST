@@ -1,0 +1,5 @@
+  10073068  x/config.arm64_v8a.apk
+   8675949  x/com.solarvpn.client.android.20.apk
+     83767  x/config.xxhdpi.apk
+     57753  x/config.en.apk
+       446  x/manifest.json
