@@ -110,6 +110,61 @@ jobs:
           head -80 "$R/hunt-summary.txt"
           cp solarvpn-hunt.json "$R/solarvpn-hunt.json" 2>/dev/null
 
+      - name: API surface and WireGuard config model
+        run: |
+          set +e
+          cd /tmp/svx/src
+          R="$GITHUB_WORKSPACE/analysis-solarvpn/report"
+          {
+            echo "### API base and its neighbours (smali/s6)"
+            ls smali/s6 2>/dev/null
+            echo
+            for f in smali/s6/r.smali smali/s6/m.smali; do
+              echo "=================== $f"
+              cat "$f" 2>/dev/null
+              echo
+            done
+            echo "### wireguard config model (smali/ba)"
+            ls smali/ba 2>/dev/null
+            for f in smali/ba/o.smali smali/ba/p.smali smali/ba/i.smali smali/ba/e.smali; do
+              echo "=================== $f"
+              cat "$f" 2>/dev/null
+              echo
+            done
+            echo "### protocol enum (smali/fa)"
+            cat smali/fa/c.smali 2>/dev/null
+            echo
+            echo "### every const-string that looks like an API path or a config key"
+            grep -rh 'const-string' smali | sed 's/.*const-string[^"]*"\([^"]*\)".*/\1/' | \
+              grep -iE "^(api|v[0-9]|/)|server|config|tunnel|wireguard|dns|key|token|login|user|pass|endpoint|address|mtu|listen|port|host|payload" | \
+              sort | uniq -c | sort -rn | head -120
+            echo
+            echo "### XAPK manifest"
+            cat /tmp/sv/x/manifest.json 2>/dev/null
+          } > "$R/api-surface.txt" 2>&1
+          wc -l "$R/api-surface.txt"
+          head -100 "$R/api-surface.txt"
+
+      - name: Probe the panel API
+        run: |
+          set +e
+          R="$GITHUB_WORKSPACE/analysis-solarvpn/report"
+          UA="Mozilla/5.0 (Linux; Android 13; Pixel 7) AppleWebKit/537.36 Chrome/124 Mobile Safari/537.36"
+          {
+            for path in "" "api" "v1" "api/v1" "api/v1/servers" "servers" "api/servers" \
+                        "v1/servers" "api/v1/configs" "configs" "api/v1/user" "user"; do
+              url="https://web-api.solarvpn.com/$path"
+              echo "== $url"
+              curl -sS -m 15 -A "$UA" -o body.txt -w "http=%{http_code} type=%{content_type} size=%{size_download}\n" "$url" 2>&1
+              head -c 500 body.txt | tr '\n' ' '; echo; echo
+            done
+            echo "== DNS"
+            for h in web-api.solarvpn.com solarvpn.com solarvpn-7d681.appspot.com; do
+              echo "$h -> $(getent hosts $h | awk '{print $1}' | head -1)"
+            done
+          } > "$R/api-probe.txt" 2>&1
+          cat "$R/api-probe.txt"
+
       - name: Commit
         if: always()
         run: |
@@ -122,6 +177,8 @@ jobs:
           cp apk-entries.txt "$DEST/" 2>/dev/null
           cp pack-list.txt "$DEST/" 2>/dev/null
           cp structure.txt "$DEST/" 2>/dev/null
+          cp api-surface.txt "$DEST/" 2>/dev/null
+          cp api-probe.txt "$DEST/" 2>/dev/null
           cd "$GITHUB_WORKSPACE"
           git config user.name "amtunnel-ci"
           git config user.email "ci@users.noreply.github.com"
