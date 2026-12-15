@@ -1,3 +1,1 @@
-{"body":"","method":"GET","status":418,"step":"fingerprint/android11-okhttp(proto=)","url":"/app/module_version/v1/versions/get-latest"}
-{"body":"proto=h2 err=malformed HTTP response \"\\x00\\x00\\x1e\\x04\\x00\\x00\\x00\\x00\\x00\\x00\\x01\\x00\\x00\\x00\\x00\\x00\\x03\\x00\\x00\\x01\\x00\\x00\\x04\\x00\\x01\\x00\\x00\\x00\\x05\\x00\\x00@\\x00\\x00\\x06\\x00\\x02\\x00\\x00\\x00\\x00\\x04\\b\\x00\\x00\\x00\\x00\\x00\\x7f\\xff\\x00\\x00\\x00\\x00\\b\\a\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x01\"","method":"GET","status":0,"step":"fingerprint/randomized","url":"/app/module_version/v1/versions/get-latest"}
-{"body":"","method":"GET","status":418,"step":"fingerprint/go-stdlib(proto=)","url":"/app/module_version/v1/versions/get-latest"}
+go build failed
