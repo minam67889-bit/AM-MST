@@ -66,9 +66,49 @@ jobs:
           "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" \
             "platform-tools" "emulator" "system-images;android-30;google_apis;x86_64" > /tmp/sdk.log 2>&1
           tail -5 /tmp/sdk.log
-          echo no | "$ANDROID_HOME/cmdline-tools/latest/bin/avdmanager" create avd \
-            -n solar -k "system-images;android-30;google_apis;x86_64" -d pixel --force
           export PATH="$ANDROID_HOME/platform-tools:$ANDROID_HOME/emulator:$PATH"
+          # write the AVD by hand: avdmanager can exit silently without creating it
+          mkdir -p "$HOME/.android/avd/solar.avd"
+          cat > "$HOME/.android/avd/solar.ini" <<EOF
+          avd.ini.encoding=UTF-8
+          path=$HOME/.android/avd/solar.avd
+          path.rel=avd/solar.avd
+          target=android-30
+          EOF
+          cat > "$HOME/.android/avd/solar.avd/config.ini" <<EOF
+          AvdId=solar
+          PlayStore.enabled=false
+          abi.type=x86_64
+          avd.ini.displayname=solar
+          avd.ini.encoding=UTF-8
+          disk.dataPartition.size=4G
+          fastboot.forceColdBoot=yes
+          hw.audioInput=no
+          hw.camera.back=none
+          hw.camera.front=none
+          hw.cpu.arch=x86_64
+          hw.cpu.ncore=2
+          hw.gpu.enabled=yes
+          hw.gpu.mode=swiftshader_indirect
+          hw.keyboard=yes
+          hw.lcd.density=420
+          hw.lcd.height=1920
+          hw.lcd.width=1080
+          hw.mainKeys=no
+          hw.ramSize=3072
+          hw.sdCard=yes
+          hw.trackBall=no
+          image.sysdir.1=system-images/android-30/google_apis/x86_64/
+          runtime.network.latency=none
+          runtime.network.speed=full
+          showDeviceFrame=no
+          tag.display=Google APIs
+          tag.id=google_apis
+          vm.heapSize=256
+          EOF
+          sed -i 's/^          //' "$HOME/.android/avd/solar.ini" "$HOME/.android/avd/solar.avd/config.ini"
+          emulator -list-avds
+          ls -la "$HOME/.android/avd/"
           # headless emulator libraries
           sudo apt-get update -qq > /dev/null 2>&1
           sudo apt-get install -y -qq libgl1 libnss3 libxcomposite1 libxdamage1 \
@@ -138,7 +178,7 @@ jobs:
           adb logcat -d | grep -iE "wireguard|tunnel|wg|backend|error" | tail -60
           echo "=== app storage"
           adb root
-          adb wait-for-device
+          timeout 120 adb wait-for-device
           sleep 3
           adb shell "ls -R /data/data/com.solarvpn.client.android 2>/dev/null | head -60"
           adb shell "cp -r /data/data/com.solarvpn.client.android /sdcard/appdata 2>/dev/null"
