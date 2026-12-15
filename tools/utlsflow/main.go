@@ -56,7 +56,7 @@ func (fp fingerprint) specWithH2() (*utls.ClientHelloSpec, error) {
 			spec.Extensions[index] = &utls.ALPNExtension{AlpnProtocols: []string{"h2", "http/1.1"}}
 		}
 	}
-	return spec, nil
+	return &spec, nil
 }
 
 func (fp fingerprint) dial() (net.Conn, string, error) {

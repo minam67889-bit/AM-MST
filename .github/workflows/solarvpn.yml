@@ -248,7 +248,9 @@ jobs:
           go mod tidy > go-tidy.log 2>&1
           tail -5 go-tidy.log
           go build -o utlsflow . > go-build.log 2>&1
-          tail -5 go-build.log
+          tail -15 go-build.log
+          cp go-build.log "$R/go-build.log" 2>/dev/null
+          cp go-tidy.log "$R/go-tidy.log" 2>/dev/null
           if [ -x ./utlsflow ]; then
             timeout 240 ./utlsflow --log "$R/api-utls.log" 2>&1 | tail -40
           else
@@ -289,6 +291,8 @@ jobs:
           cp solar-tree.txt "$DEST/" 2>/dev/null
           cp api-internals.txt "$DEST/" 2>/dev/null
           cp api-utls.log "$DEST/" 2>/dev/null
+          cp go-build.log "$DEST/" 2>/dev/null
+          cp go-tidy.log "$DEST/" 2>/dev/null
           cp api-calls.log "$DEST/" 2>/dev/null
           cp api-probe2.log "$DEST/" 2>/dev/null
           cp api-register.log "$DEST/" 2>/dev/null
