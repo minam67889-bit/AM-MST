@@ -1,0 +1,141 @@
+name: Solar VPN - WireGuard hunt
+
+# com.solarvpn.client.android. Goal: extract the server list (WireGuard first)
+# into importable wireguard:// URIs + a JSON deliverable, and actually test the
+# connection from the runner. The APK arrives via filebin, so the download runs
+# here.
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - ".github/workflows/solarvpn.yml"
+      - "tools/solarvpn_hunt.py"
+
+permissions:
+  contents: write
+
+jobs:
+  hunt:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Toolchain
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq unzip curl binutils file python3 default-jre-headless
+
+      - name: Download the APK pack from filebin
+        run: |
+          set +e
+          mkdir -p /tmp/sv && cd /tmp/sv
+          UA="Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/124 Safari/537.36"
+          URL="https://filebin.net/lya7b5w7jtu0r8oo/com.solarvpn.client.android.zip"
+          for i in 1 2 3 4 5; do
+            curl -sS -c jar -A "$UA" -o /dev/null "$URL"
+            curl -sSL -c jar -b jar -A "$UA" -H "Referer: $URL" -o pack.zip "$URL"
+            file pack.zip; ls -l pack.zip
+            if unzip -l pack.zip > /dev/null 2>&1; then echo "OK zip"; break; fi
+            sleep 15
+          done
+          unzip -o -q pack.zip -d x || true
+          find x -maxdepth 3 | head -40
+          find x -name "*.apk" | head -5 > apks.txt
+          cat apks.txt
+
+      - name: Decode the APK
+        run: |
+          set +e
+          cd /tmp/sv
+          APK=$(head -1 apks.txt)
+          echo "APK=$APK"
+          sudo apt-get install -y -qq apktool > /dev/null 2>&1
+          mkdir -p /tmp/svx
+          apktool d -f -o /tmp/svx/src "$APK" > apktool.log 2>&1 || true
+          tail -5 apktool.log
+          find /tmp/svx/src -maxdepth 2 | head -30
+          unzip -l "$APK" > apk-entries.txt 2>&1
+          wc -l apk-entries.txt
+          head -40 apk-entries.txt
+
+      - name: Structure: manifest, assets, native libs
+        run: |
+          set +e
+          cd /tmp/sv
+          R="$GITHUB_WORKSPACE/analysis-solarvpn/report"
+          mkdir -p "$R"
+          {
+            echo "### badging"
+            unzip -p "$(head -1 apks.txt)" AndroidManifest.xml > /tmp/sv/manifest.bin 2>/dev/null
+            file /tmp/sv/manifest.bin
+            echo
+            echo "### manifest (decoded)"
+            head -120 /tmp/svx/src/AndroidManifest.xml 2>/dev/null
+            echo
+            echo "### top-level tree of the decode"
+            find /tmp/svx/src -maxdepth 3 -type d | head -60
+            echo
+            echo "### assets"
+            ls -l /tmp/svx/src/assets 2>/dev/null | head -40
+            echo
+            echo "### native libs"
+            unzip -l "$(head -1 apks.txt)" | grep "\.so" | head -20
+            echo
+            echo "### biggest files in the decode"
+            find /tmp/svx/src -type f -size +1M | head -20
+          } > "$R/structure.txt" 2>&1
+          wc -l "$R/structure.txt"
+          head -60 "$R/structure.txt"
+
+      - name: Hunt for WireGuard material
+        run: |
+          set +e
+          cd /tmp/sv
+          R="$GITHUB_WORKSPACE/analysis-solarvpn/report"
+          python3 "$GITHUB_WORKSPACE/tools/solarvpn_hunt.py" /tmp/svx/src \
+            --out solarvpn-hunt.json --uris solarvpn-uris.txt 2>&1 | tail -10
+          {
+            echo "### keys"
+            python3 -c "
+import json
+d=json.load(open('solarvpn-hunt.json'))
+for k in d['wg_keys'][:40]: print(' ', k['key'], '|', k['file'], '|', k['context'][:90])
+print('### urls')
+for u in d['urls'][:40]: print(' ', u['url'], '|', u['file'])
+print('### ip endpoints')
+for e in d['ip_endpoints'][:60]: print(' ', e['endpoint'], '|', e['file'])
+print('### hostnames')
+for h in d['hostnames'][:60]: print(' ', h['host'], '|', h['file'])
+print('### keyword files')
+seen=set()
+for k in d['keyword_hits']:
+    if k['file'] in seen: continue
+    seen.add(k['file'])
+    print(' ', k['keyword'], '|', k['file'], '|', k['context'][:100])
+    if len(seen)>60: break
+"
+          } > "$R/hunt-summary.txt" 2>&1
+          wc -l "$R/hunt-summary.txt"
+          head -80 "$R/hunt-summary.txt"
+          cp solarvpn-hunt.json "$R/solarvpn-hunt.json" 2>/dev/null
+
+      - name: Commit
+        if: always()
+        run: |
+          set +e
+          DEST="$GITHUB_WORKSPACE/analysis-solarvpn/report"
+          mkdir -p "$DEST"
+          cd /tmp/sv
+          cp solarvpn-hunt.json "$DEST/" 2>/dev/null
+          cp solarvpn-uris.txt "$DEST/" 2>/dev/null
+          cp apk-entries.txt "$DEST/" 2>/dev/null
+          cd "$GITHUB_WORKSPACE"
+          git config user.name "amtunnel-ci"
+          git config user.email "ci@users.noreply.github.com"
+          git add analysis-solarvpn
+          git diff --cached --quiet && echo "nothing to commit" && exit 0
+          git commit -m "solarvpn: apk structure and wireguard hunt [skip ci]"
+          git pull --rebase --autostash origin arena/0470648d-am-mst
+          git push origin HEAD
