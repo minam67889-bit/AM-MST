@@ -397,15 +397,66 @@ func deepFirstNumber(node any, keys ...string) float64 {
 	return 0
 }
 
+type headerFlags []string
+
+func (h *headerFlags) String() string { return strings.Join(*h, ";") }
+func (h *headerFlags) Set(value string) error {
+	*h = append(*h, value)
+	return nil
+}
+
 func main() {
 	logPath := flag.String("log", "api-utls.log", "jsonl output")
+	probeOnly := flag.Bool("probe-only", false, "single probe then exit")
+	var extraHeaders headerFlags
+	flag.Var(&extraHeaders, "header", "extra header k=v (repeatable)")
 	flag.Parse()
+	extra := map[string]string{}
+	for _, item := range extraHeaders {
+		if key, value, ok := strings.Cut(item, "="); ok {
+			extra[key] = value
+		}
+	}
 	var err error
 	logf, err = os.Create(*logPath)
 	if err != nil {
 		panic(err)
 	}
 	defer logf.Close()
+
+	if *probeOnly {
+		fp := fingerprint{name: "okhttp-h2-framed", spec: utls.HelloAndroid_11_OkHttp,
+			alpnH2: true, framed: true}
+		var pairs [][2]string
+		for key, value := range extra {
+			pairs = append(pairs, [2]string{key, value})
+		}
+		conn, proto, err := fp.dial()
+		if err != nil {
+			fmt.Println("PROBE dial-error", err)
+			return
+		}
+		conn.Close()
+		if proto == "h2" {
+			status, _ := rawH2Do(fp, "probe-only", "GET",
+				"/app/module_version/v1/versions/get-latest", pairs, "")
+			fmt.Println("PROBE_STATUS", status)
+			return
+		}
+		conn2, _, err := fp.dial()
+		if err != nil {
+			fmt.Println("PROBE dial-error", err)
+			return
+		}
+		status, _, err := rawGet(conn2, "/app/module_version/v1/versions/get-latest", pairs)
+		conn2.Close()
+		if err != nil {
+			fmt.Println("PROBE h1-error", err)
+			return
+		}
+		fmt.Println("PROBE_STATUS", status)
+		return
+	}
 
 	fingerprints := []fingerprint{
 		{name: "android11-okhttp", spec: utls.HelloAndroid_11_OkHttp},
@@ -463,6 +514,9 @@ func main() {
 		client = h2Client(fp)
 	}
 	call := func(step, method, path string, headers map[string]string, body string) (int, string) {
+		for key, value := range extra {
+			headers[key] = value
+		}
 		if useH2 {
 			return h2Do(client, step, method, path, headers, body)
 		}

@@ -237,6 +237,40 @@ jobs:
           python3 "$GITHUB_WORKSPACE/tools/solarvpn_api.py" --out "$R/api-register.log" \
             --register "$EMAIL:SolarTest2026!" 2>&1 | tail -30
 
+      - name: Hunt the apiKey value
+        run: |
+          set +e
+          cd /tmp/svx/src
+          R="$GITHUB_WORKSPACE/analysis-solarvpn/report"
+          {
+            echo "=================== smali/u6/l.smali"
+            cat smali/u6/l.smali 2>/dev/null
+            echo
+            echo "### who constructs u6/l and with what string"
+            for f in $(grep -rl "Lu6/l;-><init>" smali --include="*.smali"); do
+              echo "=================== $f"
+              grep -n -B 25 "Lu6/l;-><init>" "$f" | head -60
+            done
+            echo
+            echo "### BuildConfig"
+            find smali -name "BuildConfig.smali" | head -5
+            for f in $(find smali -name "BuildConfig.smali" | head -5); do
+              echo "=================== $f"
+              cat "$f"
+            done
+            echo
+            echo "### opaque values in strings.xml"
+            grep -E "string name" res/values/strings.xml | grep -vE "facebook|google|firebase|app_name|theme|tag|menu" | head -60
+          } > "$R/api-key-src.txt" 2>&1
+          # candidate values: 16+ char const-strings near the constructors + xml values
+          grep -oE 'const-string [^"]*"[A-Za-z0-9_+/.=-]{16,80}"' "$R/api-key-src.txt" \
+            | sed 's/.*"\(.*\)"/\1/' | sort -u > "$R/api-key-candidates.txt"
+          grep -oE '>[A-Za-z0-9_+/.=-]{16,80}<' res/values/strings.xml \
+            | sed 's/[><]//g' | sort -u >> "$R/api-key-candidates.txt"
+          sort -u "$R/api-key-candidates.txt" -o "$R/api-key-candidates.txt"
+          wc -l "$R/api-key-candidates.txt"
+          head -30 "$R/api-key-candidates.txt"
+
       - name: TLS impersonation (utls okhttp) and the full API flow
         run: |
           set +e
@@ -252,6 +286,18 @@ jobs:
           cp go-build.log "$R/go-build.log" 2>/dev/null
           cp go-tidy.log "$R/go-tidy.log" 2>/dev/null
           if [ -x ./utlsflow ]; then
+            # probe every apiKey candidate first (app-like profile only)
+            : > "$R/api-key-probe.txt"
+            if [ -s "$R/api-key-candidates.txt" ]; then
+              head -15 "$R/api-key-candidates.txt" | while read -r cand; do
+                for name in apiKey x-api-key X-Api-Key; do
+                  out=$(timeout 60 ./utlsflow --log /tmp/probe.jsonl --probe-only \
+                        --header "$name=$cand" 2>&1 | tail -1)
+                  echo "$name=$cand -> $out" >> "$R/api-key-probe.txt"
+                  echo "$name=$cand -> $out"
+                done
+              done
+            fi
             timeout 240 ./utlsflow --log "$R/api-utls.log" 2>&1 | tail -40
           else
             echo "go build failed" > "$R/api-utls.log"
@@ -293,6 +339,9 @@ jobs:
           cp api-utls.log "$DEST/" 2>/dev/null
           cp go-build.log "$DEST/" 2>/dev/null
           cp go-tidy.log "$DEST/" 2>/dev/null
+          cp api-key-src.txt "$DEST/" 2>/dev/null
+          cp api-key-candidates.txt "$DEST/" 2>/dev/null
+          cp api-key-probe.txt "$DEST/" 2>/dev/null
           cp api-calls.log "$DEST/" 2>/dev/null
           cp api-probe2.log "$DEST/" 2>/dev/null
           cp api-register.log "$DEST/" 2>/dev/null
