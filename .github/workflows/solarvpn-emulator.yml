@@ -171,13 +171,18 @@ jobs:
           adb logcat -d | grep -iE "okhttp|web-api|solarvpn|wireguard|wg-|418|403|error|exception" | tail -80
           echo "=== did the panel answer the app?"
           adb logcat -d | grep -iE "web-api|module_server|module_auth|get-list|request-wg" | tail -40
-          echo "=== try to connect"
+          echo "=== open the server list (the panel's answer is visible here)"
           python3 "$GITHUB_WORKSPACE/tools/android_tap.py" tap --text-re "(?i)fastest|server|location|country" --index 0
-          sleep 8
+          sleep 10
           adb exec-out screencap -p > /tmp/s4.png
           python3 "$GITHUB_WORKSPACE/tools/android_tap.py" list
-          python3 "$GITHUB_WORKSPACE/tools/android_tap.py" connect
-          sleep 60
+          adb shell input keyevent KEYCODE_BACK
+          sleep 3
+          echo "=== try to connect (unlabelled connect button centre + consent dialogs)"
+          adb shell input tap 339 675
+          sleep 8
+          python3 "$GITHUB_WORKSPACE/tools/android_tap.py" tap --text-re "(?i)^ok$|allow|accept|always|continue" --index 0
+          sleep 25
           adb exec-out screencap -p > /tmp/s5.png
           echo "=== screen 5 (after connect)"
           python3 "$GITHUB_WORKSPACE/tools/android_tap.py" list
@@ -194,6 +199,19 @@ jobs:
           adb shell "cp -r /data/data/com.solarvpn.client.android /sdcard/appdata 2>/dev/null"
           adb pull /sdcard/appdata /tmp/appdata > /dev/null 2>&1
           adb exec-out screencap -p > /tmp/s6.png
+          echo "=== dump the room db (the panel's server list lands here)"
+          {
+            DB=$(find /tmp/appdata -name solarvpn.db | head -1)
+            if [ -n "$DB" ]; then
+              SQL="$ANDROID_HOME/platform-tools/sqlite3"
+              [ -x "$SQL" ] || SQL=sqlite3
+              echo "--- tables"; "$SQL" "$DB" ".tables"
+              for t in $("SQL" "$DB" "select name from sqlite_master where type='table'" 2>/dev/null); do
+                echo "--- table $t"; "$SQL" "$DB" "select * from $t limit 80" 2>/dev/null
+              done
+            else echo "no solarvpn.db"; fi
+            echo "--- secret_shared_prefs"; cat $(find /tmp/appdata -name secret_shared_prefs.xml | head -1) 2>/dev/null
+          } > /tmp/appdb.txt 2>&1
           echo "=== wg material in app storage"
           grep -riE "privatekey|publickey|endpoint|allowedips|wgpeer|wginterface" /tmp/appdata 2>/dev/null | head -40
           echo "=== full logcat tail"
@@ -208,6 +226,7 @@ jobs:
           cp /tmp/emu.txt "$R/emulator-run.txt" 2>/dev/null
           cp /tmp/emulator.log "$R/emulator-emu.log" 2>/dev/null
           cp /tmp/sdk.log "$R/emulator-sdk.log" 2>/dev/null
+          cp /tmp/appdb.txt "$R/appdb.txt" 2>/dev/null
           for f in /tmp/s1.png /tmp/s2.png /tmp/s3.png /tmp/s4.png /tmp/s5.png /tmp/s6.png; do
             cp "$f" "$R/emulator-$(basename $f)" 2>/dev/null
           done
