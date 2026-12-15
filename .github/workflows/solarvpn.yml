@@ -41,16 +41,26 @@ jobs:
             sleep 15
           done
           unzip -o -q pack.zip -d x || true
-          find x -maxdepth 3 | head -40
-          find x -name "*.apk" | head -5 > apks.txt
-          cat apks.txt
+          find x -type f -printf '%10s  %p\n' | sort -rn > pack-list.txt
+          head -30 pack-list.txt
+          find x -name "*.apk" > apks.txt
+          wc -l apks.txt
+          # pick the APK that actually has code: the one carrying classes.dex
+          APK=""
+          for f in $(cat apks.txt); do
+            if unzip -l "$f" 2>/dev/null | grep -q "classes.dex"; then APK="$f"; break; fi
+          done
+          if [ -z "$APK" ]; then APK=$(cat apks.txt | head -1); fi
+          echo "$APK" > apk-choice.txt
+          echo "chosen APK: $APK"
 
       - name: Decode the APK
         run: |
           set +e
           cd /tmp/sv
-          APK=$(head -1 apks.txt)
+          APK=$(cat apk-choice.txt)
           echo "APK=$APK"
+          unzip -l "$APK" | head -30
           sudo apt-get install -y -qq apktool > /dev/null 2>&1
           mkdir -p /tmp/svx
           apktool d -f -o /tmp/svx/src "$APK" > apktool.log 2>&1 || true
@@ -68,7 +78,7 @@ jobs:
           mkdir -p "$R"
           {
             echo "### badging"
-            unzip -p "$(head -1 apks.txt)" AndroidManifest.xml > /tmp/sv/manifest.bin 2>/dev/null
+            unzip -p "$(cat apk-choice.txt)" AndroidManifest.xml > /tmp/sv/manifest.bin 2>/dev/null
             file /tmp/sv/manifest.bin
             echo
             echo "### manifest (decoded)"
@@ -81,7 +91,7 @@ jobs:
             ls -l /tmp/svx/src/assets 2>/dev/null | head -40
             echo
             echo "### native libs"
-            unzip -l "$(head -1 apks.txt)" | grep "\.so" | head -20
+            unzip -l "$(cat apk-choice.txt)" | grep "\.so" | head -20
             echo
             echo "### biggest files in the decode"
             find /tmp/svx/src -type f -size +1M | head -20
@@ -110,6 +120,8 @@ jobs:
           cp solarvpn-hunt.json "$DEST/" 2>/dev/null
           cp solarvpn-uris.txt "$DEST/" 2>/dev/null
           cp apk-entries.txt "$DEST/" 2>/dev/null
+          cp pack-list.txt "$DEST/" 2>/dev/null
+          cp structure.txt "$DEST/" 2>/dev/null
           cd "$GITHUB_WORKSPACE"
           git config user.name "amtunnel-ci"
           git config user.email "ci@users.noreply.github.com"
