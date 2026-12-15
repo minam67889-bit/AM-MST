@@ -139,3 +139,5 @@ for k in d['keyword_hits']:
           git commit -m "solarvpn: apk structure and wireguard hunt [skip ci]"
           git pull --rebase --autostash origin arena/0470648d-am-mst
           git push origin HEAD
+
+# run also on manual dispatch from the Actions tab
