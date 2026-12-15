@@ -11,6 +11,8 @@ on:
     paths:
       - ".github/workflows/solarvpn.yml"
       - "tools/solarvpn_hunt.py"
+      - "tools/solarvpn_*.py"
+      - "tools/utlsflow/**"
 
 permissions:
   contents: write
