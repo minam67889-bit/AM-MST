@@ -235,6 +235,24 @@ jobs:
           python3 "$GITHUB_WORKSPACE/tools/solarvpn_api.py" --out "$R/api-register.log" \
             --register "$EMAIL:SolarTest2026!" 2>&1 | tail -30
 
+      - name: TLS impersonation (utls okhttp) and the full API flow
+        run: |
+          set +e
+          R="$GITHUB_WORKSPACE/analysis-solarvpn/report"
+          mkdir -p /tmp/utlsflow
+          cp "$GITHUB_WORKSPACE/tools/utlsflow/main.go" /tmp/utlsflow/
+          cd /tmp/utlsflow
+          go mod init utlsflow > /dev/null 2>&1
+          go mod tidy > go-tidy.log 2>&1
+          tail -5 go-tidy.log
+          go build -o utlsflow . > go-build.log 2>&1
+          tail -5 go-build.log
+          if [ -x ./utlsflow ]; then
+            timeout 240 ./utlsflow --log "$R/api-utls.log" 2>&1 | tail -40
+          else
+            echo "go build failed" > "$R/api-utls.log"
+          fi
+
       - name: Extract wireguard URIs and connection-test
         run: |
           set +e
@@ -268,6 +286,7 @@ jobs:
           cp api-paths.txt "$DEST/" 2>/dev/null
           cp solar-tree.txt "$DEST/" 2>/dev/null
           cp api-internals.txt "$DEST/" 2>/dev/null
+          cp api-utls.log "$DEST/" 2>/dev/null
           cp api-calls.log "$DEST/" 2>/dev/null
           cp api-probe2.log "$DEST/" 2>/dev/null
           cp api-register.log "$DEST/" 2>/dev/null
