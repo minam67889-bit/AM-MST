@@ -1,0 +1,1 @@
+{"body":"transport error: Get \"https://web-api.solarvpn.com/app/module_version/v1/versions/get-latest\": http2: failed reading the frame payload: http2: frame too large, note that the frame header looked like an HTTP/1.1 header","method":"GET","status":0,"step":"probe","url":"/app/module_version/v1/versions/get-latest"}
