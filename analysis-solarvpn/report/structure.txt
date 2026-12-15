@@ -178,11 +178,11 @@ find: write error
 
 ### assets
 total 28
-drwxr-xr-x 2 runner runner 4096 Dec 15 15:45 dexopt
--rw-r--r-- 1 runner runner 5560 Dec 15 15:45 pie_openvpn.arm64-v8a
--rw-r--r-- 1 runner runner 3788 Dec 15 15:45 pie_openvpn.armeabi-v7a
--rw-r--r-- 1 runner runner 3816 Dec 15 15:45 pie_openvpn.x86
--rw-r--r-- 1 runner runner 5120 Dec 15 15:45 pie_openvpn.x86_64
+drwxr-xr-x 2 runner runner 4096 Dec 15 15:58 dexopt
+-rw-r--r-- 1 runner runner 5560 Dec 15 15:58 pie_openvpn.arm64-v8a
+-rw-r--r-- 1 runner runner 3788 Dec 15 15:58 pie_openvpn.armeabi-v7a
+-rw-r--r-- 1 runner runner 3816 Dec 15 15:58 pie_openvpn.x86
+-rw-r--r-- 1 runner runner 5120 Dec 15 15:58 pie_openvpn.x86_64
 
 ### native libs
 Archive:  x/com.solarvpn.client.android.20.apk
