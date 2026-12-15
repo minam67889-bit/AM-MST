@@ -14,12 +14,20 @@ yes: standard output: Broken pipe
 + tail -5 /tmp/sdk.log
 Loading package information...                                                  Loading local repository...                                                     [                                       ] 3% Loading local repository...        [                                       ] 3% Fetch remote repository...         [=                                      ] 3% Fetch remote repository...         [=                                      ] 4% Fetch remote repository...         [=                                      ] 5% Fetch remote repository...         [==                                     ] 5% Fetch remote repository...         [==                                     ] 6% Fetch remote repository...         [==                                     ] 7% Fetch remote repository...         [==                                     ] 7% Computing updates...               [===                                    ] 8% Computing updates...               [===                                    ] 10% Computing updates...              [===                                    ] 10% Installing Android Emulator       [===                                    ] 10% Downloading emulator-linux_x64-169[====                                   ] 10% Downloading emulator-linux_x64-169[====                                   ] 11% Downloading emulator-linux_x64-169[====                                   ] 12% Downloading emulator-linux_x64-169[=====                                  ] 13% Downloading emulator-linux_x64-169[=====                                  ] 14% Downloading emulator-linux_x64-169[=====                                  ] 15% Downloading emulator-linux_x64-169[======                                 ] 15% Downloading emulator-linux_x64-169[======                                 ] 16% Downloading emulator-linux_x64-169[======                                 ] 17% Downloading emulator-linux_x64-169[=======                                ] 18% Downloading emulator-linux_x64-169[=======                                ] 18% Unzipping...                      [=======                                ] 18% Unzipping... emulator/            [=======                                ] 18% Unzipping... emulator/resources/  [=======                                ] 18% Unzipping... emulator/qsn         [=======                                ] 18% Unzipping... emulator/emulator    [=======                                ] 18% Unzipping... emulator/netsimd     [=======                                ] 18% Unzipping... emulator/bin64/      [=======                                ] 18% Unzipping... emulator/qemu/       [=======                                ] 18% Unzipping... emulator/NOTICE.txt  [=======                                ] 18% Unzipping... emulator/crashpad_han[=======                                ] 18% Unzipping... emulator/source.prope[=======                                ] 18% Unzipping... emulator/nimble_bridg[=======                                ] 18% Unzipping... emulator/LICENSE     [=======                                ] 18% Unzipping... emulator/lib/        [=======                                ] 18% Unzipping... emulator/qemu-img    [=======                                ] 18% Unzipping... emulator/include/    [=======                                ] 18% Unzipping... emulator/NOTICE.csv  [=======                                ] 18% Unzipping... emulator/lib64/      [=======                                ] 18% Unzipping... emulator/emulator-che[=======                                ] 18% Unzipping... emulator/crashreport [=======                                ] 18% Unzipping... emulator/mksdcard    [=======                                ] 18% Unzipping... emulator/resources/To[=======                                ] 18% Unzipping... emulator/resources/de[=======                                ] 18% Unzipping... emulator/resources/To[=======                                ] 18% Unzipping... emulator/resources/de[=======                                ] 18% Unzipping... emulator/resources/To[=======                                ] 18% Unzipping... emulator/resources/ma[=======                                ] 18% Unzipping... emulator/resources/de[=======                                ] 18% Unzipping... emulator/resources/sk[=======                                ] 18% Unzipping... emulator/resources/de[=======                                ] 18% Unzipping... emulator/resources/ma[=======                                ] 18% Unzipping... emulator/resources/po[=======                                ] 18% Unzipping... emulator/resources/ma[=======                                ] 18% Unzipping... emulator/resources/sk[=======                                ] 18% Unzipping... emulator/resources/ma[=======                                ] 18% Unzipping... emulator/bin64/e2fsck[=======                                ] 18% Unzipping... emulator/bin64/fsck.e[=======                                ] 18% Unzipping... emulator/bin64/tune2f[=======                                ] 18% Unzipping... emulator/bin64/resize[=======                                ] 18% Unzipping... emulator/bin64/mkfs.e[=======                                ] 18% Unzipping... emulator/qemu/linux-x[=======                                ] 19% Unzipping... emulator/qemu/linux-x[=======                                ] 20% Unzipping... emulator/qemu/linux-x[========                               ] 20% Unzipping... emulator/qemu/linux-x[========                               ] 20% Unzipping... emulator/lib/emulator[========                               ] 20% Unzipping... emulator/lib/rtc_serv[========                               ] 20% Unzipping... emulator/lib/advanced[========                               ] 20% Unzipping... emulator/lib/cmake/  [========                               ] 20% Unzipping... emulator/lib/emulator[========                               ] 20% Unzipping... emulator/lib/control_[========                               ] 20% Unzipping... emulator/lib/emulated[========                               ] 20% Unzipping... emulator/lib/rtc_serv[========                               ] 20% Unzipping... emulator/lib/emu-orig[========                               ] 20% Unzipping... emulator/lib/hardware[========                               ] 20% Unzipping... emulator/lib/pkgconfi[========                               ] 20% Unzipping... emulator/lib/pc-bios/[========                               ] 20% Unzipping... emulator/lib/snapshot[========                               ] 20% Unzipping... emulator/lib/adb_serv[========                               ] 20% Unzipping... emulator/lib/hostapd.[========                               ] 20% Unzipping... emulator/lib/grpc_end[========                               ] 20% Unzipping... emulator/lib/ca-bundl[========                               ] 20% Unzipping... emulator/lib/ui_contr[========                               ] 20% Unzipping... emulator/lib/snapshot[========                               ] 20% Unzipping... emulator/lib/ice_conf[========                               ] 20% Unzipping... emulator/lib/libflatb[========                               ] 20% Unzipping... emulator/lib/emulator[========                               ] 20% Unzipping... emulator/lib/waterfal[========                               ] 20% Unzipping... emulator/lib/emulated[========                               ] 20% Unzipping... emulator/lib/cmake/fl[========                               ] 20% Unzipping... emulator/lib/pkgconfi[========                               ] 20% Unzipping... emulator/lib/pc-bios/[========                               ] 20% Unzipping... emulator/include/flat[========                               ] 20% Unzipping... emulator/lib64/libgli[========                               ] 20% Unzipping... emulator/lib64/libpro[========                               ] 20% Unzipping... emulator/lib64/qt/   [========                               ] 20% Unzipping... emulator/lib64/liband[========                               ] 21% Unzipping... emulator/lib64/liband[========                               ] 21% Unzipping... emulator/lib64/libgfx[========                               ] 21% Unzipping... emulator/lib64/gles_l[========                               ] 21% Unzipping... emulator/lib64/liband[========                               ] 21% Unzipping... emulator/lib64/vulkan[========                               ] 21% Unzipping... emulator/lib64/gles_s[========                               ] 21% Unzipping... emulator/lib64/libemu[========                               ] 21% Unzipping... emulator/lib64/libpro[========                               ] 21% Unzipping... emulator/lib64/liband[========                               ] 21% Unzipping... emulator/lib64/libtcm[========                               ] 21% Unzipping... emulator/lib64/libima[========                               ] 21% Unzipping... emulator/lib64/libc++[========                               ] 21% Unzipping... emulator/lib64/liband[========                               ] 21% Unzipping... emulator/lib64/libabs[========                               ] 21% Unzipping... emulator/lib64/gles_a[========                               ] 21% Unzipping... emulator/lib64/libsha[========                               ] 21% Unzipping... emulator/lib64/libc++[========                               ] 21% Unzipping... emulator/lib64/qt/res[========                               ] 21% Unzipping... emulator/lib64/qt/lib[========                               ] 21% Unzipping... emulator/lib64/qt/tra[========                               ] 21% Unzipping... emulator/lib64/qt/plu[========                               ] 21% Unzipping... emulator/lib64/qt/res[========                               ] 21% Unzipping... emulator/lib64/qt/lib[========                               ] 22% Unzipping... emulator/lib64/qt/lib[=========                              ] 23% Unzipping... emulator/lib64/qt/lib[=========                              ] 23% Unzipping... emulator/lib64/qt/tra[=========                              ] 24% Unzipping... emulator/lib64/qt/tra[=========                              ] 24% Unzipping... emulator/lib64/qt/plu[=========                              ] 24% Unzipping... emulator/lib64/gles_l[=========                              ] 24% Unzipping... emulator/lib64/vulkan[=========                              ] 25% Unzipping... emulator/lib64/vulkan[=========                              ] 25% Unzipping... emulator/lib64/gles_s[=========                              ] 25% Unzipping... emulator/lib64/gles_a[===============                        ] 40% Unzipping... emulator/lib64/gles_a[===============                        ] 40% Installing Google APIs Intel x86_6[===============                        ] 40% Downloading x86_64-30_r16.zip... e[================                       ] 40% Downloading x86_64-30_r16.zip... e[================                       ] 41% Downloading x86_64-30_r16.zip... e[================                       ] 42% Downloading x86_64-30_r16.zip... e[=================                      ] 43% Downloading x86_64-30_r16.zip... e[=================                      ] 44% Downloading x86_64-30_r16.zip... e[=================                      ] 45% Downloading x86_64-30_r16.zip... e[==================                     ] 45% Downloading x86_64-30_r16.zip... e[==================                     ] 46% Downloading x86_64-30_r16.zip... e[==================                     ] 47% Downloading x86_64-30_r16.zip... e[==================                     ] 48% Downloading x86_64-30_r16.zip... e[==================                     ] 48% Unzipping... emulator/lib64/gles_a[==================                     ] 48% Unzipping... x86_64/NOTICE.txt    [===================                    ] 48% Unzipping... x86_64/NOTICE.txt    [===================                    ] 48% Unzipping... x86_64/VerifiedBootPa[===================                    ] 48% Unzipping... x86_64/advancedFeatur[===================                    ] 48% Unzipping... x86_64/build.prop    [===================                    ] 48% Unzipping... x86_64/encryptionkey.[===================                    ] 48% Unzipping... x86_64/kernel-ranchu [===================                    ] 48% Unzipping... x86_64/ramdisk.img   [===================                    ] 48% Unzipping... x86_64/source.propert[===================                    ] 48% Unzipping... x86_64/system.img    [===================                    ] 49% Unzipping... x86_64/system.img    [===================                    ] 50% Unzipping... x86_64/system.img    [====================                   ] 50% Unzipping... x86_64/system.img    [====================                   ] 51% Unzipping... x86_64/system.img    [====================                   ] 52% Unzipping... x86_64/system.img    [=====================                  ] 53% Unzipping... x86_64/system.img    [=====================                  ] 54% Unzipping... x86_64/system.img    [=====================                  ] 55% Unzipping... x86_64/system.img    [=====================                  ] 55% Unzipping... x86_64/userdata.img  [=====================                  ] 55% Unzipping... x86_64/vendor.img    [=====================                  ] 55% Unzipping... x86_64/data/local.pro[=====================                  ] 55% Unzipping... x86_64/data/misc/apns[=====================                  ] 55% Unzipping... x86_64/data/misc/emul[=====================                  ] 55% Unzipping... x86_64/data/misc/gcec[=====================                  ] 55% Unzipping... x86_64/data/misc/wifi[=====================                  ] 55% Unzipping... x86_64/data/system/di[===========================            ] 70% Unzipping... x86_64/data/system/di[===========================            ] 70% Installing Android SDK Platform-To[===========================            ] 70% Downloading platform-tools_r37.0.3[============================           ] 70% Downloading platform-tools_r37.0.3[============================           ] 71% Downloading platform-tools_r37.0.3[============================           ] 72% Downloading platform-tools_r37.0.3[=============================          ] 73% Downloading platform-tools_r37.0.3[=============================          ] 74% Downloading platform-tools_r37.0.3[=============================          ] 75% Downloading platform-tools_r37.0.3[==============================         ] 75% Downloading platform-tools_r37.0.3[==============================         ] 76% Downloading platform-tools_r37.0.3[==============================         ] 77% Downloading platform-tools_r37.0.3[==============================         ] 77% Unzipping... x86_64/data/system/di[==============================         ] 77% Unzipping... platform-tools/NOTICE[===============================        ] 78% Unzipping... platform-tools/NOTICE[===============================        ] 78% Unzipping... platform-tools/adb   [===============================        ] 79% Unzipping... platform-tools/adb   [===============================        ] 80% Unzipping... platform-tools/adb   [================================       ] 80% Unzipping... platform-tools/adb   [================================       ] 81% Unzipping... platform-tools/adb   [================================       ] 81% Unzipping... platform-tools/etc1to[================================       ] 82% Unzipping... platform-tools/etc1to[================================       ] 82% Unzipping... platform-tools/fastbo[=================================      ] 83% Unzipping... platform-tools/fastbo[=================================      ] 83% Unzipping... platform-tools/hprof-[=================================      ] 83% Unzipping... platform-tools/lib64/[=================================      ] 83% Unzipping... platform-tools/make_f[=================================      ] 83% Unzipping... platform-tools/mke2fs[=================================      ] 84% Unzipping... platform-tools/mke2fs[=================================      ] 84% Unzipping... platform-tools/source[=================================      ] 84% Unzipping... platform-tools/sqlite[=================================      ] 85% Unzipping... platform-tools/sqlite[=======================================] 100% Unzipping... platform-tools/sqlit
 
-+ echo no
-+ /home/runner/android-sdk/cmdline-tools/latest/bin/avdmanager create avd -n solar -k 'system-images;android-30;google_apis;x86_64' -d pixel --force
-Loading local repository...                                                     [=========                              ] 25% Loading local repository...       [=========                              ] 25% Fetch remote repository...        [=======================================] 100% Fetch remote repository...       
-Auto-selecting single ABI x86_64
 + export PATH=/home/runner/android-sdk/platform-tools:/home/runner/android-sdk/emulator:/snap/bin:/home/runner/.local/bin:/opt/pipx_bin:/home/runner/.cargo/bin:/home/runner/.config/composer/vendor/bin:/usr/local/.ghcup/bin:/home/runner/.dotnet/tools:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin
 + PATH=/home/runner/android-sdk/platform-tools:/home/runner/android-sdk/emulator:/snap/bin:/home/runner/.local/bin:/opt/pipx_bin:/home/runner/.cargo/bin:/home/runner/.config/composer/vendor/bin:/usr/local/.ghcup/bin:/home/runner/.dotnet/tools:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin
++ mkdir -p /home/runner/.android/avd/solar.avd
++ cat
++ cat
++ sed -i 's/^          //' /home/runner/.android/avd/solar.ini /home/runner/.android/avd/solar.avd/config.ini
++ emulator -list-avds
+solar
++ ls -la /home/runner/.android/avd/
+total 16
+drwxr-xr-x 3 runner runner 4096 Dec 15 21:18 .
+drwxr-xr-x 3 runner runner 4096 Dec 15 21:18 ..
+drwxr-xr-x 2 runner runner 4096 Dec 15 21:18 solar.avd
+-rw-r--r-- 1 runner runner  105 Dec 15 21:18 solar.ini
 + sudo apt-get update -qq
 + sudo apt-get install -y -qq libgl1 libnss3 libxcomposite1 libxdamage1 libxrandr2 libgbm1 libglib2.0-0 libasound2t64 libpulse0
 + sudo apt-get install -y -qq libasound2 libgl1-mesa-glx
@@ -29,26 +37,26 @@ accel:
 KVM (version 12) is installed and usable.
 accel
 + ls -l /dev/kvm
-crw-rw-rw- 1 root kvm 10, 232 Dec 15 19:34 /dev/kvm
-+ echo 'emulator pid 2836'
-emulator pid 2836
+crw-rw-rw- 1 root kvm 10, 232 Dec 15 21:16 /dev/kvm
++ echo 'emulator pid 3474'
+emulator pid 3474
 + timeout 420 adb wait-for-device
 + emulator -avd solar -no-window -no-snapshot -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none -camera-front none -memory 3072 -no-metrics -partition-size 4096 -verbose
 * daemon not running; starting now at tcp:5037
 * daemon started successfully
-+ echo 'wait-for-device rc=124'
-wait-for-device rc=124
++ echo 'wait-for-device rc=0'
+wait-for-device rc=0
 ++ adb shell getprop ro.product.cpu.abi
-+ echo 'abi: '
-abi: 
++ echo 'abi: x86_64'
+abi: x86_64
 ++ adb shell getprop ro.dalvik.vm.native.bridge
-+ echo 'native bridge: '
-native bridge: 
++ echo 'native bridge: libndk_translation.so'
+native bridge: libndk_translation.so
 + boot=
 ++ seq 1 54
 + for i in $(seq 1 54)
-++ adb shell getprop sys.boot_completed
 ++ tr -d '\r'
+++ adb shell getprop sys.boot_completed
 + boot=
 + '[' '' = 1 ']'
 + sleep 10
@@ -61,329 +69,479 @@ native bridge:
 + for i in $(seq 1 54)
 ++ adb shell getprop sys.boot_completed
 ++ tr -d '\r'
-+ boot=
-+ '[' '' = 1 ']'
-+ sleep 10
-+ for i in $(seq 1 54)
-++ adb shell getprop sys.boot_completed
-++ tr -d '\r'
-+ boot=
-+ '[' '' = 1 ']'
-+ sleep 10
-+ for i in $(seq 1 54)
-++ adb shell getprop sys.boot_completed
-++ tr -d '\r'
-+ boot=
-+ '[' '' = 1 ']'
-+ sleep 10
-+ for i in $(seq 1 54)
-++ adb shell getprop sys.boot_completed
-++ tr -d '\r'
-+ boot=
-+ '[' '' = 1 ']'
-+ sleep 10
-+ for i in $(seq 1 54)
-++ adb shell getprop sys.boot_completed
-++ tr -d '\r'
-+ boot=
-+ '[' '' = 1 ']'
-+ sleep 10
-+ for i in $(seq 1 54)
-++ adb shell getprop sys.boot_completed
-++ tr -d '\r'
-+ boot=
-+ '[' '' = 1 ']'
-+ sleep 10
-+ for i in $(seq 1 54)
-++ adb shell getprop sys.boot_completed
-++ tr -d '\r'
-+ boot=
-+ '[' '' = 1 ']'
-+ sleep 10
-+ for i in $(seq 1 54)
-++ adb shell getprop sys.boot_completed
-++ tr -d '\r'
-+ boot=
-+ '[' '' = 1 ']'
-+ sleep 10
-+ for i in $(seq 1 54)
-++ adb shell getprop sys.boot_completed
-++ tr -d '\r'
-+ boot=
-+ '[' '' = 1 ']'
-+ sleep 10
-+ for i in $(seq 1 54)
-++ adb shell getprop sys.boot_completed
-++ tr -d '\r'
-+ boot=
-+ '[' '' = 1 ']'
-+ sleep 10
-+ for i in $(seq 1 54)
-++ adb shell getprop sys.boot_completed
-++ tr -d '\r'
-+ boot=
-+ '[' '' = 1 ']'
-+ sleep 10
-+ for i in $(seq 1 54)
-++ adb shell getprop sys.boot_completed
-++ tr -d '\r'
-+ boot=
-+ '[' '' = 1 ']'
-+ sleep 10
-+ for i in $(seq 1 54)
-++ adb shell getprop sys.boot_completed
-++ tr -d '\r'
-+ boot=
-+ '[' '' = 1 ']'
-+ sleep 10
-+ for i in $(seq 1 54)
-++ adb shell getprop sys.boot_completed
-++ tr -d '\r'
-+ boot=
-+ '[' '' = 1 ']'
-+ sleep 10
-+ for i in $(seq 1 54)
-++ adb shell getprop sys.boot_completed
-++ tr -d '\r'
-+ boot=
-+ '[' '' = 1 ']'
-+ sleep 10
-+ for i in $(seq 1 54)
-++ adb shell getprop sys.boot_completed
-++ tr -d '\r'
-+ boot=
-+ '[' '' = 1 ']'
-+ sleep 10
-+ for i in $(seq 1 54)
-++ adb shell getprop sys.boot_completed
-++ tr -d '\r'
-+ boot=
-+ '[' '' = 1 ']'
-+ sleep 10
-+ for i in $(seq 1 54)
-++ adb shell getprop sys.boot_completed
-++ tr -d '\r'
-+ boot=
-+ '[' '' = 1 ']'
-+ sleep 10
-+ for i in $(seq 1 54)
-++ adb shell getprop sys.boot_completed
-++ tr -d '\r'
-+ boot=
-+ '[' '' = 1 ']'
-+ sleep 10
-+ for i in $(seq 1 54)
-++ adb shell getprop sys.boot_completed
-++ tr -d '\r'
-+ boot=
-+ '[' '' = 1 ']'
-+ sleep 10
-+ for i in $(seq 1 54)
-++ adb shell getprop sys.boot_completed
-++ tr -d '\r'
-+ boot=
-+ '[' '' = 1 ']'
-+ sleep 10
-+ for i in $(seq 1 54)
-++ adb shell getprop sys.boot_completed
-++ tr -d '\r'
-+ boot=
-+ '[' '' = 1 ']'
-+ sleep 10
-+ for i in $(seq 1 54)
-++ adb shell getprop sys.boot_completed
-++ tr -d '\r'
-+ boot=
-+ '[' '' = 1 ']'
-+ sleep 10
-+ for i in $(seq 1 54)
-++ adb shell getprop sys.boot_completed
-++ tr -d '\r'
-+ boot=
-+ '[' '' = 1 ']'
-+ sleep 10
-+ for i in $(seq 1 54)
-++ adb shell getprop sys.boot_completed
-++ tr -d '\r'
-+ boot=
-+ '[' '' = 1 ']'
-+ sleep 10
-+ for i in $(seq 1 54)
-++ adb shell getprop sys.boot_completed
-++ tr -d '\r'
-+ boot=
-+ '[' '' = 1 ']'
-+ sleep 10
-+ for i in $(seq 1 54)
-++ adb shell getprop sys.boot_completed
-++ tr -d '\r'
-+ boot=
-+ '[' '' = 1 ']'
-+ sleep 10
-+ for i in $(seq 1 54)
-++ adb shell getprop sys.boot_completed
-++ tr -d '\r'
-+ boot=
-+ '[' '' = 1 ']'
-+ sleep 10
-+ for i in $(seq 1 54)
-++ adb shell getprop sys.boot_completed
-++ tr -d '\r'
-+ boot=
-+ '[' '' = 1 ']'
-+ sleep 10
-+ for i in $(seq 1 54)
-++ adb shell getprop sys.boot_completed
-++ tr -d '\r'
-+ boot=
-+ '[' '' = 1 ']'
-+ sleep 10
-+ for i in $(seq 1 54)
-++ adb shell getprop sys.boot_completed
-++ tr -d '\r'
-+ boot=
-+ '[' '' = 1 ']'
-+ sleep 10
-+ for i in $(seq 1 54)
-++ adb shell getprop sys.boot_completed
-++ tr -d '\r'
-+ boot=
-+ '[' '' = 1 ']'
-+ sleep 10
-+ for i in $(seq 1 54)
-++ adb shell getprop sys.boot_completed
-++ tr -d '\r'
-+ boot=
-+ '[' '' = 1 ']'
-+ sleep 10
-+ for i in $(seq 1 54)
-++ adb shell getprop sys.boot_completed
-++ tr -d '\r'
-+ boot=
-+ '[' '' = 1 ']'
-+ sleep 10
-+ for i in $(seq 1 54)
-++ adb shell getprop sys.boot_completed
-++ tr -d '\r'
-+ boot=
-+ '[' '' = 1 ']'
-+ sleep 10
-+ for i in $(seq 1 54)
-++ adb shell getprop sys.boot_completed
-++ tr -d '\r'
-+ boot=
-+ '[' '' = 1 ']'
-+ sleep 10
-+ for i in $(seq 1 54)
-++ adb shell getprop sys.boot_completed
-++ tr -d '\r'
-+ boot=
-+ '[' '' = 1 ']'
-+ sleep 10
-+ for i in $(seq 1 54)
-++ adb shell getprop sys.boot_completed
-++ tr -d '\r'
-+ boot=
-+ '[' '' = 1 ']'
-+ sleep 10
-+ for i in $(seq 1 54)
-++ adb shell getprop sys.boot_completed
-++ tr -d '\r'
-+ boot=
-+ '[' '' = 1 ']'
-+ sleep 10
-+ for i in $(seq 1 54)
-++ adb shell getprop sys.boot_completed
-++ tr -d '\r'
-+ boot=
-+ '[' '' = 1 ']'
-+ sleep 10
-+ for i in $(seq 1 54)
-++ adb shell getprop sys.boot_completed
-++ tr -d '\r'
-+ boot=
-+ '[' '' = 1 ']'
-+ sleep 10
-+ for i in $(seq 1 54)
-++ adb shell getprop sys.boot_completed
-++ tr -d '\r'
-+ boot=
-+ '[' '' = 1 ']'
-+ sleep 10
-+ for i in $(seq 1 54)
-++ adb shell getprop sys.boot_completed
-++ tr -d '\r'
-+ boot=
-+ '[' '' = 1 ']'
-+ sleep 10
-+ for i in $(seq 1 54)
-++ adb shell getprop sys.boot_completed
-++ tr -d '\r'
-+ boot=
-+ '[' '' = 1 ']'
-+ sleep 10
-+ for i in $(seq 1 54)
-++ adb shell getprop sys.boot_completed
-++ tr -d '\r'
-+ boot=
-+ '[' '' = 1 ']'
-+ sleep 10
-+ for i in $(seq 1 54)
-++ adb shell getprop sys.boot_completed
-++ tr -d '\r'
-+ boot=
-+ '[' '' = 1 ']'
-+ sleep 10
-+ for i in $(seq 1 54)
-++ adb shell getprop sys.boot_completed
-++ tr -d '\r'
-+ boot=
-+ '[' '' = 1 ']'
-+ sleep 10
-+ for i in $(seq 1 54)
-++ adb shell getprop sys.boot_completed
-++ tr -d '\r'
-+ boot=
-+ '[' '' = 1 ']'
-+ sleep 10
-+ for i in $(seq 1 54)
-++ adb shell getprop sys.boot_completed
-++ tr -d '\r'
-+ boot=
-+ '[' '' = 1 ']'
-+ sleep 10
-+ for i in $(seq 1 54)
-++ adb shell getprop sys.boot_completed
-++ tr -d '\r'
-+ boot=
-+ '[' '' = 1 ']'
-+ sleep 10
-+ for i in $(seq 1 54)
-++ adb shell getprop sys.boot_completed
-++ tr -d '\r'
-+ boot=
-+ '[' '' = 1 ']'
-+ sleep 10
-+ for i in $(seq 1 54)
-++ adb shell getprop sys.boot_completed
-++ tr -d '\r'
-+ boot=
-+ '[' '' = 1 ']'
-+ sleep 10
-+ echo boot_completed=
-boot_completed=
++ boot=1
++ '[' 1 = 1 ']'
++ break
++ echo boot_completed=1
+boot_completed=1
 + tail -30 /tmp/emulator.log
-INFO         | Android emulator version 37.3.10.0 (build_id 16970787) (CL:N/A)
-INFO         | Graphics backend: gfxstream
-INFO         | Found AVD name 'solar'
-INFO         | path_getRootIniPath(solar) returned NULL
-ERROR        | Unknown AVD name [solar], use -list-avds to see valid list.
-ERROR        | HOME is defined but there is no file solar.ini in $HOME/.android/avd
-ERROR        | (Note: Directories are searched in the order $ANDROID_AVD_HOME, $ANDROID_SDK_HOME/avd and $HOME/.android/avd)
+VERBOSE | Created RenderThread. Active RenderThreads: 17
+DEBUG   | Started new RenderThread (total 17) @0x60fc3a6d3e00
+DEBUG   | ColorBuffer 70, 1x1, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 16, type: 0, props: 15 / 1]
+VERBOSE | Created RenderThread. Active RenderThreads: 18
+DEBUG   | Started new RenderThread (total 18) @0x60fc39848f00
+DEBUG   | ColorBuffer 71, 38x38, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 5776, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 73, 76x82, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 24928, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 74, 76x82, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 24928, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 75, 76x82, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 24928, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 76, 76x82, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 24928, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 77, 76x82, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 24928, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 78, 76x82, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 24928, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 79, 38x38, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 5776, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 80, 42x42, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 7056, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 82, 42x42, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 7056, type: 0, props: 15 / 1]
+VERBOSE | Created RenderThread. Active RenderThreads: 19
+DEBUG   | Started new RenderThread (total 19) @0x60fc51ac6f00
+DEBUG   | ColorBuffer 83, 138x138, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 76176, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 85, 138x138, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 76176, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 86, 138x138, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 76176, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 88, 138x138, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 76176, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 91, 1x1, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 16, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 92, 1080x1920, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 8294400, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 94, 1080x1920, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 8294400, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 95, 1080x1920, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 8294400, type: 0, props: 15 / 1]
+VERBOSE | Created RenderThread. Active RenderThreads: 20
+DEBUG   | Started new RenderThread (total 20) @0x60fc3a6d2d20
+DEBUG   | ColorBuffer 98, 1x1, VK_FORMAT_R5G6B5_UNORM_PACK16, Memory [size: 16, type: 0, props: 15 / 1]
+VERBOSE | Created RenderThread. Active RenderThreads: 21
+DEBUG   | Started new RenderThread (total 21) @0x60fc51ac6960
 + adb shell getprop ro.build.version.release
+11
 + set +x
 === install all splits (arm64 libs ride the ARM translation if present)
-adb: no devices/emulators found
-adb: no devices/emulators found
-adb: no devices/emulators found
-- waiting for device -
+Success
+package:com.solarvpn.client.android
+  bash arg: -p
+  bash arg: com.solarvpn.client.android
+  bash arg: -c
+  bash arg: android.intent.category.LAUNCHER
+  bash arg: 1
+args: [-p, com.solarvpn.client.android, -c, android.intent.category.LAUNCHER, 1]
+ arg: "-p"
+ arg: "com.solarvpn.client.android"
+ arg: "-c"
+ arg: "android.intent.category.LAUNCHER"
+ arg: "1"
+data="com.solarvpn.client.android"
+data="android.intent.category.LAUNCHER"
+Events injected: 1
+## Network stats: elapsed time=53ms (0ms mobile, 0ms wifi, 53ms not connected)
+=== screen 1
+[268,313][813,384]       TextView         clickable=false text='We respect your privacy' desc=''
+[84,437][996,616]        TextView         clickable=false text='This is the cornerstone of SolarVPN, thus we want to be crystal clear about the information you consent to share with us. This information is required to provide you with the best user experience possible:' desc=''
+[84,669][107,719]        TextView         clickable=false text='1.' desc=''
+[133,669][996,805]       TextView         clickable=false text='Your email address is required for signing in, retrieving a forgotten password, and sending information on important service updates.' desc=''
+[84,858][114,908]        TextView         clickable=false text='2.' desc=''
+[140,858][996,994]       TextView         clickable=false text='Anonymous application usage data (including the version of your device and its operating system) is collected to improve and troubleshoot our app.' desc=''
+[97,1047][996,1183]      TextView         clickable=false text="That's all. We strictly don't monitor, record, or log your online activities or personal data. What you do online stays only between you and your device." desc=''
+[97,1236][996,1329]      TextView         clickable=false text='By clicking  Agree & Continue , you confirm your agreement with our Terms of Services and Privacy Policy' desc=''
+[84,1371][346,1443]      TextView         clickable=true  text='Terms of Service' desc=''
+[372,1382][433,1432]     TextView         clickable=false text='and' desc=''
+[459,1371][678,1443]     TextView         clickable=true  text='Privacy Policy' desc=''
+[84,1631][996,1762]      Button           clickable=true  text='Agree & Continue' desc=''
+-- 12 labelled nodes
+=== dismiss policy/dialogs
+tapping (546, 1282) for 'By clicking  Agree & Continue , you confirm your agreement with our Terms of Services and Privacy Policy'''
+=== screen 2
+[268,313][813,384]       TextView         clickable=false text='We respect your privacy' desc=''
+[84,437][996,616]        TextView         clickable=false text='This is the cornerstone of SolarVPN, thus we want to be crystal clear about the information you consent to share with us. This information is required to provide you with the best user experience possible:' desc=''
+[84,669][107,719]        TextView         clickable=false text='1.' desc=''
+[133,669][996,805]       TextView         clickable=false text='Your email address is required for signing in, retrieving a forgotten password, and sending information on important service updates.' desc=''
+[84,858][114,908]        TextView         clickable=false text='2.' desc=''
+[140,858][996,994]       TextView         clickable=false text='Anonymous application usage data (including the version of your device and its operating system) is collected to improve and troubleshoot our app.' desc=''
+[97,1047][996,1183]      TextView         clickable=false text="That's all. We strictly don't monitor, record, or log your online activities or personal data. What you do online stays only between you and your device." desc=''
+[97,1236][996,1329]      TextView         clickable=false text='By clicking  Agree & Continue , you confirm your agreement with our Terms of Services and Privacy Policy' desc=''
+[84,1371][346,1443]      TextView         clickable=true  text='Terms of Service' desc=''
+[372,1382][433,1432]     TextView         clickable=false text='and' desc=''
+[459,1371][678,1443]     TextView         clickable=true  text='Privacy Policy' desc=''
+[84,1631][996,1762]      Button           clickable=true  text='Agree & Continue' desc=''
+-- 12 labelled nodes
+=== give the app time to fetch the server list
+=== screen 3
+[268,313][813,384]       TextView         clickable=false text='We respect your privacy' desc=''
+[84,437][996,616]        TextView         clickable=false text='This is the cornerstone of SolarVPN, thus we want to be crystal clear about the information you consent to share with us. This information is required to provide you with the best user experience possible:' desc=''
+[84,669][107,719]        TextView         clickable=false text='1.' desc=''
+[133,669][996,805]       TextView         clickable=false text='Your email address is required for signing in, retrieving a forgotten password, and sending information on important service updates.' desc=''
+[84,858][114,908]        TextView         clickable=false text='2.' desc=''
+[140,858][996,994]       TextView         clickable=false text='Anonymous application usage data (including the version of your device and its operating system) is collected to improve and troubleshoot our app.' desc=''
+[97,1047][996,1183]      TextView         clickable=false text="That's all. We strictly don't monitor, record, or log your online activities or personal data. What you do online stays only between you and your device." desc=''
+[97,1236][996,1329]      TextView         clickable=false text='By clicking  Agree & Continue , you confirm your agreement with our Terms of Services and Privacy Policy' desc=''
+[84,1371][346,1443]      TextView         clickable=true  text='Terms of Service' desc=''
+[372,1382][433,1432]     TextView         clickable=false text='and' desc=''
+[459,1371][678,1443]     TextView         clickable=true  text='Privacy Policy' desc=''
+[84,1631][996,1762]      Button           clickable=true  text='Agree & Continue' desc=''
+-- 12 labelled nodes
+=== logcat
+12-15 21:19:58.642  3221  3616 E ailw    : java.lang.NullPointerException: Attempt to read from field 'java.lang.String aagb.b' on a null object reference
+12-15 21:19:58.643  3221  3616 E ailw    : RuntimeException while executing runnable aioi{aauk@b51bbe9} with executor MoreExecutors.directExecutor()
+12-15 21:19:58.643  3221  3616 E ailw    : java.lang.NullPointerException: Attempt to read from field 'java.lang.String aagb.b' on a null object reference
+12-15 21:19:58.643  3221  3616 E ailw    : RuntimeException while executing runnable aioi{aauk@ede530f} with executor MoreExecutors.directExecutor()
+12-15 21:19:58.643  3221  3616 E ailw    : java.lang.NullPointerException: Attempt to read from field 'java.lang.String aagb.b' on a null object reference
+12-15 21:19:58.888  5581  5581 I dex2oat32: setting boot class path to /apex/com.android.art/javalib/core-oj.jar:/apex/com.android.art/javalib/core-libart.jar:/apex/com.android.art/javalib/core-icu4j.jar:/apex/com.android.art/javalib/okhttp.jar:/apex/com.android.art/javalib/bouncycastle.jar:/apex/com.android.art/javalib/apache-xml.jar:/system/framework/framework.jar:/system/framework/ext.jar:/system/framework/telephony-common.jar:/system/framework/voip-common.jar:/system/framework/ims-common.jar:/system/framework/framework-atb-backward-compatibility.jar
+12-15 21:20:01.973  4533  4974 W YouTube : abwi: java.util.concurrent.ExecutionException: aacl: Precondition check failed.
+12-15 21:20:01.973  4533  4974 W YouTube : Caused by: java.util.concurrent.ExecutionException: aacl: Precondition check failed.
+12-15 21:20:13.260  5616  5661 E AwarenessRouterSyncMgr: Exception while syncing fences
+12-15 21:20:13.260  5616  5661 E AwarenessRouterSyncMgr: java.util.concurrent.ExecutionException: java.lang.IllegalStateException: Account associated with identity was null
+12-15 21:20:13.260  5616  5661 E AwarenessRouterSyncMgr: Caused by: java.lang.IllegalStateException: Account associated with identity was null
+12-15 21:20:16.860  5616  5733 W YouTubeMusic: rff: java.util.concurrent.ExecutionException: qjl: Precondition check failed.
+12-15 21:20:16.860  5616  5733 W YouTubeMusic: Caused by: java.util.concurrent.ExecutionException: qjl: Precondition check failed.
+12-15 21:20:18.549  5616  5650 W ConnectionTracker: Exception thrown while unbinding
+12-15 21:20:18.549  5616  5650 W ConnectionTracker: java.lang.IllegalArgumentException: Service not registered: lbw@c79cd05
+12-15 21:20:18.872  5616  5733 W YouTubeMusic: rff: java.util.concurrent.ExecutionException: qjl: Precondition check failed.
+12-15 21:20:18.872  5616  5733 W YouTubeMusic: Caused by: java.util.concurrent.ExecutionException: qjl: Precondition check failed.
+12-15 21:20:21.729  1375  5443 W ChimeraConfigurator: Error syncing flags: qiy: COMMIT_TIMEOUT
+12-15 21:20:22.704  5616  5733 W YouTubeMusic: rff: java.util.concurrent.ExecutionException: qjl: Precondition check failed.
+12-15 21:20:22.704  5616  5733 W YouTubeMusic: Caused by: java.util.concurrent.ExecutionException: qjl: Precondition check failed.
+12-15 21:20:29.842  1920  2428 E com.google.common.v.a.d: RuntimeException while executing runnable bq{com.google.android.libraries.mdi.download.i.ax@f124419} with executor MoreExecutors.directExecutor()
+12-15 21:20:29.842  1920  2428 E com.google.common.v.a.d: java.lang.NullPointerException: Attempt to read from field 'java.lang.String com.google.android.libraries.mdi.download.s.b' on a null object reference
+12-15 21:20:29.842  1920  2430 E com.google.common.v.a.d: RuntimeException while executing runnable bq{com.google.android.libraries.mdi.download.i.ax@9230ebf} with executor MoreExecutors.directExecutor()
+12-15 21:20:29.842  1920  2430 E com.google.common.v.a.d: java.lang.NullPointerException: Attempt to read from field 'java.lang.String com.google.android.libraries.mdi.download.s.b' on a null object reference
+12-15 21:20:29.843  1920  5770 E com.google.common.v.a.d: RuntimeException while executing runnable bq{com.google.android.libraries.mdi.download.i.ax@cfa08d5} with executor MoreExecutors.directExecutor()
+12-15 21:20:29.843  1920  5770 E com.google.common.v.a.d: java.lang.NullPointerException: Attempt to read from field 'java.lang.String com.google.android.libraries.mdi.download.s.b' on a null object reference
+12-15 21:20:29.843  1920  5770 E com.google.common.v.a.d: RuntimeException while executing runnable bq{com.google.android.libraries.mdi.download.i.ax@83d7db} with executor MoreExecutors.directExecutor()
+12-15 21:20:29.843  1920  5770 E com.google.common.v.a.d: java.lang.NullPointerException: Attempt to read from field 'java.lang.String com.google.android.libraries.mdi.download.s.b' on a null object reference
+12-15 21:20:29.843  1920  2428 E com.google.common.v.a.d: RuntimeException while executing runnable bq{com.google.android.libraries.mdi.download.i.ax@85f5d51} with executor MoreExecutors.directExecutor()
+12-15 21:20:29.843  1920  2428 E com.google.common.v.a.d: java.lang.NullPointerException: Attempt to read from field 'java.lang.String com.google.android.libraries.mdi.download.s.b' on a null object reference
+12-15 21:20:29.845  1920  2428 E com.google.common.v.a.d: RuntimeException while executing runnable bq{com.google.android.libraries.mdi.download.i.ax@b859e24} with executor MoreExecutors.directExecutor()
+12-15 21:20:29.845  1920  2428 E com.google.common.v.a.d: java.lang.NullPointerException: Attempt to read from field 'java.lang.String com.google.android.libraries.mdi.download.s.b' on a null object reference
+12-15 21:20:29.845  1920  2430 E com.google.common.v.a.d: RuntimeException while executing runnable bq{com.google.android.libraries.mdi.download.i.ax@9939b42} with executor MoreExecutors.directExecutor()
+12-15 21:20:29.845  1920  2430 E com.google.common.v.a.d: java.lang.NullPointerException: Attempt to read from field 'java.lang.String com.google.android.libraries.mdi.download.s.b' on a null object reference
+12-15 21:20:29.845  1920  2430 E com.google.common.v.a.d: RuntimeException while executing runnable bq{com.google.android.libraries.mdi.download.i.ax@19f6589} with executor MoreExecutors.directExecutor()
+12-15 21:20:29.845  1920  2430 E com.google.common.v.a.d: java.lang.NullPointerException: Attempt to read from field 'java.lang.String com.google.android.libraries.mdi.download.s.b' on a null object reference
+12-15 21:20:29.846  1920  5770 E com.google.common.v.a.d: RuntimeException while executing runnable bq{com.google.android.libraries.mdi.download.i.ax@40325af} with executor MoreExecutors.directExecutor()
+12-15 21:20:29.846  1920  5770 E com.google.common.v.a.d: java.lang.NullPointerException: Attempt to read from field 'java.lang.String com.google.android.libraries.mdi.download.s.b' on a null object reference
+12-15 21:20:29.847  1920  2428 E com.google.common.v.a.d: RuntimeException while executing runnable bq{com.google.android.libraries.mdi.download.i.ax@48fd145} with executor MoreExecutors.directExecutor()
+12-15 21:20:29.847  1920  2428 E com.google.common.v.a.d: java.lang.NullPointerException: Attempt to read from field 'java.lang.String com.google.android.libraries.mdi.download.s.b' on a null object reference
+12-15 21:20:29.848  1920  5770 E com.google.common.v.a.d: RuntimeException while executing runnable bq{com.google.android.libraries.mdi.download.i.ax@d12c9a8} with executor MoreExecutors.directExecutor()
+12-15 21:20:29.848  1920  5770 E com.google.common.v.a.d: java.lang.NullPointerException: Attempt to read from field 'java.lang.String com.google.android.libraries.mdi.download.s.b' on a null object reference
+12-15 21:20:29.848  1920  2430 E com.google.common.v.a.d: RuntimeException while executing runnable bq{com.google.android.libraries.mdi.download.i.ax@a2fdc66} with executor MoreExecutors.directExecutor()
+12-15 21:20:29.848  1920  2430 E com.google.common.v.a.d: java.lang.NullPointerException: Attempt to read from field 'java.lang.String com.google.android.libraries.mdi.download.s.b' on a null object reference
+12-15 21:20:30.087  1920  5772 E com.google.common.v.a.d: RuntimeException while executing runnable bq{com.google.android.libraries.mdi.download.i.ax@6393064} with executor MoreExecutors.directExecutor()
+12-15 21:20:30.087  1920  5772 E com.google.common.v.a.d: java.lang.NullPointerException: Attempt to read from field 'java.lang.String com.google.android.libraries.mdi.download.s.b' on a null object reference
+12-15 21:20:30.087  1920  5772 E com.google.common.v.a.d: RuntimeException while executing runnable bq{com.google.android.libraries.mdi.download.i.ax@fb51782} with executor MoreExecutors.directExecutor()
+12-15 21:20:30.087  1920  5772 E com.google.common.v.a.d: java.lang.NullPointerException: Attempt to read from field 'java.lang.String com.google.android.libraries.mdi.download.s.b' on a null object reference
+12-15 21:20:30.087  1920  5772 E com.google.common.v.a.d: RuntimeException while executing runnable bq{com.google.android.libraries.mdi.download.i.ax@98aeed0} with executor MoreExecutors.directExecutor()
+12-15 21:20:30.087  1920  5772 E com.google.common.v.a.d: java.lang.NullPointerException: Attempt to read from field 'java.lang.String com.google.android.libraries.mdi.download.s.b' on a null object reference
+12-15 21:20:30.088  1920  5772 E com.google.common.v.a.d: RuntimeException while executing runnable bq{com.google.android.libraries.mdi.download.i.ax@12129ce} with executor MoreExecutors.directExecutor()
+12-15 21:20:30.088  1920  5772 E com.google.common.v.a.d: java.lang.NullPointerException: Attempt to read from field 'java.lang.String com.google.android.libraries.mdi.download.s.b' on a null object reference
+12-15 21:20:30.091  1920  5772 E com.google.common.v.a.d: RuntimeException while executing runnable bq{com.google.android.libraries.mdi.download.i.ax@df827fc} with executor MoreExecutors.directExecutor()
+12-15 21:20:30.091  1920  5772 E com.google.common.v.a.d: java.lang.NullPointerException: Attempt to read from field 'java.lang.String com.google.android.libraries.mdi.download.s.b' on a null object reference
+12-15 21:20:30.091  1920  5772 E com.google.common.v.a.d: RuntimeException while executing runnable bq{com.google.android.libraries.mdi.download.i.ax@c2a14da} with executor MoreExecutors.directExecutor()
+12-15 21:20:30.091  1920  5772 E com.google.common.v.a.d: java.lang.NullPointerException: Attempt to read from field 'java.lang.String com.google.android.libraries.mdi.download.s.b' on a null object reference
+12-15 21:20:30.092  1920  5772 E com.google.common.v.a.d: RuntimeException while executing runnable bq{com.google.android.libraries.mdi.download.i.ax@79dc7e8} with executor MoreExecutors.directExecutor()
+12-15 21:20:30.092  1920  5772 E com.google.common.v.a.d: java.lang.NullPointerException: Attempt to read from field 'java.lang.String com.google.android.libraries.mdi.download.s.b' on a null object reference
+12-15 21:20:30.092  1920  5772 E com.google.common.v.a.d: RuntimeException while executing runnable bq{com.google.android.libraries.mdi.download.i.ax@ea4a4a6} with executor MoreExecutors.directExecutor()
+12-15 21:20:30.092  1920  5772 E com.google.common.v.a.d: java.lang.NullPointerException: Attempt to read from field 'java.lang.String com.google.android.libraries.mdi.download.s.b' on a null object reference
+12-15 21:20:30.769  5616  5733 W YouTubeMusic: rff: java.util.concurrent.ExecutionException: qjl: Precondition check failed.
+12-15 21:20:30.769  5616  5733 W YouTubeMusic: Caused by: java.util.concurrent.ExecutionException: qjl: Precondition check failed.
+12-15 21:20:30.928  1375  2403 I Icing   : IndexChimeraService.getServiceInterface callingPackage=com.google.android.gms componentName=AppsCorpus serviceId=36 [CONTEXT service_id=21 ]
+12-15 21:20:30.947  1920  2213 D StrictMode: 	at android.os.Parcel.readExceptionCode(Parcel.java:2318)
+12-15 21:20:30.947  1920  2213 D StrictMode: 	at android.database.DatabaseUtils.readExceptionFromParcel(DatabaseUtils.java:139)
+12-15 21:20:32.628   286  2030 W resolv  : SSL_connect ssl error =5, mark 0xf0065: Connection refused
+12-15 21:20:32.628   286  2029 W resolv  : SSL_connect ssl error =5, mark 0xf0065: Connection refused
+12-15 21:20:32.628   286  2028 W resolv  : SSL_connect ssl error =5, mark 0xf0065: Connection refused
+12-15 21:20:34.094  1146  1566 W Conscrypt: Could not set socket write timeout: java.net.SocketException: Socket closed
+12-15 21:20:34.598  1146  1566 W Conscrypt: Could not set socket write timeout: java.net.SocketException: Socket closed
+12-15 21:20:34.829  1146  1566 W Conscrypt: Could not set socket write timeout: java.net.SocketException: Socket closed
+12-15 21:20:35.333  1146  1566 W Conscrypt: Could not set socket write timeout: java.net.SocketException: Socket closed
+12-15 21:20:44.825  5616  5733 W YouTubeMusic: rff: java.util.concurrent.ExecutionException: qjl: Precondition check failed.
+12-15 21:20:44.825  5616  5733 W YouTubeMusic: Caused by: java.util.concurrent.ExecutionException: qjl: Precondition check failed.
+12-15 21:20:45.936  5350  5436 W GH.DelegateICarSupplier: java.lang.IllegalArgumentException: Service not registered: bdx@3d534fd
+12-15 21:21:06.951  5616  5733 W YouTubeMusic: rff: java.util.concurrent.ExecutionException: qjl: Precondition check failed.
+12-15 21:21:06.951  5616  5733 W YouTubeMusic: Caused by: java.util.concurrent.ExecutionException: qjl: Precondition check failed.
+12-15 21:21:20.715  3221  3221 W BugleDataModel: java.lang.IllegalStateException: Not allowed to start service Intent { cmp=com.google.android.apps.messaging/.shared.datamodel.action.execution.ActionExecutorImpl$EmptyService (has extras) }: app is in background uid UidRecord{67856f3 u0a146 CEM  bg:+1m51s49ms idle change:idle procs:1 seq(0,0,0)}
+12-15 21:21:20.762  3221  3221 W BugleDataModel: java.lang.IllegalStateException: Not allowed to start service Intent { cmp=com.google.android.apps.messaging/.shared.datamodel.action.execution.ActionExecutorImpl$EmptyService (has extras) }: app is in background uid UidRecord{67856f3 u0a146 CEM  bg:+1m51s96ms idle change:idle procs:1 seq(0,0,0)}
+12-15 21:21:32.898  3221  3221 W BugleDataModel: java.lang.IllegalStateException: Not allowed to start service Intent { cmp=com.google.android.apps.messaging/.shared.datamodel.action.execution.ActionExecutorImpl$EmptyService (has extras) }: app is in background uid UidRecord{67856f3 u0a146 CEM  bg:+2m3s232ms idle change:idle procs:1 seq(0,0,0)}
+=== try to connect
+no match; screen had:
+[268,313][813,384]       TextView         clickable=false text='We respect your privacy' desc=''
+[84,437][996,616]        TextView         clickable=false text='This is the cornerstone of SolarVPN, thus we want to be crystal clear about the information you consent to share with us. This information is required to provide you with the best user experience possible:' desc=''
+[84,669][107,719]        TextView         clickable=false text='1.' desc=''
+[133,669][996,805]       TextView         clickable=false text='Your email address is required for signing in, retrieving a forgotten password, and sending information on important service updates.' desc=''
+[84,858][114,908]        TextView         clickable=false text='2.' desc=''
+[140,858][996,994]       TextView         clickable=false text='Anonymous application usage data (including the version of your device and its operating system) is collected to improve and troubleshoot our app.' desc=''
+[97,1047][996,1183]      TextView         clickable=false text="That's all. We strictly don't monitor, record, or log your online activities or personal data. What you do online stays only between you and your device." desc=''
+[97,1236][996,1329]      TextView         clickable=false text='By clicking  Agree & Continue , you confirm your agreement with our Terms of Services and Privacy Policy' desc=''
+[84,1371][346,1443]      TextView         clickable=true  text='Terms of Service' desc=''
+[372,1382][433,1432]     TextView         clickable=false text='and' desc=''
+[459,1371][678,1443]     TextView         clickable=true  text='Privacy Policy' desc=''
+[84,1631][996,1762]      Button           clickable=true  text='Agree & Continue' desc=''
+-- 12 labelled nodes
+[268,313][813,384]       TextView         clickable=false text='We respect your privacy' desc=''
+[84,437][996,616]        TextView         clickable=false text='This is the cornerstone of SolarVPN, thus we want to be crystal clear about the information you consent to share with us. This information is required to provide you with the best user experience possible:' desc=''
+[84,669][107,719]        TextView         clickable=false text='1.' desc=''
+[133,669][996,805]       TextView         clickable=false text='Your email address is required for signing in, retrieving a forgotten password, and sending information on important service updates.' desc=''
+[84,858][114,908]        TextView         clickable=false text='2.' desc=''
+[140,858][996,994]       TextView         clickable=false text='Anonymous application usage data (including the version of your device and its operating system) is collected to improve and troubleshoot our app.' desc=''
+[97,1047][996,1183]      TextView         clickable=false text="That's all. We strictly don't monitor, record, or log your online activities or personal data. What you do online stays only between you and your device." desc=''
+[97,1236][996,1329]      TextView         clickable=false text='By clicking  Agree & Continue , you confirm your agreement with our Terms of Services and Privacy Policy' desc=''
+[84,1371][346,1443]      TextView         clickable=true  text='Terms of Service' desc=''
+[372,1382][433,1432]     TextView         clickable=false text='and' desc=''
+[459,1371][678,1443]     TextView         clickable=true  text='Privacy Policy' desc=''
+[84,1631][996,1762]      Button           clickable=true  text='Agree & Continue' desc=''
+-- 12 labelled nodes
+no connect button found; screen had:
+[268,313][813,384]       TextView         clickable=false text='We respect your privacy' desc=''
+[84,437][996,616]        TextView         clickable=false text='This is the cornerstone of SolarVPN, thus we want to be crystal clear about the information you consent to share with us. This information is required to provide you with the best user experience possible:' desc=''
+[84,669][107,719]        TextView         clickable=false text='1.' desc=''
+[133,669][996,805]       TextView         clickable=false text='Your email address is required for signing in, retrieving a forgotten password, and sending information on important service updates.' desc=''
+[84,858][114,908]        TextView         clickable=false text='2.' desc=''
+[140,858][996,994]       TextView         clickable=false text='Anonymous application usage data (including the version of your device and its operating system) is collected to improve and troubleshoot our app.' desc=''
+[97,1047][996,1183]      TextView         clickable=false text="That's all. We strictly don't monitor, record, or log your online activities or personal data. What you do online stays only between you and your device." desc=''
+[97,1236][996,1329]      TextView         clickable=false text='By clicking  Agree & Continue , you confirm your agreement with our Terms of Services and Privacy Policy' desc=''
+[84,1371][346,1443]      TextView         clickable=true  text='Terms of Service' desc=''
+[372,1382][433,1432]     TextView         clickable=false text='and' desc=''
+[459,1371][678,1443]     TextView         clickable=true  text='Privacy Policy' desc=''
+[84,1631][996,1762]      Button           clickable=true  text='Agree & Continue' desc=''
+-- 12 labelled nodes
+=== screen 5 (after connect)
+[268,313][813,384]       TextView         clickable=false text='We respect your privacy' desc=''
+[84,437][996,616]        TextView         clickable=false text='This is the cornerstone of SolarVPN, thus we want to be crystal clear about the information you consent to share with us. This information is required to provide you with the best user experience possible:' desc=''
+[84,669][107,719]        TextView         clickable=false text='1.' desc=''
+[133,669][996,805]       TextView         clickable=false text='Your email address is required for signing in, retrieving a forgotten password, and sending information on important service updates.' desc=''
+[84,858][114,908]        TextView         clickable=false text='2.' desc=''
+[140,858][996,994]       TextView         clickable=false text='Anonymous application usage data (including the version of your device and its operating system) is collected to improve and troubleshoot our app.' desc=''
+[97,1047][996,1183]      TextView         clickable=false text="That's all. We strictly don't monitor, record, or log your online activities or personal data. What you do online stays only between you and your device." desc=''
+[97,1236][996,1329]      TextView         clickable=false text='By clicking  Agree & Continue , you confirm your agreement with our Terms of Services and Privacy Policy' desc=''
+[84,1371][346,1443]      TextView         clickable=true  text='Terms of Service' desc=''
+[372,1382][433,1432]     TextView         clickable=false text='and' desc=''
+[459,1371][678,1443]     TextView         clickable=true  text='Privacy Policy' desc=''
+[84,1631][996,1762]      Button           clickable=true  text='Agree & Continue' desc=''
+-- 12 labelled nodes
+=== vpn state
+  NetworkAgentInfo{ ni{[type: MOBILE[LTE], state: CONNECTED/CONNECTED, reason: (unspecified), extra: epc.tmobile.com, failover: false, available: true, roaming: false]}  network{100}  nethandle{432902426637}  lp{{InterfaceName: eth0 LinkAddresses: [ fe80::5054:ff:fe12:3456/64,10.0.2.15/24,fec0::5054:ff:fe12:3456/64 ] DnsAddresses: [ /10.0.2.3 ] Domains: null MTU: 1500 TcpBufferSizes: 524288,1048576,2097152,262144,524288,1048576 Routes: [ ::/0 -> fe80::2 eth0 mtu 1500,0.0.0.0/0 -> 10.0.2.2 eth0 mtu 1500,fe80::/64 -> :: eth0 mtu 0,10.0.2.0/24 -> 0.0.0.0 eth0 mtu 0,fec0::/64 -> :: eth0 mtu 0 ]}}  nc{[ Transports: CELLULAR Capabilities: MMS&SUPL&DUN&FOTA&IMS&CBS&INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VPN&VALIDATED&NOT_ROAMING&NOT_CONGESTED&NOT_SUSPENDED LinkUpBandwidth>=15000Kbps LinkDnBandwidth>=30000Kbps Specifier: <TelephonyNetworkSpecifier [mSubId = 1]> RequestorUid: -1 RequestorPackageName: null]}  Score{50}  everValidated{true}  lastValidated{true}  created{true} lingering{false} explicitlySelected{false} acceptUnvalidated{false} everCaptivePortalDetected{false} lastCaptivePortalDetected{false} partialConnectivity{false} acceptPartialConnectivity{false} clat{mBaseIface: null, mIface: null, mState: IDLE} }
+      NetworkRequest [ BACKGROUND_REQUEST id=2, [ Transports: CELLULAR Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VPN AdministratorUids: [] RequestorUid: 1000 RequestorPackageName: android] ]
+      NetworkRequest [ LISTEN id=7, [ Transports: CELLULAR Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VPN Uid: 1000 AdministratorUids: [] RequestorUid: 1000 RequestorPackageName: android] ]
+  NetworkAgentInfo{ ni{[type: WIFI[], state: CONNECTED/CONNECTED, reason: (unspecified), extra: , failover: false, available: true, roaming: false]}  network{101}  nethandle{437197393933}  lp{{InterfaceName: wlan0 LinkAddresses: [ fe80::c643:b50b:9f44:9622/64,10.0.2.16/24,fec0::4d54:5bbe:1152:710a/64,fec0::b8c1:ef66:e82:14a6/64 ] DnsAddresses: [ /10.0.2.3,/10.0.2.4,/10.0.2.5 ] Domains: null MTU: 0 ServerAddress: /10.0.2.2 TcpBufferSizes: 524288,1048576,2097152,262144,524288,1048576 Routes: [ fe80::/64 -> :: wlan0 mtu 0,::/0 -> fe80::2 wlan0 mtu 0,fec0::/64 -> :: wlan0 mtu 0,10.0.2.0/24 -> 0.0.0.0 wlan0 mtu 0,0.0.0.0/0 -> 10.0.2.2 wlan0 mtu 0 ]}}  nc{[ Transports: WIFI Capabilities: NOT_METERED&INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VPN&VALIDATED&NOT_ROAMING&FOREGROUND&NOT_CONGESTED&NOT_SUSPENDED LinkUpBandwidth>=37000Kbps LinkDnBandwidth>=37000Kbps SignalStrength: -50 OwnerUid: 1000 SSID: "AndroidWifi" RequestorUid: -1 RequestorPackageName: null]}  Score{60}  everValidated{true}  lastValidated{true}  created{true} lingering{false} explicitlySelected{false} acceptUnvalidated{false} everCaptivePortalDetected{false} lastCaptivePortalDetected{false} partialConnectivity{false} acceptPartialConnectivity{false} clat{mBaseIface: null, mIface: null, mState: IDLE} }
+      NetworkRequest [ REQUEST id=1, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VPN AdministratorUids: [] RequestorUid: 1000 RequestorPackageName: android] ]
+      NetworkRequest [ LISTEN id=5, [ Capabilities: NOT_RESTRICTED&TRUSTED&NOT_VPN&FOREGROUND Uid: 1000 AdministratorUids: [] RequestorUid: 1000 RequestorPackageName: android] ]
+      NetworkRequest [ LISTEN id=6, [ Capabilities: NOT_RESTRICTED&TRUSTED&NOT_VPN&FOREGROUND Uid: 1000 AdministratorUids: [] RequestorUid: 1000 RequestorPackageName: android] ]
+      NetworkRequest [ LISTEN id=10, [ Transports: WIFI Capabilities: NOT_VPN AdministratorUids: [] RequestorUid: 10157 RequestorPackageName: com.android.systemui] ]
+      NetworkRequest [ LISTEN id=13, [ Transports: WIFI Capabilities: NOT_RESTRICTED&TRUSTED&NOT_VPN Uid: 1073 AdministratorUids: [] RequestorUid: 1073 RequestorPackageName: com.google.android.networkstack] ]
+      NetworkRequest [ REQUEST id=15, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VPN AdministratorUids: [] RequestorUid: 1073 RequestorPackageName: com.google.android.networkstack] ]
+0:	from all lookup local 
+10000:	from all fwmark 0xc0000/0xd0000 lookup 99 
+10500:	from all iif lo oif dummy0 uidrange 0-0 lookup 1002 
+10500:	from all iif lo oif wlan0 uidrange 0-0 lookup 1012 
+10500:	from all iif lo oif eth0 uidrange 0-0 lookup 1014 
+13000:	from all fwmark 0x10063/0x1ffff iif lo lookup 97 
+=== logcat after connect
+12-15 21:19:28.340  1375  2637 I FontsContentProvider: Fetch {Google Sans, wdth 100.0, wght 400, ital 0.0, bestEffort false} end status Status{statusCode=SUCCESS, resolution=null}
+12-15 21:19:28.831  1920  1920 E GelStubAppWatcher: Error: unable to setComponentEnabledSetting.
+12-15 21:19:29.344   427   578 V installd: DexInv: --- END '/data/app/~~nev1Vo0BIY6FKAACNSYkbA==/com.solarvpn.client.android-wgE6gAMPWg3zZPE27IxcLQ==/base.apk' (success) ---
+12-15 21:19:29.456  3221  3432 W RcsClientLib: Unexpected error when trying to unbind com.google.android.ims.rcsservice.chatsession.IChatSession: Service not registered: aeed@15298cf
+12-15 21:19:29.456  3221  3432 W RcsClientLib: Unexpected error when trying to unbind com.google.android.ims.rcsservice.events.IEvent: Service not registered: aeed@bb5363a
+12-15 21:19:29.457  3221  3432 W RcsClientLib: Unexpected error when trying to unbind com.google.android.ims.rcsservice.contacts.IContactsManagement: Service not registered: aeed@8823848
+12-15 21:19:29.457  3221  3432 W RcsClientLib: Unexpected error when trying to unbind com.google.android.ims.rcsservice.filetransfer.IFileTransfer: Service not registered: aeed@4b07c06
+12-15 21:19:29.457  3221  3432 W RcsClientLib: Unexpected error when trying to unbind com.google.android.ims.rcsservice.locationsharing.ILocationSharing: Service not registered: aeed@2a690f4
+12-15 21:19:29.457  3221  3432 W RcsClientLib: Unexpected error when trying to unbind com.google.android.ims.rcsservice.ims.IImsConnectionTracker: Service not registered: aeed@fc85292
+12-15 21:19:29.457  3221  3432 W RcsClientLib: Unexpected error when trying to unbind com.google.android.ims.rcsservice.profile.IRcsProfile: Service not registered: aeed@315c860
+12-15 21:19:29.457  3221  3432 W RcsClientLib: Unexpected error when trying to unbind com.google.android.ims.rcsservice.businessinfo.IBusinessInfo: Service not registered: aeed@f1505de
+12-15 21:19:29.457  3221  3432 W RcsClientLib: Unexpected error when trying to unbind com.google.android.rcs.client.messaging.IMessaging: Service not registered: aeed@b7f0a8c
+12-15 21:19:29.457  3221  3432 W RcsClientLib: Unexpected error when trying to unbind com.google.android.ims.rcsservice.transportcontrol.ITransportControl: Service not registered: aeed@be7a1ea
+12-15 21:19:32.552  1375  4274 I ChromeSync: [Persistence,AffiliationManager] One of affiliation or grouping data for android://Wm2CROlZg3ktzk4cQp7vgeLqwGQtQBnpl_woD3nDxSRzwcJfItYadCulZJKzsnP2jo-SnucllX7Gq3jq9QLqnw==@com.solarvpn.client.android/ was not found. Marking affiliation data as stale...
+12-15 21:19:34.326   504   542 W system_server: Failed to determine oat file name for dex location /data/app/~~nev1Vo0BIY6FKAACNSYkbA==/com.solarvpn.client.android-wgE6gAMPWg3zZPE27IxcLQ==/base.apk: Dalvik cache directory does not exist
+12-15 21:19:37.340  3221  3221 W RcsClientLib: Unexpected error when trying to unbind com.google.android.ims.rcsservice.chatsession.IChatSession: Service not registered: aeed@15298cf
+12-15 21:19:37.340  3221  3221 W RcsClientLib: Unexpected error when trying to unbind com.google.android.ims.rcsservice.events.IEvent: Service not registered: aeed@bb5363a
+12-15 21:19:37.340  3221  3221 W RcsClientLib: Unexpected error when trying to unbind com.google.android.ims.rcsservice.contacts.IContactsManagement: Service not registered: aeed@8823848
+12-15 21:19:37.340  3221  3221 W RcsClientLib: Unexpected error when trying to unbind com.google.android.ims.rcsservice.filetransfer.IFileTransfer: Service not registered: aeed@4b07c06
+12-15 21:19:37.340  3221  3221 W RcsClientLib: Unexpected error when trying to unbind com.google.android.ims.rcsservice.locationsharing.ILocationSharing: Service not registered: aeed@2a690f4
+12-15 21:19:37.340  3221  3221 W RcsClientLib: Unexpected error when trying to unbind com.google.android.ims.rcsservice.ims.IImsConnectionTracker: Service not registered: aeed@fc85292
+12-15 21:19:37.341  3221  3221 W RcsClientLib: Unexpected error when trying to unbind com.google.android.ims.rcsservice.profile.IRcsProfile: Service not registered: aeed@315c860
+12-15 21:19:37.341  3221  3221 W RcsClientLib: Unexpected error when trying to unbind com.google.android.ims.rcsservice.businessinfo.IBusinessInfo: Service not registered: aeed@f1505de
+12-15 21:19:37.341  3221  3221 W RcsClientLib: Unexpected error when trying to unbind com.google.android.rcs.client.messaging.IMessaging: Service not registered: aeed@b7f0a8c
+12-15 21:19:37.341  3221  3221 W RcsClientLib: Unexpected error when trying to unbind com.google.android.ims.rcsservice.transportcontrol.ITransportControl: Service not registered: aeed@be7a1ea
+12-15 21:19:37.373  1920  2215 W CorpusConfigHelper: 	at android.util.JsonReader.syntaxError(JsonReader.java:1162)
+12-15 21:19:38.658  1920  2257 W CorpusConfigHelper: 	at android.util.JsonReader.syntaxError(JsonReader.java:1162)
+12-15 21:19:39.347  1146  2274 E angh    : Phenotype API error. Event # caox@cdcf951, EventCode: 5 [CONTEXT service_id=51 ]
+12-15 21:19:39.437  1146  2274 E angh    : Phenotype API error. Event # caox@ad67bffe, EventCode: 5 [CONTEXT service_id=51 ]
+12-15 21:19:39.463  1146  2274 E angh    : Phenotype API error. Event # caox@cdcf951, EventCode: 5 [CONTEXT service_id=51 ]
+12-15 21:19:39.464  1146  2274 E angh    : Phenotype API error. Event # caox@cdcf951, EventCode: 5 [CONTEXT service_id=51 ]
+12-15 21:19:39.572  1146  2274 E angh    : Phenotype API error. Event # caox@7bac9272, EventCode: 5 [CONTEXT service_id=51 ]
+12-15 21:19:40.876  3221  3221 W RcsClientLib: Unexpected error when trying to unbind com.google.android.ims.rcsservice.chatsession.IChatSession: Service not registered: aeed@15298cf
+12-15 21:19:40.876  3221  3221 W RcsClientLib: Unexpected error when trying to unbind com.google.android.ims.rcsservice.events.IEvent: Service not registered: aeed@bb5363a
+12-15 21:19:40.876  3221  3221 W RcsClientLib: Unexpected error when trying to unbind com.google.android.ims.rcsservice.contacts.IContactsManagement: Service not registered: aeed@8823848
+12-15 21:19:40.876  3221  3221 W RcsClientLib: Unexpected error when trying to unbind com.google.android.ims.rcsservice.filetransfer.IFileTransfer: Service not registered: aeed@4b07c06
+12-15 21:19:40.876  3221  3221 W RcsClientLib: Unexpected error when trying to unbind com.google.android.ims.rcsservice.locationsharing.ILocationSharing: Service not registered: aeed@2a690f4
+12-15 21:19:40.876  3221  3221 W RcsClientLib: Unexpected error when trying to unbind com.google.android.ims.rcsservice.ims.IImsConnectionTracker: Service not registered: aeed@fc85292
+12-15 21:19:40.877  3221  3221 W RcsClientLib: Unexpected error when trying to unbind com.google.android.ims.rcsservice.profile.IRcsProfile: Service not registered: aeed@315c860
+12-15 21:19:40.877  3221  3221 W RcsClientLib: Unexpected error when trying to unbind com.google.android.ims.rcsservice.businessinfo.IBusinessInfo: Service not registered: aeed@f1505de
+12-15 21:19:40.877  3221  3221 W RcsClientLib: Unexpected error when trying to unbind com.google.android.rcs.client.messaging.IMessaging: Service not registered: aeed@b7f0a8c
+12-15 21:19:40.877  3221  3221 W RcsClientLib: Unexpected error when trying to unbind com.google.android.ims.rcsservice.transportcontrol.ITransportControl: Service not registered: aeed@be7a1ea
+12-15 21:19:42.077  1146  4090 I PTCommittedOperation: Receive new configuration for com.google.android.client_error_logging
+12-15 21:19:46.827  3221  3658 E MDD     : FileGroupManager: An unknown error has occurred during download
+12-15 21:19:46.827  3221  3658 E MDD     : FileGroupManager: An unknown error has occurred during download
+12-15 21:19:47.493  1920  2257 W CorpusConfigHelper: 	at android.util.JsonReader.syntaxError(JsonReader.java:1162)
+12-15 21:19:48.966  3221  3530 D abkp    : Starting download: https://c.tenor.com/tMK5vWgS8OsAAAAk/tenor.gif
+12-15 21:19:48.966  3221  3530 V abkp    : Is http uri, downloading (uri: https://c.tenor.com/tMK5vWgS8OsAAAAk/tenor.gif)
+12-15 21:19:49.869  3221  3805 D abkp    : Starting download: https://c.tenor.com/YhRVyP8wgIIAAAAk/tenor.gif
+12-15 21:19:49.869  3221  3805 V abkp    : Is http uri, downloading (uri: https://c.tenor.com/YhRVyP8wgIIAAAAk/tenor.gif)
+12-15 21:19:51.531  3221  3805 D abkp    : Starting download: https://c.tenor.com/V_JeKKWgs3MAAAAk/tenor.gif
+12-15 21:19:51.531  3221  3805 V abkp    : Is http uri, downloading (uri: https://c.tenor.com/V_JeKKWgs3MAAAAk/tenor.gif)
+12-15 21:19:51.556  3221  3530 D abkp    : Starting download: https://c.tenor.com/jiQfWgZB0pcAAAAk/tenor.gif
+12-15 21:19:51.556  3221  3530 V abkp    : Is http uri, downloading (uri: https://c.tenor.com/jiQfWgZB0pcAAAAk/tenor.gif)
+12-15 21:20:03.737  4486  4553 I TRuntime.CctTransportBackend: Making request to: https://firebaselogging-pa.googleapis.com/v1/firelog/legacy/batchlog
+12-15 21:20:05.989  4486  4553 I TRuntime.CctTransportBackend: Status Code: 200
+12-15 21:20:21.729  1375  5443 W ChimeraConfigurator: Error syncing flags: qiy: COMMIT_TIMEOUT
+12-15 21:20:32.628   286  2030 W resolv  : SSL_connect ssl error =5, mark 0xf0065: Connection refused
+12-15 21:20:32.628   286  2029 W resolv  : SSL_connect ssl error =5, mark 0xf0065: Connection refused
+12-15 21:20:32.628   286  2028 W resolv  : SSL_connect ssl error =5, mark 0xf0065: Connection refused
+=== app storage
+/data/data/com.solarvpn.client.android:
+cache
+code_cache
+databases
+files
+shared_prefs
+
+/data/data/com.solarvpn.client.android/cache:
+solarvpn.db.lck
+
+/data/data/com.solarvpn.client.android/code_cache:
+
+/data/data/com.solarvpn.client.android/databases:
+com.google.android.datatransport.events
+com.google.android.datatransport.events-journal
+google_app_measurement_local.db
+google_app_measurement_local.db-journal
+solarvpn.db
+solarvpn.db-shm
+solarvpn.db-wal
+
+/data/data/com.solarvpn.client.android/files:
+PersistedInstallation.W0RFRkFVTFRd+MTo4NDMwNDgxMjQxNDg6YW5kcm9pZDo1Zjg4MzY4YzJmMmE1N2FmNjhlOGEx.json
+datastore
+generatefid.lock
+profileinstaller_profileWrittenFor_lastUpdateTime.dat
+
+/data/data/com.solarvpn.client.android/files/datastore:
+firebase_session_Y29tLnNvbGFydnBuLmNsaWVudC5hbmRyb2lk_data.preferences_pb
+firebase_session_Y29tLnNvbGFydnBuLmNsaWVudC5hbmRyb2lk_settings.preferences_pb
+
+/data/data/com.solarvpn.client.android/shared_prefs:
+FirebaseHeartBeatW0RFRkFVTFRd+MTo4NDMwNDgxMjQxNDg6YW5kcm9pZDo1Zjg4MzY4YzJmMmE1N2FmNjhlOGEx.xml
+com.google.android.gms.measurement.prefs.xml
+com.google.firebase.crashlytics.xml
+secret_shared_prefs.xml
+=== wg material in app storage
+=== full logcat tail
+12-15 21:22:55.049  6050  6050 I AndroidRuntime: Leaving lock profiling enabled
+12-15 21:22:55.049  6050  6050 E libc    : Access denied finding property "persist.device_config.runtime_native_boot.enable_generational_cc"
+12-15 21:22:55.051  6050  6050 I app_process: Core platform API reporting enabled, enforcing=false
+12-15 21:22:55.048  6050  6050 W app_process: type=1400 audit(0.0:104): avc: denied { read } for name="u:object_r:device_config_runtime_native_boot_prop:s0" dev="tmpfs" ino=7344 scontext=u:r:shell:s0 tcontext=u:object_r:device_config_runtime_native_boot_prop:s0 tclass=file permissive=0
+12-15 21:22:55.048  6050  6050 I chatty  : uid=2000(shell) app_process identical 2 lines
+12-15 21:22:55.048  6050  6050 W app_process: type=1400 audit(0.0:107): avc: denied { read } for name="u:object_r:device_config_runtime_native_boot_prop:s0" dev="tmpfs" ino=7344 scontext=u:r:shell:s0 tcontext=u:object_r:device_config_runtime_native_boot_prop:s0 tclass=file permissive=0
+12-15 21:22:55.093  6050  6050 D app_process: Time zone APEX ICU file found: /apex/com.android.tzdata/etc/icu/icu_tzdata.dat
+12-15 21:22:55.093  6050  6050 D app_process: I18n APEX ICU file found: /apex/com.android.i18n/etc/icu/icudt66l.dat
+12-15 21:22:55.096  6050  6050 W app_process: Unexpected CPU variant for X86 using defaults: x86_64
+12-15 21:22:55.096  6050  6050 I app_process: The ClassLoaderContext is a special shared library.
+12-15 21:22:55.097  6050  6050 I app_process: The ClassLoaderContext is a special shared library.
+12-15 21:22:55.103  6050  6050 W app_process: JNI RegisterNativeMethods: attempt to register 0 native methods for android.media.AudioAttributes
+12-15 21:22:55.105  6050  6050 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-15 21:22:55.111  6050  6064 V UiAutomation: Init UiAutomation@54fd5de[id=8, flags=0]
+12-15 21:22:56.117  6050  6050 W AccessibilityNodeInfoDumper: Fetch time: 2ms
+12-15 21:22:56.118   504  1154 W WindowManager: removeWindowToken: Attempted to remove non-existing token: android.os.Binder@6ee7a53
+12-15 21:22:56.118  6050  6064 V UiAutomation: Init UiAutomation@54fd5de[id=-1, flags=0]
+12-15 21:22:56.123  6050  6050 D AndroidRuntime: Shutting down VM
+12-15 21:22:56.584  6070  6070 W ip      : type=1400 audit(0.0:108): avc: denied { search } for name="net" dev="dm-5" ino=8204 scontext=u:r:shell:s0 tcontext=u:object_r:net_data_file:s0 tclass=dir permissive=0
+12-15 21:22:49.242     0     0 W healthd : battery l=100 v=5000 t=25.0 h=2 st=2 c=900000 fc=300000 cc=10 chg=a
+12-15 21:22:56.831     0     0 D logd    : logdr: UID=2000 GID=2000 PID=6072 n tail=0 logMask=99 pid=0 start=0ns timeout=0ns
+12-15 21:22:56.584  6070  6070 W ip      : type=1400 audit(0.0:109): avc: denied { search } for name="net" dev="dm-5" ino=8204 scontext=u:r:shell:s0 tcontext=u:object_r:net_data_file:s0 tclass=dir permissive=0
+12-15 21:22:56.668   401  6075 I adbd    : adbd restarting as root
+12-15 21:22:56.899     0     0 I init    : Service 'adbd' (pid 401) exited with status 1
+12-15 21:22:56.902     0     0 I init    : Sending signal 9 to service 'adbd' (pid 401) process group...
+12-15 21:22:56.670   504  1404 W AdbDebuggingManager: Read failed with count -1
+12-15 21:22:56.670  1960  1981 E d.process.medi: failed to connect to jdwp control socket: Connection refused
+12-15 21:22:56.670  5739  5749 E .apps.wallpape: failed to connect to jdwp control socket: Connection refused
+12-15 21:22:56.670  5804  5814 E viders.calenda: failed to connect to jdwp control socket: Connection refused
+12-15 21:22:56.670   504   512 E system_server: failed to connect to jdwp control socket: Connection refused
+12-15 21:22:56.670  1375  1388 E gle.android.gm: failed to connect to jdwp control socket: Connection refused
+12-15 21:22:56.670   504  1404 E AdbDebuggingManager: Caught an exception opening the socket: java.io.IOException: Connection refused
+12-15 21:22:56.670  5616  5626 E s.youtube.musi: failed to connect to jdwp control socket: Connection refused
+12-15 21:22:56.670   691   702 E droid.bluetoot: failed to connect to jdwp control socket: Connection refused
+12-15 21:22:56.670  1146  1161 E .gms.persisten: failed to connect to jdwp control socket: Connection refused
+12-15 21:22:56.670   711   722 E ndroid.systemu: failed to connect to jdwp control socket: Connection refused
+12-15 21:22:56.671  1622  1632 E ocess.gservice: failed to connect to jdwp control socket: Connection refused
+12-15 21:22:56.671  5195  5206 E ogle.android.g: failed to connect to jdwp control socket: Connection refused
+12-15 21:22:56.671  1047  1058 E m.android.phon: failed to connect to jdwp control socket: Connection refused
+12-15 21:22:56.671   732   745 E ssioncontrolle: failed to connect to jdwp control socket: Connection refused
+12-15 21:22:56.671   976   986 E rkstack.proces: failed to connect to jdwp control socket: Connection refused
+12-15 21:22:56.671  1023  1035 E com.android.se: failed to connect to jdwp control socket: Connection refused
+12-15 21:22:56.671  1501  1511 E d.process.acor: failed to connect to jdwp control socket: Connection refused
+12-15 21:22:56.671   918   948 E s.nexuslaunche: failed to connect to jdwp control socket: Connection refused
+12-15 21:22:56.671  5585  5595 E oid.setupwizar: failed to connect to jdwp control socket: Connection refused
+12-15 21:22:56.671  1468  1479 E .android.diale: failed to connect to jdwp control socket: Connection refused
+12-15 21:22:56.671  1443  1456 E id.ext.service: failed to connect to jdwp control socket: Connection refused
+12-15 21:22:56.671  1867  1884 E e.process.gapp: failed to connect to jdwp control socket: Connection refused
+12-15 21:22:56.671  5826  5836 E id.partnersetu: failed to connect to jdwp control socket: Connection refused
+12-15 21:22:56.671  1643  1653 E FuseDaemon: failed to connect to jdwp control socket: Connection refused
+12-15 21:22:56.671  4486  4503 E .client.androi: failed to connect to jdwp control socket: Connection refused
+12-15 21:22:56.671  1424  1435 E putmethod.lati: failed to connect to jdwp control socket: Connection refused
+12-15 21:22:56.671  1708  1736 E .ims.rcsservic: failed to connect to jdwp control socket: Connection refused
+12-15 21:22:56.671  2848  2863 E id.gms.unstabl: failed to connect to jdwp control socket: Connection refused
+12-15 21:22:56.671  2482  2482 E abb     : Failed to read message: protocol fault (couldn't read status length): Success: Success
+12-15 21:22:56.671  5329  5340 E droid.apps.doc: failed to connect to jdwp control socket: Connection refused
+12-15 21:22:56.672  1753  1783 E or.multidispla: failed to connect to jdwp control socket: Connection refused
+12-15 21:22:56.680  3221  3273 E .apps.messagin: failed to connect to jdwp control socket: Connection refused
+12-15 21:22:56.680  1664  1678 E hbox:interacto: failed to connect to jdwp control socket: Connection refused
+12-15 21:22:56.680  1920  1951 E earchbox:searc: failed to connect to jdwp control socket: Connection refused
+12-15 21:22:56.680  2727  2738 E oid.apps.photo: failed to connect to jdwp control socket: Connection refused
+12-15 21:22:56.680  3032  3045 E gle.android.im: failed to connect to jdwp control socket: Connection refused
+12-15 21:22:56.904     0     0 I libprocessgroup: Successfully killed process cgroup uid 0 pid 401 in 0ms
+12-15 21:22:56.907     0     0 I init    : Untracked pid 2482 exited with status 0
+12-15 21:22:56.909     0     0 I init    : starting service 'adbd'...
+12-15 21:22:56.911     0     0 I init    : Created socket '/dev/socket/adbd', mode 660, user 1000, group 1000
+12-15 21:22:56.699  6076  6077 I adbd    : Waiting for persist.adb.tls_server.enable=1
+12-15 21:22:56.699  6076  6076 I adbd    : Setup mdns on port= 5555
+12-15 21:22:56.699  6076  6076 I adbd    : adbd listening on tcp:5555
+12-15 21:22:56.699  6076  6076 I adbd    : adbd listening on vsock:5555
+12-15 21:22:56.700  6076  6079 I adbd    : adbd mDNS service _adb._tcp registered: 1
+12-15 21:22:57.134  1375  6084 I Vision  : Requesting optional module download of ocr.
+12-15 21:22:57.134  1375  6084 I Vision  : Checking for download completion for 271725 -- ocr
+12-15 21:22:57.171  6076  6082 I adbd    : jdwp connection from 504
+12-15 21:22:57.171  6076  6082 I adbd    : jdwp connection from 691
+12-15 21:22:57.171  6076  6082 I adbd    : jdwp connection from 1146
+12-15 21:22:57.172  6076  6082 I adbd    : jdwp connection from 711
+12-15 21:22:57.172  6076  6082 I adbd    : jdwp connection from 1047
+12-15 21:22:57.172  6076  6082 I adbd    : jdwp connection from 1023
+12-15 21:22:57.172  6076  6082 I adbd    : jdwp connection from 976
+12-15 21:22:57.172  6076  6082 I adbd    : jdwp connection from 918
+12-15 21:22:57.172  6076  6082 I adbd    : jdwp connection from 1443
+12-15 21:22:57.172  6076  6082 I adbd    : jdwp connection from 1643
+12-15 21:22:57.172  6076  6082 I adbd    : jdwp connection from 1708
+12-15 21:22:57.172  6076  6082 I adbd    : jdwp connection from 1753
+12-15 21:22:57.172  6076  6082 I adbd    : jdwp connection from 4486
+12-15 21:22:57.180  6076  6082 I adbd    : jdwp connection from 1664
+12-15 21:22:57.205  6076  6082 I adbd    : jdwp connection from 5739
+12-15 21:22:57.205  6076  6082 I adbd    : jdwp connection from 1960
+12-15 21:22:57.205  6076  6082 I adbd    : jdwp connection from 5804
+12-15 21:22:57.205  6076  6082 I adbd    : jdwp connection from 1375
+12-15 21:22:57.205  6076  6082 I adbd    : jdwp connection from 5616
+12-15 21:22:57.205  6076  6082 I adbd    : jdwp connection from 1622
+12-15 21:22:57.205  6076  6082 I adbd    : jdwp connection from 5195
+12-15 21:22:57.205  6076  6082 I adbd    : jdwp connection from 732
+12-15 21:22:57.205  6076  6082 I adbd    : jdwp connection from 1501
+12-15 21:22:57.205  6076  6082 I adbd    : jdwp connection from 1867
+12-15 21:22:57.205  6076  6082 I adbd    : jdwp connection from 2848
+12-15 21:22:57.205  6076  6082 I adbd    : jdwp connection from 5329
+12-15 21:22:57.205  6076  6082 I adbd    : jdwp connection from 3221
+12-15 21:22:57.205  6076  6082 I adbd    : jdwp connection from 1920
+12-15 21:22:57.205  6076  6082 I adbd    : jdwp connection from 2727
+12-15 21:22:57.205  6076  6082 I adbd    : jdwp connection from 3032
+12-15 21:22:57.209  6076  6082 I adbd    : jdwp connection from 5585
+12-15 21:22:57.209  6076  6082 I adbd    : jdwp connection from 1468
+12-15 21:22:57.209  6076  6082 I adbd    : jdwp connection from 5826
+12-15 21:22:57.209  6076  6082 I adbd    : jdwp connection from 1424
+12-15 21:22:57.924  6076  6086 I adbd    : host-15: write thread spawning
+12-15 21:22:57.925  6076  6085 I adbd    : host-15: read thread spawning
+12-15 21:22:57.925  6076  6076 I adbd    : host-15: already offline
+12-15 21:22:57.925  6076  6076 I adbd    : authentication not required
+12-15 21:22:58.671  6076  6078 I adbd    : adbd_auth: received a new framework connection
+12-15 21:22:58.671  6076  6078 I adbd    : adbd_auth: received new framework fd 52 (current = -1)
+12-15 21:23:00.002   711   711 D KeyguardClockSwitch: Updating clock: 923
+12-15 21:23:02.057   163   163 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device manifest.
+12-15 21:23:02.057  6097  6097 I Gralloc4: mapper 4.x is not supported
+12-15 21:23:02.061  6097  6097 D HostConnection: createUnique: call
+12-15 21:23:02.062  6097  6097 D HostConnection: HostConnection::get() New Host Connection established 0x74df43a16b10, tid 6097
+12-15 21:23:02.074  6097  6097 D HostConnection: HostComposition ext ANDROID_EMU_CHECKSUM_HELPER_v1 ANDROID_EMU_native_sync_v2 ANDROID_EMU_dma_v1 ANDROID_EMU_direct_mem ANDROID_EMU_host_composition_v1 ANDROID_EMU_host_composition_v2 ANDROID_EMU_vulkan ANDROID_EMU_deferred_vulkan_commands ANDROID_EMU_vulkan_null_optional_strings ANDROID_EMU_vulkan_create_resources_with_requirements ANDROID_EMU_YUV_Cache ANDROID_EMU_vulkan_ignored_handles ANDROID_EMU_has_shared_slots_host_memory_allocator ANDROID_EMU_vulkan_free_memory_sync ANDROID_EMU_vulkan_shader_float16_int8 ANDROID_EMU_vulkan_async_queue_submit ANDROID_EMU_sync_buffer_data ANDROID_EMU_vulkan_async_qsri ANDROID_EMU_read_color_buffer_dma ANDROID_EMU_hwc_color_transform ANDROID_EMU_hwc_display_power_mode GL_OES_EGL_image_external_essl3 GL_OES_vertex_array_object GL_KHR_texture_compression_astc_ldr ANDROID_EMU_host_side_tracing ANDROID_EMU_gles_max_version_3_0 
+12-15 21:23:02.454     0     0 D logd    : logdr: UID=0 GID=0 PID=6099 n tail=0 logMask=99 pid=0 start=0ns timeout=0ns
