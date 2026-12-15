@@ -47,6 +47,6 @@ http=418 type= size=0
 
 
 == DNS
-web-api.solarvpn.com -> 2606:4700:3030::6815:2001
+web-api.solarvpn.com -> 2606:4700:3030::6815:1001
 solarvpn.com -> 2606:4700:3030::6815:1001
-solarvpn-7d681.appspot.com -> 2607:f8b0:400a:80d::2014
+solarvpn-7d681.appspot.com -> 2607:f8b0:4004:c23::99

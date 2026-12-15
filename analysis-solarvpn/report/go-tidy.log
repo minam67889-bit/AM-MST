@@ -1,0 +1,11 @@
+go: finding module for package golang.org/x/net/http2
+go: finding module for package github.com/refraction-networking/utls
+go: downloading golang.org/x/net v0.65.0
+go: downloading github.com/refraction-networking/utls v1.8.2
+go: found github.com/refraction-networking/utls in github.com/refraction-networking/utls v1.8.2
+go: found golang.org/x/net/http2 in golang.org/x/net v0.65.0
+go: downloading github.com/andybalholm/brotli v1.0.6
+go: downloading github.com/klauspost/compress v1.17.4
+go: downloading golang.org/x/crypto v0.61.0
+go: downloading golang.org/x/sys v0.51.0
+go: downloading golang.org/x/text v0.45.0
