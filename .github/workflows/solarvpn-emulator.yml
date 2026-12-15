@@ -50,81 +50,97 @@ jobs:
           unzip -o -q pack.zip -d x
           find x -type f -printf '%10s  %p\n' | sort -rn | head -10
 
-      - name: Boot the emulator, run the real app
-        uses: reactivecircus/android-emulator-runner@v2
-        with:
-          api-level: 30
-          target: google_apis
-          arch: x86_64
-          profile: pixel
-          emulator-boot-timeout: 1800
-          disable-animations: true
-          emulator-options: >-
-            -no-window -no-snapshot -gpu swiftshader_indirect -noaudio -no-boot-anim
-            -camera-back none -camera-front none -memory 3072 -no-metrics
-            -partition-size 4096
-          script: |
-            set +e
-            exec > >(tee /tmp/emu.txt) 2>&1
-            adb wait-for-device
-            echo "abi: $(adb shell getprop ro.product.cpu.abi)"
-            echo "native bridge: $(adb shell getprop ro.dalvik.vm.native.bridge)"
-            echo "=== install all splits (arm64 libs ride the ARM translation if present)"
-            adb install-multiple -r -g x/com.solarvpn.client.android.20.apk \
-              x/config.arm64_v8a.apk x/config.xxhdpi.apk x/config.en.apk || \
-            adb install-multiple -r -g x/com.solarvpn.client.android.20.apk \
-              x/config.xxhdpi.apk x/config.en.apk
-            adb shell pm list packages | grep -i solar
-            adb logcat -c
-            adb shell monkey -p com.solarvpn.client.android -c android.intent.category.LAUNCHER 1
-            sleep 60
-            adb exec-out screencap -p > /tmp/s1.png
-            echo "=== screen 1"
-            python3 tools/android_tap.py list
-            echo "=== dismiss policy/dialogs"
-            python3 tools/android_tap.py tap --text-re "(?i)agree|accept|ok|continue|start|skip|allow|later" --index 0
-            sleep 15
-            adb exec-out screencap -p > /tmp/s2.png
-            echo "=== screen 2"
-            python3 tools/android_tap.py list
-            echo "=== give the app time to fetch the server list"
-            sleep 45
-            adb exec-out screencap -p > /tmp/s3.png
-            echo "=== screen 3"
-            python3 tools/android_tap.py list
-            echo "=== logcat"
-            adb logcat -d | grep -iE "okhttp|web-api|solarvpn|wireguard|wg-|418|403|error|exception" | tail -80
-            echo "=== try to connect (first server row, then the big button)"
-            python3 tools/android_tap.py tap --text-re "(?i)fastest|server|location|country" --index 0
-            sleep 8
-            adb exec-out screencap -p > /tmp/s4.png
-            python3 tools/android_tap.py list
-            python3 tools/android_tap.py connect
-            sleep 60
-            adb exec-out screencap -p > /tmp/s5.png
-            echo "=== screen 5 (after connect)"
-            python3 tools/android_tap.py list
-            echo "=== vpn state"
-            adb shell dumpsys connectivity | grep -iE "vpn|networkAgent" | head -10
-            adb shell ip rule 2>/dev/null | head -6
-            echo "=== logcat after connect"
-            adb logcat -d | grep -iE "wireguard|tunnel|wg|backend|error" | tail -60
-            echo "=== app storage"
-            adb root
-            adb wait-for-device
-            sleep 3
-            adb shell "ls -R /data/data/com.solarvpn.client.android 2>/dev/null | head -60"
-            adb shell "cp -r /data/data/com.solarvpn.client.android /sdcard/appdata 2>/dev/null"
-            adb shell "cp -r /data/user/0/com.solarvpn.client.android /sdcard/appdata2 2>/dev/null"
-            adb pull /sdcard/appdata /tmp/appdata > /dev/null 2>&1
-            adb pull /sdcard/appdata2 /tmp/appdata2 > /dev/null 2>&1
-            adb exec-out screencap -p > /tmp/s6.png
-            echo "=== wg material in app storage"
-            grep -riE "privatekey|publickey|endpoint|allowedips|wgpeer|wginterface" /tmp/appdata /tmp/appdata2 2>/dev/null | head -40
-            echo "=== full logcat tail"
-            adb logcat -d | tail -120
+      - name: Boot the emulator, run the real app (self-logging)
+        run: |
+          set +e
+          exec > >(tee /tmp/emu.txt) 2>&1
+          set -x
+          export ANDROID_HOME="$HOME/android-sdk"
+          export ANDROID_SDK_ROOT="$ANDROID_HOME"
+          mkdir -p "$ANDROID_HOME/cmdline-tools"
+          cd /tmp
+          curl -sSL -o cmdtools.zip https://dl.google.com/android/repository/commandlinetools-linux-11076708_latest.zip
+          unzip -q -o cmdtools.zip -d "$ANDROID_HOME/cmdline-tools"
+          mv "$ANDROID_HOME/cmdline-tools/cmdline-tools" "$ANDROID_HOME/cmdline-tools/latest" 2>/dev/null
+          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null 2>&1
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" \
+            "platform-tools" "emulator" "system-images;android-30;google_apis;x86_64" > /tmp/sdk.log 2>&1
+          tail -5 /tmp/sdk.log
+          echo no | "$ANDROID_HOME/cmdline-tools/latest/bin/avdmanager" create avd \
+            -n solar -k "system-images;android-30;google_apis;x86_64" -d pixel --force
+          "$ANDROID_HOME/emulator/emulator" -avd solar -no-window -no-snapshot \
+            -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none \
+            -camera-front none -memory 3072 -no-metrics -partition-size 4096 \
+            > /tmp/emulator.log 2>&1 &
+          export PATH="$ANDROID_HOME/platform-tools:$ANDROID_HOME/emulator:$PATH"
+          adb wait-for-device
+          echo "abi: $(adb shell getprop ro.product.cpu.abi)"
+          echo "native bridge: $(adb shell getprop ro.dalvik.vm.native.bridge)"
+          # wait for boot completion
+          for i in $(seq 1 60); do
+            boot=$(adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')
+            [ "$boot" = "1" ] && break
+            sleep 10
+          done
+          echo "boot_completed=$boot"
+          adb shell getprop ro.build.version.release
+          set +x
+          echo "=== install all splits (arm64 libs ride the ARM translation if present)"
+          cd /tmp/sv
+          adb install-multiple -r -g x/com.solarvpn.client.android.20.apk \
+            x/config.arm64_v8a.apk x/config.xxhdpi.apk x/config.en.apk || \
+          adb install-multiple -r -g x/com.solarvpn.client.android.20.apk \
+            x/config.xxhdpi.apk x/config.en.apk
+          adb shell pm list packages | grep -i solar
+          adb logcat -c
+          adb shell monkey -p com.solarvpn.client.android -c android.intent.category.LAUNCHER 1
+          sleep 60
+          adb exec-out screencap -p > /tmp/s1.png
+          echo "=== screen 1"
+          python3 "$GITHUB_WORKSPACE/tools/android_tap.py" list
+          echo "=== dismiss policy/dialogs"
+          python3 "$GITHUB_WORKSPACE/tools/android_tap.py" tap --text-re "(?i)agree|accept|ok|continue|start|skip|allow|later" --index 0
+          sleep 15
+          adb exec-out screencap -p > /tmp/s2.png
+          echo "=== screen 2"
+          python3 "$GITHUB_WORKSPACE/tools/android_tap.py" list
+          echo "=== give the app time to fetch the server list"
+          sleep 45
+          adb exec-out screencap -p > /tmp/s3.png
+          echo "=== screen 3"
+          python3 "$GITHUB_WORKSPACE/tools/android_tap.py" list
+          echo "=== logcat"
+          adb logcat -d | grep -iE "okhttp|web-api|solarvpn|wireguard|wg-|418|403|error|exception" | tail -80
+          echo "=== try to connect"
+          python3 "$GITHUB_WORKSPACE/tools/android_tap.py" tap --text-re "(?i)fastest|server|location|country" --index 0
+          sleep 8
+          adb exec-out screencap -p > /tmp/s4.png
+          python3 "$GITHUB_WORKSPACE/tools/android_tap.py" list
+          python3 "$GITHUB_WORKSPACE/tools/android_tap.py" connect
+          sleep 60
+          adb exec-out screencap -p > /tmp/s5.png
+          echo "=== screen 5 (after connect)"
+          python3 "$GITHUB_WORKSPACE/tools/android_tap.py" list
+          echo "=== vpn state"
+          adb shell dumpsys connectivity | grep -iE "vpn|networkAgent" | head -10
+          adb shell ip rule 2>/dev/null | head -6
+          echo "=== logcat after connect"
+          adb logcat -d | grep -iE "wireguard|tunnel|wg|backend|error" | tail -60
+          echo "=== app storage"
+          adb root
+          adb wait-for-device
+          sleep 3
+          adb shell "ls -R /data/data/com.solarvpn.client.android 2>/dev/null | head -60"
+          adb shell "cp -r /data/data/com.solarvpn.client.android /sdcard/appdata 2>/dev/null"
+          adb pull /sdcard/appdata /tmp/appdata > /dev/null 2>&1
+          adb exec-out screencap -p > /tmp/s6.png
+          echo "=== wg material in app storage"
+          grep -riE "privatekey|publickey|endpoint|allowedips|wgpeer|wginterface" /tmp/appdata 2>/dev/null | head -40
+          echo "=== full logcat tail"
+          adb logcat -d | tail -120
 
       - name: Extract wireguard URIs from what the app stored
+        if: always()
         run: |
           set +e
           R="$GITHUB_WORKSPACE/analysis-solarvpn/report"
@@ -135,12 +151,12 @@ jobs:
           done
           mkdir -p /tmp/appdump
           cp -r /tmp/appdata /tmp/appdump/ 2>/dev/null
-          cp -r /tmp/appdata2 /tmp/appdump/ 2>/dev/null
           python3 "$GITHUB_WORKSPACE/tools/solarvpn_extract.py" /tmp/appdump \
             --out "$R/solarvpn-uris.txt" --json "$R/solarvpn-servers.json" 2>&1 | tail -15
           cat "$R/solarvpn-uris.txt" 2>/dev/null | head -5
 
       - name: Connection test on the runner
+        if: always()
         run: |
           set +e
           R="$GITHUB_WORKSPACE/analysis-solarvpn/report"
