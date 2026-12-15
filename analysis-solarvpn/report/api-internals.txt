@@ -143,6 +143,46 @@
 --- ResponseObject
 
 ### who sets apiKey / sessionId / Authorization
+smali/g8/h.smali-34-    sput-object v0, Lg8/h;->a:Lg8/h;
+smali/g8/h.smali-35-
+smali/g8/h.smali:36:    const-string v0, "sessionId"
+smali/g8/h.smali-37-
+smali/g8/h.smali-38-    invoke-static {v0}, Lt7/c;->b(Ljava/lang/String;)Lt7/c;
+smali/g8/h.smali-39-
+smali/g8/h.smali-40-    move-result-object v0
+smali/g8/h.smali-41-
+smali/g8/h.smali-42-    sput-object v0, Lg8/h;->b:Lt7/c;
+--
+smali/g8/s0.smali-1429-    .line 564
+smali/g8/s0.smali-1430-    .line 565
+smali/g8/s0.smali:1431:    const-string v4, "sessionId"
+smali/g8/s0.smali-1432-
+smali/g8/s0.smali-1433-    .line 566
+smali/g8/s0.smali-1434-    .line 567
+smali/g8/s0.smali-1435-    iget-object v3, v3, Lg8/e0;->a:Ljava/lang/String;
+smali/g8/s0.smali-1436-
+smali/g8/s0.smali-1437-    .line 568
+--
+smali/g8/e0.smali-19-
+smali/g8/e0.smali-20-    .line 1
+smali/g8/e0.smali:21:    const-string v0, "sessionId"
+smali/g8/e0.smali-22-
+smali/g8/e0.smali-23-    invoke-static {p1, v0}, Ls6/m;->k(Ljava/lang/Object;Ljava/lang/String;)V
+smali/g8/e0.smali-24-
+smali/g8/e0.smali-25-    const-string v0, "firstSessionId"
+smali/g8/e0.smali-26-
+smali/g8/e0.smali-27-    invoke-static {p2, v0}, Ls6/m;->k(Ljava/lang/Object;Ljava/lang/String;)V
+--
+smali/g8/o0.smali-23-
+smali/g8/o0.smali-24-    .line 1
+smali/g8/o0.smali:25:    const-string v0, "sessionId"
+smali/g8/o0.smali-26-
+smali/g8/o0.smali-27-    invoke-static {p1, v0}, Ls6/m;->k(Ljava/lang/Object;Ljava/lang/String;)V
+smali/g8/o0.smali-28-
+smali/g8/o0.smali-29-    const-string v0, "firstSessionId"
+smali/g8/o0.smali-30-
+smali/g8/o0.smali-31-    invoke-static {p2, v0}, Ls6/m;->k(Ljava/lang/Object;Ljava/lang/String;)V
+--
 smali/h8/e.smali-13-
 smali/h8/e.smali-14-    .line 1
 smali/h8/e.smali:15:    const-string v0, "sessionId"
@@ -163,25 +203,15 @@ smali/u6/l.smali-901-    iget-object v2, p0, Lu6/l;->a:Ljava/lang/String;
 smali/u6/l.smali-902-
 smali/u6/l.smali-903-    .line 16
 --
-smali/com/google/android/gms/internal/fido/zzh.smali-294-    sput-object v0, Lcom/google/android/gms/internal/fido/zzh;->zzB:Lcom/google/android/gms/internal/fido/zzbj;
-smali/com/google/android/gms/internal/fido/zzh.smali-295-
-smali/com/google/android/gms/internal/fido/zzh.smali:296:    const-string v0, "sessionId"
-smali/com/google/android/gms/internal/fido/zzh.smali-297-
-smali/com/google/android/gms/internal/fido/zzh.smali-298-    invoke-static {v0}, Lcom/google/android/gms/internal/fido/zzbk;->zzb(Ljava/lang/String;)Lcom/google/android/gms/internal/fido/zzbj;
-smali/com/google/android/gms/internal/fido/zzh.smali-299-
-smali/com/google/android/gms/internal/fido/zzh.smali-300-    move-result-object v0
-smali/com/google/android/gms/internal/fido/zzh.smali-301-
-smali/com/google/android/gms/internal/fido/zzh.smali-302-    sput-object v0, Lcom/google/android/gms/internal/fido/zzh;->zzC:Lcom/google/android/gms/internal/fido/zzbj;
---
-smali/com/google/android/gms/internal/firebase-auth-api/zzags.smali-732-    if-nez v1, :cond_4
-smali/com/google/android/gms/internal/firebase-auth-api/zzags.smali-733-
-smali/com/google/android/gms/internal/firebase-auth-api/zzags.smali:734:    const-string v1, "sessionId"
-smali/com/google/android/gms/internal/firebase-auth-api/zzags.smali-735-
-smali/com/google/android/gms/internal/firebase-auth-api/zzags.smali-736-    iget-object v2, p0, Lcom/google/android/gms/internal/firebase-auth-api/zzags;->zzl:Ljava/lang/String;
-smali/com/google/android/gms/internal/firebase-auth-api/zzags.smali-737-
-smali/com/google/android/gms/internal/firebase-auth-api/zzags.smali-738-    invoke-virtual {v0, v1, v2}, Lorg/json/JSONObject;->put(Ljava/lang/String;Ljava/lang/Object;)Lorg/json/JSONObject;
-smali/com/google/android/gms/internal/firebase-auth-api/zzags.smali-739-
-smali/com/google/android/gms/internal/firebase-auth-api/zzags.smali-740-    :cond_4
+smali/com/google/firebase/auth/internal/RecaptchaActivity.smali-1627-    .line 158
+smali/com/google/firebase/auth/internal/RecaptchaActivity.smali-1628-    :goto_0
+smali/com/google/firebase/auth/internal/RecaptchaActivity.smali:1629:    const-string v7, "apiKey"
+smali/com/google/firebase/auth/internal/RecaptchaActivity.smali-1630-
+smali/com/google/firebase/auth/internal/RecaptchaActivity.smali-1631-    .line 159
+smali/com/google/firebase/auth/internal/RecaptchaActivity.smali-1632-    .line 160
+smali/com/google/firebase/auth/internal/RecaptchaActivity.smali-1633-    invoke-virtual {v0, v7, v3}, Landroid/net/Uri$Builder;->appendQueryParameter(Ljava/lang/String;Ljava/lang/String;)Landroid/net/Uri$Builder;
+smali/com/google/firebase/auth/internal/RecaptchaActivity.smali-1634-
+smali/com/google/firebase/auth/internal/RecaptchaActivity.smali-1635-    .line 161
 --
 smali/com/google/firebase/auth/internal/GenericIdpActivity.smali-4741-
 smali/com/google/firebase/auth/internal/GenericIdpActivity.smali-4742-    .line 327
@@ -203,65 +233,35 @@ smali/com/google/firebase/auth/internal/GenericIdpActivity.smali-4771-    invoke
 smali/com/google/firebase/auth/internal/GenericIdpActivity.smali-4772-
 smali/com/google/firebase/auth/internal/GenericIdpActivity.smali-4773-    .line 342
 --
-smali/com/google/firebase/auth/internal/RecaptchaActivity.smali-1627-    .line 158
-smali/com/google/firebase/auth/internal/RecaptchaActivity.smali-1628-    :goto_0
-smali/com/google/firebase/auth/internal/RecaptchaActivity.smali:1629:    const-string v7, "apiKey"
-smali/com/google/firebase/auth/internal/RecaptchaActivity.smali-1630-
-smali/com/google/firebase/auth/internal/RecaptchaActivity.smali-1631-    .line 159
-smali/com/google/firebase/auth/internal/RecaptchaActivity.smali-1632-    .line 160
-smali/com/google/firebase/auth/internal/RecaptchaActivity.smali-1633-    invoke-virtual {v0, v7, v3}, Landroid/net/Uri$Builder;->appendQueryParameter(Ljava/lang/String;Ljava/lang/String;)Landroid/net/Uri$Builder;
-smali/com/google/firebase/auth/internal/RecaptchaActivity.smali-1634-
-smali/com/google/firebase/auth/internal/RecaptchaActivity.smali-1635-    .line 161
+smali/com/google/android/gms/internal/fido/zzh.smali-294-    sput-object v0, Lcom/google/android/gms/internal/fido/zzh;->zzB:Lcom/google/android/gms/internal/fido/zzbj;
+smali/com/google/android/gms/internal/fido/zzh.smali-295-
+smali/com/google/android/gms/internal/fido/zzh.smali:296:    const-string v0, "sessionId"
+smali/com/google/android/gms/internal/fido/zzh.smali-297-
+smali/com/google/android/gms/internal/fido/zzh.smali-298-    invoke-static {v0}, Lcom/google/android/gms/internal/fido/zzbk;->zzb(Ljava/lang/String;)Lcom/google/android/gms/internal/fido/zzbj;
+smali/com/google/android/gms/internal/fido/zzh.smali-299-
+smali/com/google/android/gms/internal/fido/zzh.smali-300-    move-result-object v0
+smali/com/google/android/gms/internal/fido/zzh.smali-301-
+smali/com/google/android/gms/internal/fido/zzh.smali-302-    sput-object v0, Lcom/google/android/gms/internal/fido/zzh;->zzC:Lcom/google/android/gms/internal/fido/zzbj;
 --
-smali/com/solarvpn/data/model/ConnectionWgData.smali-25-    .param p1    # Ljava/lang/String;
-smali/com/solarvpn/data/model/ConnectionWgData.smali-26-        .annotation runtime Lga/i;
-smali/com/solarvpn/data/model/ConnectionWgData.smali:27:            name = "sessionId"
-smali/com/solarvpn/data/model/ConnectionWgData.smali-28-        .end annotation
-smali/com/solarvpn/data/model/ConnectionWgData.smali-29-    .end param
-smali/com/solarvpn/data/model/ConnectionWgData.smali-30-    .param p2    # Lcom/solarvpn/data/model/ConnectInfoData;
-smali/com/solarvpn/data/model/ConnectionWgData.smali-31-        .annotation runtime Lga/i;
-smali/com/solarvpn/data/model/ConnectionWgData.smali-32-            name = "server"
-smali/com/solarvpn/data/model/ConnectionWgData.smali-33-        .end annotation
+smali/com/google/android/gms/internal/firebase-auth-api/zzags.smali-732-    if-nez v1, :cond_4
+smali/com/google/android/gms/internal/firebase-auth-api/zzags.smali-733-
+smali/com/google/android/gms/internal/firebase-auth-api/zzags.smali:734:    const-string v1, "sessionId"
+smali/com/google/android/gms/internal/firebase-auth-api/zzags.smali-735-
+smali/com/google/android/gms/internal/firebase-auth-api/zzags.smali-736-    iget-object v2, p0, Lcom/google/android/gms/internal/firebase-auth-api/zzags;->zzl:Ljava/lang/String;
+smali/com/google/android/gms/internal/firebase-auth-api/zzags.smali-737-
+smali/com/google/android/gms/internal/firebase-auth-api/zzags.smali-738-    invoke-virtual {v0, v1, v2}, Lorg/json/JSONObject;->put(Ljava/lang/String;Ljava/lang/Object;)Lorg/json/JSONObject;
+smali/com/google/android/gms/internal/firebase-auth-api/zzags.smali-739-
+smali/com/google/android/gms/internal/firebase-auth-api/zzags.smali-740-    :cond_4
 --
-smali/com/solarvpn/data/model/ConnectionWgData.smali-44-    .end param
-smali/com/solarvpn/data/model/ConnectionWgData.smali-45-
-smali/com/solarvpn/data/model/ConnectionWgData.smali:46:    const-string v0, "sessionId"
-smali/com/solarvpn/data/model/ConnectionWgData.smali-47-
-smali/com/solarvpn/data/model/ConnectionWgData.smali-48-    invoke-static {p1, v0}, Ls6/m;->k(Ljava/lang/Object;Ljava/lang/String;)V
-smali/com/solarvpn/data/model/ConnectionWgData.smali-49-
-smali/com/solarvpn/data/model/ConnectionWgData.smali-50-    const-string v0, "connectInfo"
-smali/com/solarvpn/data/model/ConnectionWgData.smali-51-
-smali/com/solarvpn/data/model/ConnectionWgData.smali-52-    invoke-static {p2, v0}, Ls6/m;->k(Ljava/lang/Object;Ljava/lang/String;)V
---
-smali/com/solarvpn/data/model/ConnectionWgData.smali-71-    .param p1    # Ljava/lang/String;
-smali/com/solarvpn/data/model/ConnectionWgData.smali-72-        .annotation runtime Lga/i;
-smali/com/solarvpn/data/model/ConnectionWgData.smali:73:            name = "sessionId"
-smali/com/solarvpn/data/model/ConnectionWgData.smali-74-        .end annotation
-smali/com/solarvpn/data/model/ConnectionWgData.smali-75-    .end param
-smali/com/solarvpn/data/model/ConnectionWgData.smali-76-    .param p2    # Lcom/solarvpn/data/model/ConnectInfoData;
-smali/com/solarvpn/data/model/ConnectionWgData.smali-77-        .annotation runtime Lga/i;
-smali/com/solarvpn/data/model/ConnectionWgData.smali-78-            name = "server"
-smali/com/solarvpn/data/model/ConnectionWgData.smali-79-        .end annotation
---
-smali/com/solarvpn/data/model/ConnectionWgData.smali-90-    .end param
-smali/com/solarvpn/data/model/ConnectionWgData.smali-91-
-smali/com/solarvpn/data/model/ConnectionWgData.smali:92:    const-string v0, "sessionId"
-smali/com/solarvpn/data/model/ConnectionWgData.smali-93-
-smali/com/solarvpn/data/model/ConnectionWgData.smali-94-    invoke-static {p1, v0}, Ls6/m;->k(Ljava/lang/Object;Ljava/lang/String;)V
-smali/com/solarvpn/data/model/ConnectionWgData.smali-95-
-smali/com/solarvpn/data/model/ConnectionWgData.smali-96-    const-string v0, "connectInfo"
-smali/com/solarvpn/data/model/ConnectionWgData.smali-97-
-smali/com/solarvpn/data/model/ConnectionWgData.smali-98-    invoke-static {p2, v0}, Ls6/m;->k(Ljava/lang/Object;Ljava/lang/String;)V
---
-smali/com/solarvpn/data/model/ConnectionWgDataJsonAdapter.smali-39-    const-string v1, "Peer"
-smali/com/solarvpn/data/model/ConnectionWgDataJsonAdapter.smali-40-
-smali/com/solarvpn/data/model/ConnectionWgDataJsonAdapter.smali:41:    const-string v2, "sessionId"
-smali/com/solarvpn/data/model/ConnectionWgDataJsonAdapter.smali-42-
-smali/com/solarvpn/data/model/ConnectionWgDataJsonAdapter.smali-43-    const-string v3, "server"
-smali/com/solarvpn/data/model/ConnectionWgDataJsonAdapter.smali-44-
-smali/com/solarvpn/data/model/ConnectionWgDataJsonAdapter.smali-45-    filled-new-array {v2, v3, v0, v1}, [Ljava/lang/String;
-smali/com/solarvpn/data/model/ConnectionWgDataJsonAdapter.smali-46-
-smali/com/solarvpn/data/model/ConnectionWgDataJsonAdapter.smali-47-    move-result-object v0
+smali/com/solarvpn/data/model/ConnectionOpenVPNData.smali-23-    .param p1    # Ljava/lang/String;
+smali/com/solarvpn/data/model/ConnectionOpenVPNData.smali-24-        .annotation runtime Lga/i;
+smali/com/solarvpn/data/model/ConnectionOpenVPNData.smali:25:            name = "sessionId"
+smali/com/solarvpn/data/model/ConnectionOpenVPNData.smali-26-        .end annotation
+smali/com/solarvpn/data/model/ConnectionOpenVPNData.smali-27-    .end param
+smali/com/solarvpn/data/model/ConnectionOpenVPNData.smali-28-    .param p2    # Lcom/solarvpn/data/model/ConnectInfoData;
+smali/com/solarvpn/data/model/ConnectionOpenVPNData.smali-29-        .annotation runtime Lga/i;
+smali/com/solarvpn/data/model/ConnectionOpenVPNData.smali-30-            name = "server"
+smali/com/solarvpn/data/model/ConnectionOpenVPNData.smali-31-        .end annotation
 --
 grep: write error: Broken pipe
 
