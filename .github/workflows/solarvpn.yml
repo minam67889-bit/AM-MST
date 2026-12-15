@@ -191,6 +191,66 @@ jobs:
           } > "$R/api-probe.txt" 2>&1
           cat "$R/api-probe.txt"
 
+      - name: JSON wire format and API internals
+        run: |
+          set +e
+          cd /tmp/svx/src
+          R="$GITHUB_WORKSPACE/analysis-solarvpn/report"
+          {
+            echo "### moshi wire names in the WG models"
+            for f in WgConfigData WgInterfaceDto WgPeerDto ConnectionWgData ServerRemote \
+                     InfoServerData AuthenticationData Token TokenData TokensData UserData \
+                     ConnectInfoData ResponseObject; do
+              echo "--- $f"
+              grep 'const-string' "smali/com/solarvpn/data/model/${f}JsonAdapter.smali" 2>/dev/null | \
+                sed 's/.*const-string[^"]*"\([^"]*\)".*/  \1/' | sort -u | head -30
+            done
+            echo
+            echo "### who sets apiKey / sessionId / Authorization"
+            grep -rn -B2 -A6 '"apiKey"\|"sessionId"' smali --include="*.smali" | head -120
+            echo
+            echo "### the request-wg-cert caller"
+            for f in $(grep -rln "request-wg-cert" smali --include="*.smali"); do
+              echo "=================== $f"
+              cat "$f"
+            done
+            echo
+            echo "### register / login caller bodies"
+            for f in $(grep -rln "module_auth/v1/auth/register\|module_auth/v1/auth/login\"" smali --include="*.smali"); do
+              echo "=================== $f"
+              cat "$f"
+            done
+          } > "$R/api-internals.txt" 2>&1
+          wc -l "$R/api-internals.txt"
+          head -120 "$R/api-internals.txt"
+
+      - name: Live API - register and request WireGuard configs
+        run: |
+          set +e
+          R="$GITHUB_WORKSPACE/analysis-solarvpn/report"
+          python3 "$GITHUB_WORKSPACE/tools/solarvpn_api.py" --out "$R/api-calls.log" 2>&1 | tail -30
+          echo "== retry with probe matrix saved =="
+          python3 "$GITHUB_WORKSPACE/tools/solarvpn_api.py" --out "$R/api-probe2.log" --probe-only 2>&1 | tail -20
+          EMAIL="solar.test.$RANDOM$RANDOM@gmail.com"
+          python3 "$GITHUB_WORKSPACE/tools/solarvpn_api.py" --out "$R/api-register.log" \
+            --register "$EMAIL:SolarTest2026!" 2>&1 | tail -30
+
+      - name: Extract wireguard URIs and connection-test
+        run: |
+          set +e
+          R="$GITHUB_WORKSPACE/analysis-solarvpn/report"
+          mkdir -p /tmp/svresp
+          cp "$R"/api-*.log /tmp/svresp/ 2>/dev/null
+          python3 "$GITHUB_WORKSPACE/tools/solarvpn_extract.py" /tmp/svresp \
+            --out "$R/solarvpn-uris.txt" --json "$R/solarvpn-servers.json" 2>&1 | tail -20
+          if grep -q "wireguard://" "$R/solarvpn-uris.txt" 2>/dev/null; then
+            sudo apt-get install -y -qq wireguard-tools > /dev/null 2>&1
+            python3 "$GITHUB_WORKSPACE/tools/solarvpn_wgtest.py" "$R/solarvpn-uris.txt" \
+              --wait 25 --out "$R/wgtest.txt" 2>&1 | tail -30
+          else
+            echo "no uri to test yet" > "$R/wgtest.txt"
+          fi
+
       - name: Commit
         if: always()
         run: |
@@ -207,6 +267,12 @@ jobs:
           cp api-probe.txt "$DEST/" 2>/dev/null
           cp api-paths.txt "$DEST/" 2>/dev/null
           cp solar-tree.txt "$DEST/" 2>/dev/null
+          cp api-internals.txt "$DEST/" 2>/dev/null
+          cp api-calls.log "$DEST/" 2>/dev/null
+          cp api-probe2.log "$DEST/" 2>/dev/null
+          cp api-register.log "$DEST/" 2>/dev/null
+          cp solarvpn-servers.json "$DEST/" 2>/dev/null
+          cp wgtest.txt "$DEST/" 2>/dev/null
           cd "$GITHUB_WORKSPACE"
           git config user.name "amtunnel-ci"
           git config user.email "ci@users.noreply.github.com"
