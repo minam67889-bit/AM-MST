@@ -35,26 +35,31 @@ jobs:
           sudo udevadm trigger --name-match=kvm
           ls -l /dev/kvm
 
-      - name: Download the APK pack from filebin
+      - name: Download the Solar VPN XAPK (APKPure, with filebin fallback)
         run: |
-          set +e
+          set -euo pipefail
           mkdir -p /tmp/sv && cd /tmp/sv
           UA="Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/124 Safari/537.36"
-          URL="https://filebin.net/lya7b5w7jtu0r8oo/com.solarvpn.client.android.zip"
-          for i in $(seq 1 20); do
-            curl -sS -L -C - -c jar -b jar -A "$UA" -H "Referer: $URL" \
-              --retry 3 --retry-all-errors \
-              -w "http=%{http_code} got=%{size_download}\n" -o pack.zip "$URL"
-            echo "attempt $i total=$(stat -c%s pack.zip 2>/dev/null || echo 0)"
-            rm -rf x && unzip -o -q pack.zip -d x 2>/dev/null
-            if [ -n "$(ls x/*.apk 2>/dev/null)" ]; then echo "OK apks (attempt $i)"; break; fi
-            sleep 5
-          done
-          find x -type f -printf '%10s  %p\n' | sort -rn | head -10
-          if [ -z "$(ls x/*.apk 2>/dev/null)" ]; then
-            echo "ERROR: filebin did not provide an installable APK pack (HTTP status/size shown above)."
-            exit 1
+          URL="https://d.apkpure.net/b/XAPK/com.solarvpn.client.android?versionCode=20&nc=arm64-v8a&sv=23"
+          echo "Primary source: APKPure arm64 XAPK"
+          curl -fSL --retry 3 --retry-all-errors --connect-timeout 20 --max-time 300 \
+            -A "$UA" -o pack.zip "$URL" || true
+          if ! unzip -tq pack.zip >/dev/null 2>&1; then
+            echo "APKPure transfer incomplete; trying the supplied Filebin source"
+            URL="https://filebin.net/lya7b5w7jtu0r8oo/com.solarvpn.client.android.zip"
+            : > jar
+            for i in $(seq 1 10); do
+              curl -fsSL --retry 2 --retry-all-errors --connect-timeout 20 --max-time 300 \
+                -c jar -b jar -A "$UA" -e "https://filebin.net/" -o pack.zip "$URL" || true
+              if unzip -tq pack.zip >/dev/null 2>&1; then break; fi
+              echo "filebin attempt $i failed ($(stat -c%s pack.zip 2>/dev/null || echo 0) bytes)"
+              sleep 5
+            done
           fi
+          unzip -tq pack.zip
+          rm -rf x && unzip -oq pack.zip -d x
+          find x -type f -printf '%10s  %p\n' | sort -rn | head -10
+          test -n "$(find x -name '*.apk' -print -quit)" || { echo "ERROR: valid XAPK contains no APKs"; exit 1; }
 
       - name: Boot the emulator, run the real app (self-logging)
         run: |
