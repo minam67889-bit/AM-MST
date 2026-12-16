@@ -1,0 +1,183 @@
+### keys
+### urls
+  http://schemas.android.com/apk/res/android | AndroidManifest.xml
+  https://play.google.com/store | AndroidManifest.xml
+  https://android.googlesource.com/toolchain/llvm-project | assets/pie_openvpn.arm64-v8a
+  https://youtrack.jetbrains.com/issue/KT-46465 | kotlin/kotlin.kotlin_builtins
+  http://www.apache.org/licenses/LICENSE-2.0 | unknown/client_analytics.proto
+  https://publicsuffix.org/list/public_suffix_list.dat | unknown/okhttp3/internal/publicsuffix/NOTICE
+  https://mozilla.org/MPL/2.0/ | unknown/okhttp3/internal/publicsuffix/NOTICE
+  https://firebase-settings.crashlytics.com/spi/v2/platforms/android/gmp/%s/settings | smali/e7/c.smali
+  https://firebase.google.com/docs/crashlytics/get-started?platform=android#add-plugin | smali/e7/c.smali
+  https://web-api.solarvpn.com/ | smali/s6/r.smali
+  https://issuetracker.google.com/issues/116541301 | smali/u0/i.smali
+  http://ns.adobe.com/xap/1.0/ | smali/d1/g.smali
+  https://accounts.google.com/o/oauth2/revoke?token= | smali/f4/d.smali
+  https://firebase.google.com/support/privacy/init-options. | smali/a8/a.smali
+  https://issuetracker.google.com/issues/new?component=907884&template=1466542 | smali/w0/w.smali
+  https://app-measurement.com/a | smali/x4/w.smali
+  https://firebase.google.com/support/guides/disable-analytics | smali/x4/t3.smali
+  https://www.googleadservices.com/pagead/conversion/app/deeplink?id_type=adid&sdk_version=%s&rdid=%s&bundleid=%s&retry=%s | smali/x4/w4.smali
+  https://www.google.com | smali/x4/p7.smali
+  https://goo.gl/NAOOOI. | smali/x4/p7.smali
+  https://goo.gl/NAOOOI | smali/x4/p7.smali
+  https://google.com/search? | smali/x4/c6.smali
+  https://ipinfo.io/json | smali/s9/a.smali
+  https://pagead2.googlesyndication.com/pagead/gen_204?id=gmob-apps | smali/t2/a.smali
+  https://%s:%s | smali/va/o.smali
+  https://%s/%s/%s | smali/c8/c.smali
+  https://solarvpn.com/ | smali/com/solarvpn/client/android/feature/notice/NoticeFragment.smali
+  https://firebase.google.com/docs/analytics | smali/com/google/android/gms/internal/measurement/zzdf.smali
+  https://github.com/tink-crypto/tink-java | smali/com/google/android/gms/internal/firebase-auth-api/zzcu.smali
+  http://localhost | smali/com/google/android/gms/internal/firebase-auth-api/zzags.smali
+  https://www.googleapis.com/auth/games_lite | smali/com/google/android/gms/auth/api/signin/GoogleSignInOptions.smali
+  https://www.googleapis.com/auth/games | smali/com/google/android/gms/auth/api/signin/GoogleSignInOptions.smali
+  http://schemas.android.com/apk/res-auto | smali/com/google/android/material/chip/Chip.smali
+  https://developer.android.com/google/play/integrity/reference/com/google/android/play/core/integrity/model/StandardIntegrityErro | smali/com/google/android/play/core/integrity/model/b.smali
+  https://developer.android.com/google/play/integrity/reference/com/google/android/play/core/integrity/model/IntegrityErrorCode.ht | smali/com/google/android/play/core/integrity/model/a.smali
+  https://www.recaptcha.net/recaptcha/api3 | smali/com/google/android/recaptcha/internal/zzab.smali
+  http://schemas.android.com/tools | res/raw/firebase_common_keep.xml
+### ip endpoints
+### hostnames
+  schemas.android.com | AndroidManifest.xml
+  androidx.core.app | AndroidManifest.xml
+  android.net | AndroidManifest.xml
+  play.google.com | AndroidManifest.xml
+  publicsuffix.org | unknown/okhttp3/internal/publicsuffix/NOTICE
+  mozilla.org | unknown/okhttp3/internal/publicsuffix/NOTICE
+  firebase-settings.crashlytics.com | smali/i8/h.smali
+  javax.net | smali/i8/g.smali
+  android.app | smali/a/l.smali
+  openvpn.example.com | smali/ua/c.smali
+  java.io | smali/j8/n.smali
+  google.com | smali/i7/g.smali
+  facebook.com | smali/i7/g.smali
+  twitter.com | smali/i7/g.smali
+  github.com | smali/i7/g.smali
+  playgames.google.com | smali/i7/g.smali
+  java.net | smali/i7/g.smali
+  type.googleapis.com | smali/m6/b.smali
+  libcore.io | smali/m2/d.smali
+  org.openjsse.net | smali/mc/k.smali
+  com.android.org | smali/mc/c.smali
+  firebase.google.com | smali/e7/c.smali
+  androidx.appcompat.app | smali/d0/k.smali
+  kotlinx.coroutines.io | smali/bc/c.smali
+  web-api.solarvpn.com | smali/s6/r.smali
+  issuetracker.google.com | smali/u0/i.smali
+  7uvf3aa05t8hdv2k1ut715iqu4u27vp5.apps.googleusercontent.com | smali/f7/c.smali
+  ns.adobe.com | smali/d1/g.smali
+  accounts.google.com | smali/f4/d.smali
+  com.google.android.gms.org | smali/a2/a.smali
+  androidx.fragment.app | smali/w0/r.smali
+  debug.firebase.analytics.app | smali/x4/h7.smali
+  app-measurement.com | smali/x4/w.smali
+  google-analytics.com | smali/x4/w.smali
+  jp.ne.ibis.ibispaintx.app | smali/x4/w.smali
+  measurement.collection.enable_session_stitching_token.client.dev | smali/x4/w.smali
+  measurement.sgtm.client.dev | smali/x4/w.smali
+  measurement.sgtm.preview_mode_enabled.dev | smali/x4/w.smali
+  measurement.gbraid_campaign.gbraid.client.dev | smali/x4/w.smali
+  measurement.tcf.client.dev | smali/x4/w.smali
+  www.googleadservices.com | smali/x4/w4.smali
+  www.google.com | smali/x4/p7.smali
+  android.com | smali/g4/q.smali
+  com.google.android.wearable.app | smali/g4/f.smali
+  com.google.app | smali/g4/f.smali
+  ipinfo.io | smali/s9/a.smali
+  pagead2.googlesyndication.com | smali/t2/a.smali
+  proxy.example.com | smali/va/a.smali
+  firebaseinstallations.googleapis.com | smali/c8/c.smali
+  solarvpn.com | smali/com/solarvpn/client/android/feature/notice/NoticeFragment.smali
+  www.googleapis.com | smali/com/google/android/gms/internal/firebase-auth-api/zzaec.smali
+  identitytoolkit.googleapis.com | smali/com/google/android/gms/internal/firebase-auth-api/zzaec.smali
+  securetoken.googleapis.com | smali/com/google/android/gms/internal/firebase-auth-api/zzaec.smali
+  firebaseapp.com | smali/com/google/android/gms/internal/firebase-auth-api/zzacg.smali
+  web.app | smali/com/google/android/gms/internal/firebase-auth-api/zzacg.smali
+  developer.android.com | smali/com/google/android/play/core/integrity/model/b.smali
+  www.recaptcha.net | smali/com/google/android/recaptcha/internal/zzab.smali
+  www.gstatic.com | smali/com/google/android/recaptcha/internal/zzfb.smali
+  eightbitlab.com | res/layout/fragment_home.xml
+  solarvpn-7d681.appspot.com | res/values/strings.xml
+### keyword files
+  solar | apktool.yml | !!brut.androlib.meta.MetaInfo apkFileName: com.solarvpn.client.android.apk compressionType: false do
+  wireguard | AndroidManifest.xml | ice android:exported="false" android:foregroundServiceType="" android:name="com.wireguard.android.ba
+  solar | smali/w5/j.smali | ss()Ljava/lang/Class;      .line 28     .line 29     .line 30     sget v7, Lcom/solarvpn/client/andr
+  solar | smali/w9/c.smali | File"  # interfaces .implements Llb/p;   # instance fields .field public a:Lcom/solarvpn/data/model/
+  solar | smali/w9/d.smali | e 124     .line 125 .end method   # virtual methods .method public final a(Lcom/solarvpn/data/model/
+  solar | smali/a/d0.smali | newInstance"      .line 20     .line 21     const-string v0, "newInstance()Lcom/solarvpn/client/andr
+  solar | smali/a/q.smali | t-string v0, "EXTRA_LOCATION"      .line 2     .line 3     const-class v1, Lcom/solarvpn/domain/mode
+  solar | smali/a/d.smali |  La/d;->b:Ljava/lang/Object;      .line 37     .line 38     check-cast v0, Lcom/solarvpn/client/andr
+  solar | smali/a/l.smali |  La/l;->b:Ljava/lang/Object;      .line 48     .line 49     check-cast v0, Lcom/solarvpn/client/andr
+  privatekey | smali/ua/c.smali |   .field public v:Ljava/lang/String;  .field public transient v0:Ljava/security/PrivateKey;  .field 
+  solar | smali/ua/a.smali | ng/Object;      return-void .end method  .method public constructor <init>(Lcom/solarvpn/client/andr
+  solar | smali/ea/i.smali | ring v1, "KEY_APP_SETTINGS"      .line 68     .line 69     const-class v4, Lcom/solarvpn/data/model/
+  solar | smali/ea/n.smali | a/n;->a:Ly9/a;      return-void .end method  .method public static a(Lea/n;Lcom/solarvpn/domain/mode
+  solar | smali/ea/k.smali | 9/c;->a:Ljava/lang/Object;      .line 112     .line 113     check-cast p2, Lcom/solarvpn/data/model/
+  solar | smali/ea/g.smali | ring v1, "KEY_APP_SETTINGS"      .line 11     .line 12     const-class v2, Lcom/solarvpn/data/model/
+  solar | smali/ea/d.smali | , "KEY_AUTO_CONNECT_SERVER"      .line 13     .line 14     const-class v2, Lcom/solarvpn/data/model/
+  solar | smali/ea/f.smali | ng v1, "KEY_SERVER_CONNECT"      .line 13     .line 14     const-class v2, Lcom/solarvpn/data/model/
+  preshared | smali/ja/g.smali | to_0     check-cast p1, Lka/b;      .line 74     .line 75     const-string v0, "preshared_key="     
+  solar | smali/i9/a.smali | 6     if-lez v3, :cond_12      .line 207     .line 208     const-class v3, Lcom/solarvpn/client/andr
+  solar | smali/j8/m.smali | # interfaces .implements Lm1/i0;   # instance fields .field public final a:Lcom/solarvpn/client/andr
+  solar | smali/j8/i.smali | lang/Object;)V      .line 696     .line 697     .line 698     const-string v8, "solarvpn.db"      .l
+  solar | smali/j8/p.smali | # interfaces .implements Lm1/i0;   # instance fields .field public final a:Lcom/solarvpn/client/andr
+  solar | smali/j8/n.smali | # interfaces .implements Lm1/i0;   # instance fields .field public final a:Lcom/solarvpn/domain/mode
+  solar | smali/j8/k.smali |    .line 18     throw v0      .line 19     :pswitch_0     new-instance v4, Lcom/solarvpn/client/andr
+  solar | smali/j8/o.smali | # interfaces .implements Lm1/i0;   # instance fields .field public final a:Lcom/solarvpn/client/andr
+  solar | smali/j8/c.smali | od public final a()Lc6/s;     .locals 12      .line 1     const-string v0, "com.solarvpn.client.andr
+  solar | smali/j8/a.smali | /p;   # instance fields .field public a:I  .field public final synthetic b:Lcom/solarvpn/client/andr
+  solar | smali/ca/m.smali | ;      return-void .end method   # virtual methods .method public final a()Lcom/solarvpn/domain/mode
+  solar | smali/ca/j.smali | v7      .line 128     move-object v8, v7      .line 129     check-cast v8, Lcom/solarvpn/data/model/
+  solar | smali/ca/g.smali | Lz9/c;->a:Ljava/lang/Object;      .line 83     .line 84     check-cast p1, Lcom/solarvpn/data/model/
+  solar | smali/ca/o.smali |      .line 113     move-result-object p2      .line 114     check-cast p2, Lcom/solarvpn/data/model/
+  solar | smali/ca/c.smali | e 67     if-eqz v2, :cond_3      .line 68     .line 69     sget-object v2, Lcom/solarvpn/data/util/D
+  solar | smali/ca/e.smali | Lz9/c;->a:Ljava/lang/Object;      .line 82     .line 83     check-cast p1, Lcom/solarvpn/data/model/
+  solar | smali/ca/a.smali | Lz9/c;->a:Ljava/lang/Object;      .line 82     .line 83     check-cast p1, Lcom/solarvpn/data/model/
+  wireguard | smali/ca/r.smali |    .line 19     goto :goto_0      .line 20     :sswitch_0     const-string v1, "WIREGUARD"      .lin
+  solar | smali/ca/l.smali | 8     .line 99     move-result-object v1      .line 100     check-cast v1, Lcom/solarvpn/data/model/
+  solar | smali/n8/b.smali |  # interfaces .implements Lm1/g;   # instance fields .field public final a:Lcom/solarvpn/client/andr
+  solar | smali/n8/a.smali | ne 40     .line 41     move-object v0, p0      .line 42     check-cast v0, Lcom/solarvpn/client/andr
+  solar | smali/i7/g.smali | 0x7fffffff      :goto_0     return p0 .end method  .method public static H(Lcom/solarvpn/data/model/
+  solar | smali/z4/h.smali | ine 1572     move-result-object v1      .line 1573     invoke-static {v1}, Lcom/solarvpn/client/andr
+  solar | smali/x8/m.smali | ne 40     .line 41     move-object v0, p0      .line 42     check-cast v0, Lcom/solarvpn/client/andr
+  solar | smali/x8/t.smali |  # interfaces .implements Lm1/g;   # instance fields .field public final a:Lcom/solarvpn/client/andr
+  solar | smali/x8/i.smali | # interfaces .implements Lm1/i0;   # instance fields .field public final a:Lcom/solarvpn/client/andr
+  solar | smali/x8/h.smali |  # interfaces .implements Lm1/g;   # instance fields .field public final a:Lcom/solarvpn/client/andr
+  solar | smali/x8/b.smali |  fields .field public final synthetic a:I  .field public final synthetic b:Lcom/solarvpn/client/andr
+  solar | smali/x8/p.smali | /p;   # instance fields .field public a:I  .field public final synthetic b:Lcom/solarvpn/client/andr
+  solar | smali/x8/n.smali | c constructor <clinit>()V     .locals 3      .line 1     invoke-static {}, Lcom/solarvpn/client/andr
+  solar | smali/x8/q.smali | eld public synthetic a:Ljava/lang/Object;  .field public final synthetic b:Lcom/solarvpn/client/andr
+  solar | smali/x8/g.smali | /p;   # instance fields .field public a:I  .field public final synthetic b:Lcom/solarvpn/client/andr
+  solar | smali/x8/o.smali | eld public synthetic a:Ljava/lang/Object;  .field public final synthetic b:Lcom/solarvpn/client/andr
+  solar | smali/x8/c.smali | /p;   # instance fields .field public a:I  .field public final synthetic b:Lcom/solarvpn/client/andr
+  solar | smali/x8/e.smali | /p;   # instance fields .field public a:I  .field public final synthetic b:Lcom/solarvpn/client/andr
+  solar | smali/x8/x.smali | l;   # instance fields .field public a:Ljava/lang/Object;  .field public b:Lcom/solarvpn/client/andr
+  solar | smali/x8/a.smali | c constructor <clinit>()V     .locals 3      .line 1     invoke-static {}, Lcom/solarvpn/client/andr
+  solar | smali/x8/r.smali | /p;   # instance fields .field public a:I  .field public final synthetic b:Lcom/solarvpn/client/andr
+  solar | smali/x8/d.smali | eld public synthetic a:Ljava/lang/Object;  .field public final synthetic b:Lcom/solarvpn/client/andr
+  solar | smali/x8/z.smali | l;   # instance fields .field public a:Ljava/lang/Object;  .field public b:Lcom/solarvpn/client/andr
+  solar | smali/x8/f.smali | eld public synthetic a:Ljava/lang/Object;  .field public final synthetic b:Lcom/solarvpn/client/andr
+  solar | smali/x8/y.smali | l;   # instance fields .field public a:Ljava/lang/Object;  .field public b:Lcom/solarvpn/client/andr
+  solar | smali/x8/l.smali | ne 40     .line 41     move-object v0, p0      .line 42     check-cast v0, Lcom/solarvpn/client/andr
+  solar | smali/a9/i.smali | /p;   # instance fields .field public a:I  .field public final synthetic b:Lcom/solarvpn/client/andr
+  solar | smali/a9/h.smali | stance fields .field public synthetic a:Z  .field public final synthetic b:Lcom/solarvpn/client/andr
+  solar | smali/a9/b.smali | eld public synthetic a:Ljava/lang/Object;  .field public final synthetic b:Lcom/solarvpn/client/andr
+  solar | smali/a9/j.smali | eld public synthetic a:Ljava/lang/Object;  .field public final synthetic b:Lcom/solarvpn/client/andr
+  solar | smali/a9/k.smali | /p;   # instance fields .field public a:I  .field public final synthetic b:Lcom/solarvpn/client/andr
+  solar | smali/a9/g.smali | /p;   # instance fields .field public a:I  .field public final synthetic b:Lcom/solarvpn/client/andr
+  solar | smali/a9/c.smali | /p;   # instance fields .field public a:I  .field public final synthetic b:Lcom/solarvpn/client/andr
+  solar | smali/a9/e.smali | /p;   # instance fields .field public a:I  .field public final synthetic b:Lcom/solarvpn/client/andr
+  solar | smali/a9/a.smali | ne 40     .line 41     move-object v0, p0      .line 42     check-cast v0, Lcom/solarvpn/client/andr
+  solar | smali/a9/f.smali | eld public synthetic a:Ljava/lang/Object;  .field public final synthetic b:Lcom/solarvpn/client/andr
+  solar | smali/da/t.smali | Lz9/c;->a:Ljava/lang/Object;      .line 82     .line 83     check-cast p1, Lcom/solarvpn/data/model/
+  solar | smali/da/b.smali | Lz9/c;->a:Ljava/lang/Object;      .line 83     .line 84     check-cast p1, Lcom/solarvpn/data/model/
+  solar | smali/da/n.smali | z9/c;->a:Ljava/lang/Object;      .line 99     .line 100     check-cast p1, Lcom/solarvpn/data/model/
+  solar | smali/da/j.smali | g v1, "KEY_USER_LOGIN_INFO"      .line 11     .line 12     const-class v2, Lcom/solarvpn/data/model/
+  solar | smali/q9/a.smali | o(La2/h;Ljava/lang/Object;)V     .locals 5      .line 1     check-cast p2, Lcom/solarvpn/data/model/
+  solar | smali/b9/m.smali | ces .implements Llb/p;   # instance fields .field public final synthetic a:Lcom/solarvpn/client/andr
+  solar | smali/b9/b.smali | eld public synthetic a:Ljava/lang/Object;  .field public final synthetic b:Lcom/solarvpn/client/andr
+  solar | smali/b9/k.smali | /p;   # instance fields .field public a:I  .field public final synthetic b:Lcom/solarvpn/client/andr
+  solar | smali/b9/c.smali | /p;   # instance fields .field public a:I  .field public final synthetic b:Lcom/solarvpn/client/andr
+  solar | smali/b9/a.smali | ne 40     .line 41     move-object v0, p0      .line 42     check-cast v0, Lcom/solarvpn/client/andr
+  solar | smali/b9/d.smali | /p;   # instance fields .field public a:I  .field public final synthetic b:Lcom/solarvpn/client/andr

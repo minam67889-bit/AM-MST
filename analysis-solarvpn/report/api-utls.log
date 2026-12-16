@@ -1,0 +1,7 @@
+{"body":"/","method":"GET","status":307,"step":"control/website()","url":"https://solarvpn.com/en"}
+{"body":"","method":"GET","status":418,"step":"fingerprint/android11-okhttp(proto=)","url":"/app/module_version/v1/versions/get-latest"}
+{"body":"h2: Get \"https://web-api.solarvpn.com/app/module_version/v1/versions/get-latest\": server negotiated \"\", not h2","method":"GET","status":0,"step":"fingerprint/randomized(proto=h2)","url":"/app/module_version/v1/versions/get-latest"}
+{"body":"","method":"GET","status":418,"step":"fingerprint/go-stdlib(proto=)","url":"/app/module_version/v1/versions/get-latest"}
+{"body":"","method":"GET","status":418,"step":"fingerprint/android11-okhttp+alpn-h2(proto=h2)","url":"/app/module_version/v1/versions/get-latest"}
+{"body":"","method":"GET","status":418,"step":"probe","url":"/app/module_version/v1/versions/get-latest"}
+{"body":"","method":"GET","status":418,"step":"fingerprint/okhttp-h2-framed(proto=h2)","url":"/app/module_version/v1/versions/get-latest"}
