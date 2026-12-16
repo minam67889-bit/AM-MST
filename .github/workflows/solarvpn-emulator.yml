@@ -206,7 +206,7 @@ jobs:
           echo "=== open the server list (tap the Unknown location text)"
           adb shell monkey -p com.solarvpn.client.android -c android.intent.category.LAUNCHER 1
           sleep 3
-          adb shell input tap 328 1357
+          adb shell input tap 540 1384
           sleep 8
           adb exec-out screencap -p > /tmp/s4.png
           adb shell uiautomator dump /sdcard/picker.xml >/dev/null 2>&1
@@ -219,7 +219,7 @@ jobs:
           echo "=== try to connect (including Android VPN consent)"
           adb shell monkey -p com.solarvpn.client.android -c android.intent.category.LAUNCHER 1
           sleep 3
-          adb shell input tap 339 675
+          adb shell input tap 540 987
           sleep 5
           echo "=== accept Android VPN permission if shown"
           python3 "$GITHUB_WORKSPACE/tools/android_tap.py" tap --text-re "^OK$" --index 0 || adb shell input tap 894 1216
