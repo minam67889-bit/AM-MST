@@ -207,23 +207,22 @@ jobs:
           adb shell monkey -p com.solarvpn.client.android -c android.intent.category.LAUNCHER 1
           sleep 3
           adb shell input tap 328 1357
-          sleep 10
+          sleep 8
           adb exec-out screencap -p > /tmp/s4.png
-          python3 "$GITHUB_WORKSPACE/tools/android_tap.py" list
-          echo "=== pick the first location row"
-          adb shell input tap 540 700
-          adb shell input tap 540 900
-          sleep 5
-          adb exec-out screencap -p > /tmp/s4b.png
+          adb shell uiautomator dump /sdcard/picker.xml >/dev/null 2>&1
+          adb shell cat /sdcard/picker.xml > /tmp/picker.xml
+          echo "=== location picker hierarchy"
+          cat /tmp/picker.xml | head -c 12000; echo
           python3 "$GITHUB_WORKSPACE/tools/android_tap.py" list
           adb shell input keyevent KEYCODE_BACK
           sleep 3
-          echo "=== try to connect (connect button centre + consent dialogs)"
+          echo "=== try to connect (including Android VPN consent)"
           adb shell monkey -p com.solarvpn.client.android -c android.intent.category.LAUNCHER 1
           sleep 3
           adb shell input tap 339 675
-          sleep 8
-          python3 "$GITHUB_WORKSPACE/tools/android_tap.py" tap --text-re "(?i)^ok$|allow|accept|always|continue" --index 0
+          sleep 5
+          echo "=== accept Android VPN permission if shown"
+          python3 "$GITHUB_WORKSPACE/tools/android_tap.py" tap --text-re "^OK$" --index 0 || adb shell input tap 894 1216
           sleep 25
           adb exec-out screencap -p > /tmp/s5.png
           echo "=== screen 5 (after connect)"
