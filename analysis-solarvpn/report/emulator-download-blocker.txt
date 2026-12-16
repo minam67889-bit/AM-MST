@@ -1,19 +1,16 @@
-Solar VPN emulator run 49688324522 (GitHub Actions)
+Solar VPN historical download failure and resolution
 ====================================================
-Outcome: the emulator booted (Android 11, boot_completed=1), but no APK was installed.
 
-The filebin URL returned HTTP 403 with zero downloaded bytes on all 20 attempts. The
-resulting pack.zip was only 43 bytes, not a ZIP archive. Resume requests also reported
-that the server does not support byte ranges. The job's steps currently tolerate this
-condition and therefore the overall workflow says completed/success; that status is
-not evidence that the Solar VPN app ran.
+Run 49688324522: Filebin returned HTTP 403 / zero bytes on 20 attempts; the app was
+not installed in that run. This is retained as historical evidence, not the current
+blocker.
 
-Consequences: no app database, server list, WireGuard certificate, URI, or tunnel
-handshake was obtained in this run. Earlier emulator runs installed and launched the
-app, but it remained at location "Unknown" / "VPN not connected"; no successful
-connection was observed. The static API and WireGuard format findings remain in
-analysis-solarvpn/solarvpn.json.
+Resolution: the GitHub runner has direct public internet access. The subsequent Solar
+VPN workflows use the arm64 XAPK from APKPure first, with Filebin only as fallback.
+Static analysis run 49924763398 and emulator run 49927136920 both completed using the
+APKPure source. No SlowDNS relay was needed for APK acquisition.
 
-The Filebin listing page still advertised the 19 MB upload at inspection time, so the
-403 is a download-access/edge response, not proof the upload was deleted. A fresh
-accessible APK bundle source is required to continue the real-app capture.
+Current blocker is now app/panel configuration discovery: the actual app remained at
+"Unknown" location, its Room `location` table contained 0 rows, no WireGuard config
+or URI was extracted, and the connection test had no input URI. See
+`direct-runner-result.txt` and the emulator evidence files for this result.

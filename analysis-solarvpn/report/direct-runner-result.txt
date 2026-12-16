@@ -1,0 +1,23 @@
+Solar VPN direct-runner analysis update
+=======================================
+
+The GitHub Actions runner has direct public internet access. This run did not use SlowDNS to fetch the app.
+
+APK source and analysis:
+- APKPure page: https://apkpure.net/solarvpn-elite-security/com.solarvpn.client.android/download
+- Direct arm64 XAPK URL: https://d.apkpure.net/b/XAPK/com.solarvpn.client.android?versionCode=20&nc=arm64-v8a&sv=23
+- Static-analysis run 49924763398: success; downloaded/decoded the XAPK and completed the APK/API analysis workflow.
+- Emulator run 49927136920: success at the CI-job level; Android 11 booted and the actual app installed and launched.
+
+What the app did:
+- Home showed "Unknown" / "Single location".
+- Tapping the location card left the app on the home screen; no location list appeared.
+- The app's Room `location` table had 0 rows.
+- The Android VPN permission dialog appeared and was accepted, but the app returned to the launcher; no tunnel interface/handshake was observed.
+- Extraction result: zero server configs and zero `wireguard://` URIs. The WireGuard test correctly reports "no uri to test yet".
+
+Interpretation:
+- Direct APK acquisition is solved using an alternate public mirror; SlowDNS was unnecessary for runner internet access.
+- The current blocker is server/config acquisition from the app/panel, not APK download or runner connectivity. Independent non-app API requests still receive Cloudflare 418/1010. The app itself did not populate its server cache in this emulator run.
+
+Evidence: `emulator-run.txt`, `appdb.txt`, `emulator-solarvpn.db`, `solarvpn-servers.json`, `solarvpn-uris.txt`, and `wgtest.txt` in this directory.
