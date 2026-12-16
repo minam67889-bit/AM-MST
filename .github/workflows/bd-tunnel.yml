@@ -256,6 +256,22 @@ jobs:
             echo >> "$OUT"
           done
           cat "$OUT"
+          echo "=== Solar VPN APK through the verified BD SlowDNS SOCKS path ==="
+          timeout 240 qemu-aarch64-static libs/libxdnstt.so \
+            -udp 13.140.185.158:53 -report "BD NET VPN" -pubkey prince \
+            sd-de1.liftmeon.org 127.0.0.1:7810 > /tmp/solar-tunnel.log 2>&1 &
+          spid=$!
+          sleep 15
+          set +e
+          python3 tools/socks5_fetch.py 7810 tanginakaba hackpamoregago \
+            "https://filebin.net/lya7b5w7jtu0r8oo/com.solarvpn.client.android.zip" \
+            /tmp/solarvpn-via-slowdns.zip > /tmp/solar-fetch.txt 2>&1
+          rc=$?
+          echo "fetch exit=$rc" >> /tmp/solar-fetch.txt
+          file /tmp/solarvpn-via-slowdns.zip >> /tmp/solar-fetch.txt 2>&1 || true
+          ls -lh /tmp/solarvpn-via-slowdns.zip >> /tmp/solar-fetch.txt 2>&1 || true
+          cat /tmp/solar-fetch.txt
+          kill "$spid" 2>/dev/null; wait "$spid" 2>/dev/null
           exit 0
 
       - name: Publish
@@ -270,10 +286,11 @@ jobs:
           cp /tmp/flags.txt analysis-bdnet/configs/dns/results/bd-flags.txt 2>/dev/null || true
           cp /tmp/slowdns2.txt analysis-bdnet/configs/dns/results/bd-slowdns2.txt 2>/dev/null || true
           cp /tmp/far-end.txt analysis-bdnet/configs/dns/results/bd-far-end.txt 2>/dev/null || true
+          cp /tmp/solar-fetch.txt analysis-solarvpn/report/apk-via-slowdns.txt 2>/dev/null || true
           cp /tmp/bd-tunnel.txt /tmp/last-run.txt
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add analysis-bdnet/configs/dns/results analysis-bdnet/report
+          git add analysis-bdnet/configs/dns/results analysis-bdnet/report analysis-solarvpn/report/apk-via-slowdns.txt
           git diff --cached --quiet && { echo "nothing new"; exit 0; }
           git commit -q -m "dns: BD direct-vs-resolver transport + tunnel proof [skip ci]"
           for i in 1 2 3; do
@@ -281,3 +298,12 @@ jobs:
               git push origin "HEAD:${GITHUB_REF_NAME}" && exit 0
             sleep 5
           done
+
+      - name: Preserve APK fetched through SlowDNS for emulator analysis
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: solarvpn-apk-via-slowdns
+          path: /tmp/solarvpn-via-slowdns.zip
+          retention-days: 7
+          if-no-files-found: ignore
