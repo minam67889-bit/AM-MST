@@ -1,0 +1,19 @@
+Solar VPN emulator run 49688324522 (GitHub Actions)
+====================================================
+Outcome: the emulator booted (Android 11, boot_completed=1), but no APK was installed.
+
+The filebin URL returned HTTP 403 with zero downloaded bytes on all 20 attempts. The
+resulting pack.zip was only 43 bytes, not a ZIP archive. Resume requests also reported
+that the server does not support byte ranges. The job's steps currently tolerate this
+condition and therefore the overall workflow says completed/success; that status is
+not evidence that the Solar VPN app ran.
+
+Consequences: no app database, server list, WireGuard certificate, URI, or tunnel
+handshake was obtained in this run. Earlier emulator runs installed and launched the
+app, but it remained at location "Unknown" / "VPN not connected"; no successful
+connection was observed. The static API and WireGuard format findings remain in
+analysis-solarvpn/solarvpn.json.
+
+The Filebin listing page still advertised the 19 MB upload at inspection time, so the
+403 is a download-access/edge response, not proof the upload was deleted. A fresh
+accessible APK bundle source is required to continue the real-app capture.

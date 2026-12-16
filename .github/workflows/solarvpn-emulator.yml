@@ -51,6 +51,10 @@ jobs:
             sleep 5
           done
           find x -type f -printf '%10s  %p\n' | sort -rn | head -10
+          if [ -z "$(ls x/*.apk 2>/dev/null)" ]; then
+            echo "ERROR: filebin did not provide an installable APK pack (HTTP status/size shown above)."
+            exit 1
+          fi
 
       - name: Boot the emulator, run the real app (self-logging)
         run: |
@@ -154,6 +158,10 @@ jobs:
             done
           fi
           echo "apk files present:"; ls -la x/*.apk 2>&1
+          if [ -z "$(ls x/*.apk 2>/dev/null)" ]; then
+            echo "ERROR: no APK available; refusing to report a successful emulator run."
+            exit 1
+          fi
           BASE=$(ls x/*.apk | grep -v config | head -1)
           ALL="$BASE $(ls x/config*.apk 2>/dev/null)"
           NOARM="$BASE $(ls x/config*.apk 2>/dev/null | grep -v arm64)"
@@ -161,7 +169,7 @@ jobs:
           adb shell pm list packages | grep -i solar
           if ! adb shell pm list packages | grep -qi solar; then
             echo "INSTALL FAILED - app not present; aborting app phases"
-            exit 0
+            exit 1
           fi
           adb logcat -c
           timeout 60 adb shell monkey -p com.solarvpn.client.android -c android.intent.category.LAUNCHER 1

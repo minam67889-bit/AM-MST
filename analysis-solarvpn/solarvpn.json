@@ -106,11 +106,12 @@
    "the app uses wireguard-android (com.wireguard.android.backend in the manifest)",
    "stock okhttp/4.12.0 is the only HTTP client (no custom headers beyond sessionId/Authorization)",
    "panel blocked from CI: Cloudflare 418 for every client fingerprint, 1010 browser_signature_banned for the Python UA, while solarvpn.com answers 307 from the same runner",
-   "the extraction pipeline is proven end-to-end on synthetic inputs (API JSON, Room DB sqlite, INI) -> valid wireguard:// URIs"
+   "the extraction pipeline is proven end-to-end on synthetic inputs (API JSON, Room DB sqlite, INI) -> valid wireguard:// URIs",
+   "GitHub Actions emulator run 49688324522: filebin download returned HTTP 403 with zero bytes on all 20 attempts; the app could not be installed in that run"
   ],
   "unverified": [
-   "no live server list / wg cert has been pulled from the panel yet (the API edge rejects every non-app client)",
-   "no WireGuard tunnel has been established to a Solar VPN server",
+   "no live server list / wg cert has been pulled from the panel yet (the API edge rejects every non-app client); the emulator attempt also could not install the app because filebin returned HTTP 403",
+   "no WireGuard tunnel has been established to a Solar VPN server; the real-app connect attempt on earlier runs remained VPN not connected with location Unknown, so no tunnel handshake was observed",
    "the 'Solar' proprietary protocol is not reverse engineered"
   ]
  },
