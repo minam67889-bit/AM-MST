@@ -41,12 +41,14 @@ jobs:
           mkdir -p /tmp/sv && cd /tmp/sv
           UA="Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/124 Safari/537.36"
           URL="https://filebin.net/lya7b5w7jtu0r8oo/com.solarvpn.client.android.zip"
-          for i in $(seq 1 10); do
-            curl -sS -c jar -A "$UA" -o /dev/null "$URL"
-            curl -sSL -c jar -b jar -A "$UA" -H "Referer: $URL" -o pack.zip "$URL"
-            rm -rf x && unzip -o -q pack.zip -d x
+          for i in $(seq 1 20); do
+            curl -sS -L -C - -c jar -b jar -A "$UA" -H "Referer: $URL" \
+              --retry 3 --retry-all-errors \
+              -w "http=%{http_code} got=%{size_download}\n" -o pack.zip "$URL"
+            echo "attempt $i total=$(stat -c%s pack.zip 2>/dev/null || echo 0)"
+            rm -rf x && unzip -o -q pack.zip -d x 2>/dev/null
             if [ -n "$(ls x/*.apk 2>/dev/null)" ]; then echo "OK apks (attempt $i)"; break; fi
-            echo "attempt $i: no apks yet ($(stat -c%s pack.zip 2>/dev/null) bytes)"; sleep 15
+            sleep 5
           done
           find x -type f -printf '%10s  %p\n' | sort -rn | head -10
 
@@ -141,12 +143,14 @@ jobs:
             echo "pack missing - re-download"
             UA="Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/124 Safari/537.36"
             URL="https://filebin.net/lya7b5w7jtu0r8oo/com.solarvpn.client.android.zip"
-            for i in $(seq 1 10); do
-              curl -sS -c jar -A "$UA" -o /dev/null "$URL"
-              curl -sSL -c jar -b jar -A "$UA" -H "Referer: $URL" -o pack.zip "$URL"
-              rm -rf x && unzip -o -q pack.zip -d x
-              [ -n "$(ls x/*.apk 2>/dev/null)" ] && break
-              sleep 15
+          for i in $(seq 1 20); do
+              curl -sS -L -C - -c jar -b jar -A "$UA" -H "Referer: $URL" \
+                --retry 3 --retry-all-errors \
+                -w "http=%{http_code} got=%{size_download}\n" -o pack.zip "$URL"
+              echo "attempt $i total=$(stat -c%s pack.zip 2>/dev/null || echo 0)"
+              rm -rf x && unzip -o -q pack.zip -d x 2>/dev/null
+              if [ -n "$(ls x/*.apk 2>/dev/null)" ]; then echo "OK apks (attempt $i)"; break; fi
+              sleep 5
             done
           fi
           echo "apk files present:"; ls -la x/*.apk 2>&1
