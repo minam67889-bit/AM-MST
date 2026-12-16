@@ -1,8 +1,8 @@
+go: finding module for package golang.org/x/net/http2/hpack
 go: finding module for package github.com/refraction-networking/utls
 go: finding module for package golang.org/x/net/http2
-go: finding module for package golang.org/x/net/http2/hpack
-go: downloading golang.org/x/net v0.65.0
 go: downloading github.com/refraction-networking/utls v1.8.2
+go: downloading golang.org/x/net v0.65.0
 go: found github.com/refraction-networking/utls in github.com/refraction-networking/utls v1.8.2
 go: found golang.org/x/net/http2 in golang.org/x/net v0.65.0
 go: found golang.org/x/net/http2/hpack in golang.org/x/net v0.65.0

@@ -1,4 +1,4 @@
-Archive:  x/com.solarvpn.client.android.20.apk
+Archive:  x/com.solarvpn.client.android.apk
   Length      Date    Time    Name
 ---------  ---------- -----   ----
     20652  1981-01-01 01:01   AndroidManifest.xml
