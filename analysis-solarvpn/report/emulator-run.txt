@@ -24,10 +24,10 @@ Loading package information...                                                  
 solar
 + ls -la /home/runner/.android/avd/
 total 16
-drwxr-xr-x 3 runner runner 4096 Dec 15 23:57 .
-drwxr-xr-x 3 runner runner 4096 Dec 15 23:57 ..
-drwxr-xr-x 2 runner runner 4096 Dec 15 23:57 solar.avd
--rw-r--r-- 1 runner runner  105 Dec 15 23:57 solar.ini
+drwxr-xr-x 3 runner runner 4096 Dec 16 00:30 .
+drwxr-xr-x 3 runner runner 4096 Dec 16 00:30 ..
+drwxr-xr-x 2 runner runner 4096 Dec 16 00:30 solar.avd
+-rw-r--r-- 1 runner runner  105 Dec 16 00:30 solar.ini
 + sudo apt-get update -qq
 + sudo apt-get install -y -qq libgl1 libnss3 libxcomposite1 libxdamage1 libxrandr2 libgbm1 libglib2.0-0 libasound2t64 libpulse0
 + sudo apt-get install -y -qq libasound2 libgl1-mesa-glx
@@ -37,9 +37,9 @@ accel:
 KVM (version 12) is installed and usable.
 accel
 + ls -l /dev/kvm
-crw-rw-rw- 1 root kvm 10, 232 Dec 15 23:56 /dev/kvm
-+ echo 'emulator pid 3050'
-emulator pid 3050
+crw-rw-rw- 1 root kvm 10, 232 Dec 16 00:26 /dev/kvm
++ echo 'emulator pid 3081'
+emulator pid 3081
 + timeout 420 adb wait-for-device
 + emulator -avd solar -no-window -no-snapshot -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none -camera-front none -memory 3072 -no-metrics -partition-size 4096 -verbose
 * daemon not running; starting now at tcp:5037
@@ -61,72 +61,125 @@ native bridge: libndk_translation.so
 + '[' '' = 1 ']'
 + sleep 10
 + for i in $(seq 1 54)
-++ adb shell getprop sys.boot_completed
-++ tr -d '\r'
-+ boot=
-+ '[' '' = 1 ']'
-+ sleep 10
-+ for i in $(seq 1 54)
 ++ tr -d '\r'
 ++ adb shell getprop sys.boot_completed
 + boot=
 + '[' '' = 1 ']'
 + sleep 10
 + for i in $(seq 1 54)
-++ adb shell getprop sys.boot_completed
 ++ tr -d '\r'
-+ boot=
-+ '[' '' = 1 ']'
-+ sleep 10
-+ for i in $(seq 1 54)
 ++ adb shell getprop sys.boot_completed
-++ tr -d '\r'
-+ boot=
-+ '[' '' = 1 ']'
-+ sleep 10
-+ for i in $(seq 1 54)
-++ adb shell getprop sys.boot_completed
-++ tr -d '\r'
 + boot=1
 + '[' 1 = 1 ']'
 + break
 + echo boot_completed=1
 boot_completed=1
 + tail -30 /tmp/emulator.log
-/buildbot/src/googleplex-android/emu-37-3-release/hardware/google/gfxstream/host/gl/glestranslator/gles_v2/gles_v30_imp.cpp:internal_glFenceSync:465 error invalid GLESv2 context version
-/buildbot/src/googleplex-android/emu-37-3-release/hardware/google/gfxstream/host/gl/glestranslator/gles_v2/gles_v30_imp.cpp:internal_glFenceSync:465 error invalid GLESv2 context version
-ERROR        | Failed to create EGL fence sync: 12288
-/buildbot/src/googleplex-android/emu-37-3-release/hardware/google/gfxstream/host/gl/glestranslator/gles_v2/gles_v30_imp.cpp:internal_glFenceSync:465 error invalid GLESv2 context version
-/buildbot/src/googleplex-android/emu-37-3-release/hardware/google/gfxstream/host/gl/glestranslator/gles_v2/gles_v30_imp.cpp:internal_glFenceSync:465 error invalid GLESv2 context version
-ERROR        | Failed to create EGL fence sync: 12288
-/buildbot/src/googleplex-android/emu-37-3-release/hardware/google/gfxstream/host/gl/glestranslator/gles_v2/gles_v30_imp.cpp:internal_glFenceSync:465 error invalid GLESv2 context version
-/buildbot/src/googleplex-android/emu-37-3-release/hardware/google/gfxstream/host/gl/glestranslator/gles_v2/gles_v30_imp.cpp:internal_glFenceSync:465 error invalid GLESv2 context version
-ERROR        | Failed to create EGL fence sync: 12288
-/buildbot/src/googleplex-android/emu-37-3-release/hardware/google/gfxstream/host/gl/glestranslator/gles_v2/gles_v30_imp.cpp:internal_glFenceSync:465 error invalid GLESv2 context version
-/buildbot/src/googleplex-android/emu-37-3-release/hardware/google/gfxstream/host/gl/glestranslator/gles_v2/gles_v30_imp.cpp:internal_glFenceSync:465 error invalid GLESv2 context version
-ERROR        | Failed to create EGL fence sync: 12288
-/buildbot/src/googleplex-android/emu-37-3-release/hardware/google/gfxstream/host/gl/glestranslator/gles_v2/gles_v30_imp.cpp:internal_glFenceSync:465 error invalid GLESv2 context version
-/buildbot/src/googleplex-android/emu-37-3-release/hardware/google/gfxstream/host/gl/glestranslator/gles_v2/gles_v30_imp.cpp:internal_glFenceSync:465 error invalid GLESv2 context version
-ERROR        | Failed to create EGL fence sync: 12288
-/buildbot/src/googleplex-android/emu-37-3-release/hardware/google/gfxstream/host/gl/glestranslator/gles_v2/gles_v30_imp.cpp:internal_glFenceSync:465 error invalid GLESv2 context version
-/buildbot/src/googleplex-android/emu-37-3-release/hardware/google/gfxstream/host/gl/glestranslator/gles_v2/gles_v30_imp.cpp:internal_glFenceSync:465 error invalid GLESv2 context version
-ERROR        | Failed to create EGL fence sync: 12288
-/buildbot/src/googleplex-android/emu-37-3-release/hardware/google/gfxstream/host/gl/glestranslator/gles_v2/gles_v30_imp.cpp:internal_glFenceSync:465 error invalid GLESv2 context version
-/buildbot/src/googleplex-android/emu-37-3-release/hardware/google/gfxstream/host/gl/glestranslator/gles_v2/gles_v30_imp.cpp:internal_glFenceSync:465 error invalid GLESv2 context version
-ERROR        | Failed to create EGL fence sync: 12288
-/buildbot/src/googleplex-android/emu-37-3-release/hardware/google/gfxstream/host/gl/glestranslator/gles_v2/gles_v30_imp.cpp:internal_glFenceSync:465 error invalid GLESv2 context version
-/buildbot/src/googleplex-android/emu-37-3-release/hardware/google/gfxstream/host/gl/glestranslator/gles_v2/gles_v30_imp.cpp:internal_glFenceSync:465 error invalid GLESv2 context version
-ERROR        | Failed to create EGL fence sync: 12288
-DEBUG   | Waiting for exit signal RenderThread @0x5b48ade554a0
-DEBUG   | Waiting for exit signal RenderThread @0x5b48ade55c20
-DEBUG   | ColorBuffer 41, 1243x1024, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 5095424, type: 0, props: 15 / 1]
-DEBUG   | ColorBuffer 43, 1080x63, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 276480, type: 0, props: 15 / 1]
-DEBUG   | ColorBuffer 45, 1243x1024, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 5095424, type: 0, props: 15 / 1]
-DEBUG   | ColorBuffer 46, 1243x1024, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 5095424, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 57, 76x82, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 24928, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 58, 76x82, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 24928, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 59, 76x82, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 24928, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 60, 76x82, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 24928, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 61, 76x82, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 24928, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 62, 1080x126, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 544320, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 63, 1080x63, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 276480, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 64, 1080x1920, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 8294400, type: 0, props: 15 / 1]
+VERBOSE | Created RenderThread. Active RenderThreads: 16
+DEBUG   | Started new RenderThread (total 16) @0x6536be140b40
+VERBOSE | glReadPixels seems OK for tex(internal:0x8058 fmt:0x1908 type:0x1401) read(fmt:0x1908 type:0x1401).
+DEBUG   | ColorBuffer 65, 76x82, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 24928, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 66, 76x82, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 24928, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 67, 76x82, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 24928, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 68, 76x82, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 24928, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 69, 76x82, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 24928, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 70, 76x82, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 24928, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 71, 1080x1920, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 8294400, type: 0, props: 15 / 1]
+VERBOSE | Created RenderThread. Active RenderThreads: 17
+DEBUG   | Started new RenderThread (total 17) @0x6536ce1b8f00
+DEBUG   | ColorBuffer 74, 1x1, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 16, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 75, 76x82, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 24928, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 76, 76x82, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 24928, type: 0, props: 15 / 1]
+VERBOSE | Created RenderThread. Active RenderThreads: 18
+DEBUG   | Started new RenderThread (total 18) @0x6536bd991e00
+DEBUG   | ColorBuffer 77, 38x38, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 5776, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 78, 76x82, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 24928, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 79, 76x82, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 24928, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 80, 76x82, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 24928, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 82, 76x82, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 24928, type: 0, props: 15 / 1]
 + adb shell getprop ro.build.version.release
 11
 + set +x
 === install all splits (arm64 libs ride the ARM translation if present)
+pack missing - re-download
+[pack.zip]
+  End-of-central-directory signature not found.  Either this file is not
+  a zipfile, or it constitutes one disk of a multi-part archive.  In the
+  latter case the central directory and zipfile comment will be found on
+  the last disk(s) of this archive.
+unzip:  cannot find zipfile directory in one of pack.zip or
+        pack.zip.zip, and cannot find pack.zip.ZIP, period.
+[pack.zip]
+  End-of-central-directory signature not found.  Either this file is not
+  a zipfile, or it constitutes one disk of a multi-part archive.  In the
+  latter case the central directory and zipfile comment will be found on
+  the last disk(s) of this archive.
+unzip:  cannot find zipfile directory in one of pack.zip or
+        pack.zip.zip, and cannot find pack.zip.ZIP, period.
+[pack.zip]
+  End-of-central-directory signature not found.  Either this file is not
+  a zipfile, or it constitutes one disk of a multi-part archive.  In the
+  latter case the central directory and zipfile comment will be found on
+  the last disk(s) of this archive.
+unzip:  cannot find zipfile directory in one of pack.zip or
+        pack.zip.zip, and cannot find pack.zip.ZIP, period.
+[pack.zip]
+  End-of-central-directory signature not found.  Either this file is not
+  a zipfile, or it constitutes one disk of a multi-part archive.  In the
+  latter case the central directory and zipfile comment will be found on
+  the last disk(s) of this archive.
+unzip:  cannot find zipfile directory in one of pack.zip or
+        pack.zip.zip, and cannot find pack.zip.ZIP, period.
+[pack.zip]
+  End-of-central-directory signature not found.  Either this file is not
+  a zipfile, or it constitutes one disk of a multi-part archive.  In the
+  latter case the central directory and zipfile comment will be found on
+  the last disk(s) of this archive.
+unzip:  cannot find zipfile directory in one of pack.zip or
+        pack.zip.zip, and cannot find pack.zip.ZIP, period.
+[pack.zip]
+  End-of-central-directory signature not found.  Either this file is not
+  a zipfile, or it constitutes one disk of a multi-part archive.  In the
+  latter case the central directory and zipfile comment will be found on
+  the last disk(s) of this archive.
+unzip:  cannot find zipfile directory in one of pack.zip or
+        pack.zip.zip, and cannot find pack.zip.ZIP, period.
+[pack.zip]
+  End-of-central-directory signature not found.  Either this file is not
+  a zipfile, or it constitutes one disk of a multi-part archive.  In the
+  latter case the central directory and zipfile comment will be found on
+  the last disk(s) of this archive.
+unzip:  cannot find zipfile directory in one of pack.zip or
+        pack.zip.zip, and cannot find pack.zip.ZIP, period.
+[pack.zip]
+  End-of-central-directory signature not found.  Either this file is not
+  a zipfile, or it constitutes one disk of a multi-part archive.  In the
+  latter case the central directory and zipfile comment will be found on
+  the last disk(s) of this archive.
+unzip:  cannot find zipfile directory in one of pack.zip or
+        pack.zip.zip, and cannot find pack.zip.ZIP, period.
+[pack.zip]
+  End-of-central-directory signature not found.  Either this file is not
+  a zipfile, or it constitutes one disk of a multi-part archive.  In the
+  latter case the central directory and zipfile comment will be found on
+  the last disk(s) of this archive.
+unzip:  cannot find zipfile directory in one of pack.zip or
+        pack.zip.zip, and cannot find pack.zip.ZIP, period.
+[pack.zip]
+  End-of-central-directory signature not found.  Either this file is not
+  a zipfile, or it constitutes one disk of a multi-part archive.  In the
+  latter case the central directory and zipfile comment will be found on
+  the last disk(s) of this archive.
+unzip:  cannot find zipfile directory in one of pack.zip or
+        pack.zip.zip, and cannot find pack.zip.ZIP, period.
 apk files present:
 ls: cannot access 'x/*.apk': No such file or directory
 ls: cannot access 'x/*.apk': No such file or directory
