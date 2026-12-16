@@ -150,8 +150,8 @@ DEBUG   | FeatureControl::initGuestFeatureAndParseDefault: XrStatusLed = on
 DEBUG   | Could not read feature patterns file /home/runner/.android/emu-last-feature-flags.protobuf into string, failed.
 DEBUG   | Could not find downloaded feature flags, trying /home/runner/android-sdk/emulator/lib/emu-original-feature-flags.protobuf
 DEBUG   | Failed to parse '/home/runner/android-sdk/emulator/lib/emu-original-feature-flags.protobuf' file in binary mode, retrying in text mode
-DEBUG   | Downloading new feature patterns.
 DEBUG   | autoconfig: -kernel /home/runner/android-sdk/system-images/android-30/google_apis/x86_64//kernel-ranchu
+DEBUG   | Downloading new feature patterns.
 DEBUG   | Target arch = 'x86_64'
 DEBUG   | Auto-detect: Kernel image requires new device naming scheme.
 DEBUG   | Auto-detect: Kernel does not support YAFFS2 partitions.
@@ -191,12 +191,18 @@ INFO         |   Checking: hasSufficientHwGpu
 INFO         |      Ok: Hardware GPU compatibility checks are not required
 INFO         |   Checking: hasSufficientSystem
 INFO         |      Ok: System requirements to run avd: `solar` are met
-DEBUG   | Starting hostapd main loop.
 DEBUG   | found magic skin width=1080 height=1920 bpp=32
 
-DEBUG   | FeatureControl::setIfNotOverriden: QuickbootFileBacked is changed to disabled
 WARNING      | Feature QuickbootFileBacked is disabled due to stability issues, if you really want that, the environment variable ANDROID_EMU_FORCE_QUICKBOOT_FILE_BACKED need to set to 1
+DEBUG   | FeatureControl::setIfNotOverriden: QuickbootFileBacked is changed to disabled
+DEBUG   | Starting hostapd main loop.
 DEBUG   | Creating ext4 userdata partition: /home/runner/.android/avd/../avd/solar.avd/data
+DEBUG   | path_copy_file: source file is un-readable: /home/runner/.android/adbkey.pub
+
+DEBUG   | path_copy_file: source file is un-readable: /home/runner/.android/adbkey
+
+DEBUG   | generate_key(/home/runner/.android/adbkey)...
+DEBUG   | Fall back to adbkey /home/runner/.android/adbkey successfully
 Creating filesystem with parameters:
     Size: 6442450944
     Block size: 4096
@@ -241,7 +247,7 @@ DEBUG   | Path:/home/runner/android-sdk/platform-tools/adb protocol version: 41
 DEBUG   | Path:/home/runner/android-sdk/platform-tools/adb protocol version: 41
 DEBUG   | emulator_window_framebuffer_create: 1080x1920
 
-INFO         | Storing crashdata in: /tmp/android-runner/emu-crash-37.3.10.db, detection is enabled for process: 3081
+INFO         | Storing crashdata in: /tmp/android-runner/emu-crash-37.3.10.db, detection is enabled for process: 3094
 DEBUG   | FeatureControl::setIfNotOverridenOrGuestDisabled: GLESDynamicVersion is changed to enabled
 INFO         | Initializing gfxstream backend
 INFO         | startOpenglesRendererImpl: gpu info
@@ -934,9 +940,9 @@ INFO         | 	 argv[86] = "8250.nr_uarts=1 clocksource=pit no_timer_check cons
 INFO         | 	 argv[87] = "-android-hw"
 INFO         | 	 argv[88] = "/home/runner/.android/avd/../avd/solar.avd/hardware-qemu.ini"
 INFO         | Concatenated QEMU options: /home/runner/android-sdk/emulator/qemu/linux-x86_64/qemu-system-x86_64-headless -dns-server 127.0.0.53 -no-audio -serial null -device goldfish_pstore,addr=0xff018000,size=0x10000,file=/home/runner/.android/avd/../avd/solar.avd/data/misc/pstore/pstore.bin -cpu android64 -enable-kvm -smp cores=2 -m 3072 -lcd-density 420 -object iothread,id=disk-iothread -nodefaults -kernel /home/runner/android-sdk/system-images/android-30/google_apis/x86_64//kernel-ranchu -initrd /home/runner/android-sdk/system-images/android-30/google_apis/x86_64//ramdisk.img -drive if=none,index=0,id=system,file=/home/runner/android-sdk/system-images/android-30/google_apis/x86_64//system.img,read-only -device virtio-blk-pci,drive=system,iothread=disk-iothread,modern-pio-notify -drive if=none,index=1,id=cache,file=/home/runner/.android/avd/../avd/solar.avd/cache.img.qcow2,overlap-check=none,cache=unsafe,l2-cache-size=1048576 -device virtio-blk-pci,drive=cache,iothread=disk-iothread,modern-pio-notify -drive if=none,index=2,id=userdata,file=/home/runner/.android/avd/../avd/solar.avd/userdata-qemu.img.qcow2,overlap-check=none,cache=unsafe,l2-cache-size=1048576 -device virtio-blk-pci,drive=userdata,iothread=disk-iothread,modern-pio-notify -drive if=none,index=3,id=encrypt,file=/home/runner/.android/avd/../avd/solar.avd/encryptionkey.img.qcow2,overlap-check=none,cache=unsafe,l2-cache-size=1048576 -device virtio-blk-pci,drive=encrypt,iothread=disk-iothread,modern-pio-notify -drive if=none,index=4,id=vendor,file=/home/runner/android-sdk/system-images/android-30/google_apis/x86_64//vendor.img,read-only -device virtio-blk-pci,drive=vendor,iothread=disk-iothread,modern-pio-notify -netdev user,id=mynet -device virtio-net-pci,netdev=mynet -device virtio-rng-pci -show-cursor -device virtio_input_multi_touch_pci_1 -device virtio_input_multi_touch_pci_2 -device virtio_input_multi_touch_pci_3 -device virtio_input_multi_touch_pci_4 -device virtio_input_multi_touch_pci_5 -device virtio_input_multi_touch_pci_6 -device virtio_input_multi_touch_pci_7 -device virtio_input_multi_touch_pci_8 -device virtio_input_multi_touch_pci_9 -device virtio_input_multi_touch_pci_10 -device virtio_input_multi_touch_pci_11 -device virtio-keyboard-pci -netdev user,id=virtio-wifi,dhcpstart=10.0.2.16 -device virtio-wifi-pci,netdev=virtio-wifi -L /home/runner/android-sdk/emulator/lib/pc-bios -soundhw hda:input=off -vga none -append '8250.nr_uarts=1 clocksource=pit no_timer_check console=0 mac80211_hwsim.radios=1 loop.max_part=7 ramoops.mem_address=0xff018000 ramoops.mem_size=0x10000 memmap=0x10000$0xff018000 printk.devkmsg=on android.bootanim=0 android.qemud=1 androidboot.boot_devices=pci0000:00/0000:00:03.0 pci0000:00/0000:00:06.0 androidboot.hardware=ranchu androidboot.hardware.vulkan=ranchu androidboot.serialno=EMULATOR37X3X10X0 androidboot.vbmeta.digest=fe75c2a5d8acc56679b9ff248d9bbb4830bcd72c5bca68461d9e9de20914a4e1 androidboot.vbmeta.hash_alg=sha256 androidboot.vbmeta.size=6144 qemu=1 qemu.avd_name=solar qemu.camera_hq_edge_processing=0 qemu.camera_protocol_ver=1 qemu.dalvik.vm.heapsize=576m qemu.encrypt=1 qemu.gles=1 qemu.gltransport=pipe qemu.gltransport.drawFlushInterval=800 qemu.hwcodec.avcdec=2 qemu.hwcodec.hevcdec=2 qemu.hwcodec.vpxdec=2 qemu.opengles.version=196608 qemu.settings.system.screen_off_timeout=2147483647 qemu.skin=1080x1920 qemu.uirenderer=skiagl qemu.virtiowifi=1 qemu.vsync=60' -android-hw /home/runner/.android/avd/../avd/solar.avd/hardware-qemu.ini
+DEBUG   | Exited a loader RenderThread @0x59b62a9aef00
 DEBUG   | Android qemu version 37.3.10.0 (build_id 16970787) (CL:N/A)
 DEBUG   | Starting QEMU main loop
-DEBUG   | Exited a loader RenderThread @0x6536b1506f00
 DEBUG   | Adding boot property: 'ro.opengles.version' = '196608'
 DEBUG   | Adding boot property: 'qemu.sf.fake_camera' = 'none'
 DEBUG   | Adding boot property: 'qemu.adb.secure' = '1'
@@ -952,7 +958,7 @@ DEBUG   | goldfish_events.have-lidswitch: false
 DEBUG   | goldfish_events.have-tabletmode: false
 DEBUG   | goldfish_events.have-touch: false
 DEBUG   | goldfish_events.have-multitouch: false
-WARNING: cannnot unmap ptr 0x78f0db801000 as it is in the protected range from 0x78f01b800000 to 0x78f0dba00000
+WARNING: cannnot unmap ptr 0x703fc2201000 as it is in the protected range from 0x703f02200000 to 0x703fc2400000
 INFO         | Monitoring duration of emulator setup.
 DEBUG   | Adding boot property: 'qemu.timezone' = 'Etc/UTC'
 DEBUG   | android_hw_fingerprint_init: fingerprint qemud listen service initialized
@@ -1024,10 +1030,10 @@ DEBUG   | (agc_manager_direct.cc:481): [agc] analog controller enabled: yes
 DEBUG   | (agc_manager_direct.cc:484): [agc] Min mic level: 12 (overridden: no)
 
 INFO         | Using security allow list from: /home/runner/android-sdk/emulator/lib/emulator_access.json
-INFO         | The active JSON Web Key Sets can be found here: /run/user/1001/avd/running/3081/jwks/e62bf481-ea2d-43e2-a3f3-0b0f09abc3bf/active.jwk
-INFO         | Scanning /run/user/1001/avd/running/3081/jwks/e62bf481-ea2d-43e2-a3f3-0b0f09abc3bf for jwk keys.
+INFO         | The active JSON Web Key Sets can be found here: /run/user/1001/avd/running/3094/jwks/0cb7a09d-ffd4-4369-a077-2c1613a79bd3/active.jwk
+INFO         | Scanning /run/user/1001/avd/running/3094/jwks/0cb7a09d-ffd4-4369-a077-2c1613a79bd3 for jwk keys.
 INFO         | Started GRPC server at 127.0.0.1:8554, security: Local, auth: +token
-INFO         | Advertising in: /run/user/1001/avd/running/pid_3081.ini
+INFO         | Advertising in: /run/user/1001/avd/running/pid_3094.ini
 INFO         | Successfully initialized netsim WiFi
 DEBUG   | emulator_window_fb_rotate
 DEBUG   | CMD_SET_DISPLAY_CONFIGS
@@ -1046,17 +1052,17 @@ DEBUG   | No repost: no last posted color buffer
 DEBUG   | Reposting thread dequeueing a CMD_REPAINT
 DEBUG   | Reposting framebuffer.
 DEBUG   | No repost: no last posted color buffer
-DEBUG   | config multidisplay with config.ini 0x0 0x0 0x0
 DEBUG   | Reposting thread dequeueing a CMD_REPAINT
-DEBUG   | ver_initialize: Setting search paths with 2 entries
 DEBUG   | Reposting framebuffer.
 DEBUG   | No repost: no last posted color buffer
+DEBUG   | config multidisplay with config.ini 0x0 0x0 0x0
+DEBUG   | ver_initialize: Setting search paths with 2 entries
 INFO         | emulatorSetupEnvironment: Environment scene is not required
 DEBUG   | No acpi ini file provided, using default
 DEBUG   | Crash info: sessionId=
 DEBUG   | Crash info: ro.build.fingerprint=google/sdk_gphone_x86_64/generic_x86_64_arm64:11/RSR1.240422.006/12134477:userdebug/dev-keys
-DEBUG   | Crash info: avd_space=88384729088
-DEBUG   | Crash info: free_ram=14570
+DEBUG   | Crash info: avd_space=92169158656
+DEBUG   | Crash info: free_ram=14380
 DEBUG   | Crash info: hw.gpu.enabled=yes
 DEBUG   | Crash info: cpu_cores=4
 DEBUG   | Crash info: PlayStore.enabled=false
@@ -1068,184 +1074,195 @@ DEBUG   | Crash info: hw.gpu.mode=swiftshader_indirect
 DEBUG   | Crash info: hw.lcd.height=1920
 DEBUG   | Crash info: disk.dataPartition.size=6442450944
 WARNING      | Failed to process .ini file /home/runner/.android/emu-update-last-check.ini for reading.
-DEBUG   | Failed to extract userId from Android Studio. Using emulator generated id=7696ae01-9d7f-4df8-a0c0-923a63339eee
+DEBUG   | Failed to extract userId from Android Studio. Using emulator generated id=32c49cd6-541a-4d68-bdc0-a843f52d9995
 WARNING      | Failed to process .ini file /home/runner/.android/emu-update-last-check.ini for reading.
 DEBUG   | No acpi ini file provided, using default
 VERBOSE | Created RenderThread. Active RenderThreads: 2
 VERBOSE | Destroyed RenderThread. Active RenderThreads: 1
-DEBUG   | Started new RenderThread (total 1) @0x6536beeb3e00
+DEBUG   | Started new RenderThread (total 1) @0x59b63d29da40
 VERBOSE | Created RenderThread. Active RenderThreads: 2
-DEBUG   | Started new RenderThread (total 2) @0x6536bd430960
+DEBUG   | Started new RenderThread (total 2) @0x59b62a9aef00
 VERBOSE | Created RenderThread. Active RenderThreads: 3
-DEBUG   | Started new RenderThread (total 3) @0x6536b1506f00
+DEBUG   | Started new RenderThread (total 3) @0x59b63d29de00
 DEBUG   | ColorBuffer 1, 1080x1920, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 8294400, type: 0, props: 15 / 1]
 DEBUG   | ColorBuffer 2, 1080x1920, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 8294400, type: 0, props: 15 / 1]
 DEBUG   | ColorBuffer 3, 1080x1920, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 8294400, type: 0, props: 15 / 1]
 VERBOSE | Created RenderThread. Active RenderThreads: 4
-DEBUG   | Started new RenderThread (total 4) @0x6536bd430b40
-DEBUG   | ColorBuffer 6, 1x1, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 16, type: 0, props: 15 / 1]
+DEBUG   | Started new RenderThread (total 4) @0x59b63bc26780
 VERBOSE | Created RenderThread. Active RenderThreads: 5
-DEBUG   | Started new RenderThread (total 5) @0x6536bd430f00
+DEBUG   | Started new RenderThread (total 5) @0x59b63bc26b40
+DEBUG   | ColorBuffer 6, 1x1, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 16, type: 0, props: 15 / 1]
 VERBOSE | Created RenderThread. Active RenderThreads: 6
-DEBUG   | Started new RenderThread (total 6) @0x6536bd4312c0
+DEBUG   | Started new RenderThread (total 6) @0x59b63bc272c0
 DEBUG   | _hwFingerprint_connect: connect finger print listen is called
 DEBUG   | got message from guest system fingerprint HAL
-DEBUG   | onGuestSendCommand: [0x6536bd7bdd40] Adb connected, start proxing data
+DEBUG   | onGuestSendCommand: [0x59b63c8e1a00] Adb connected, start proxing data
 VERBOSE | Created RenderThread. Active RenderThreads: 7
-DEBUG   | Started new RenderThread (total 7) @0x6536bd431c20
+DEBUG   | Started new RenderThread (total 7) @0x59b63bc27680
 VERBOSE | Created RenderThread. Active RenderThreads: 8
-DEBUG   | Started new RenderThread (total 8) @0x6536bd431680
+DEBUG   | Started new RenderThread (total 8) @0x59b63bc27a40
 DEBUG   | ColorBuffer 9, 1x1, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 16, type: 0, props: 15 / 1]
 DEBUG   | ColorBuffer 10, 1080x1920, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 8294400, type: 0, props: 15 / 1]
 VERBOSE | Created RenderThread. Active RenderThreads: 9
-DEBUG   | Started new RenderThread (total 9) @0x6536bd990000
+DEBUG   | Started new RenderThread (total 9) @0x59b63bc27e00
 DEBUG   | ColorBuffer 12, 1080x1920, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 8294400, type: 0, props: 15 / 1]
 DEBUG   | ColorBuffer 13, 1080x1920, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 8294400, type: 0, props: 15 / 1]
 VERBOSE | Created RenderThread. Active RenderThreads: 10
-DEBUG   | Started new RenderThread (total 10) @0x6536bd431a40
+DEBUG   | Started new RenderThread (total 10) @0x59b63cc0a1e0
 VERBOSE | Created RenderThread. Active RenderThreads: 11
-DEBUG   | Started new RenderThread (total 11) @0x6536bd991c20
+DEBUG   | Started new RenderThread (total 11) @0x59b63cc0a5a0
 VERBOSE | Created RenderThread. Active RenderThreads: 12
-DEBUG   | Started new RenderThread (total 12) @0x6536be141e00
-DEBUG   | ColorBuffer 18, 1x1, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 16, type: 0, props: 15 / 1]
-DEBUG   | ColorBuffer 20, 1243x1024, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 5095424, type: 0, props: 15 / 1]
+DEBUG   | Started new RenderThread (total 12) @0x59b63cd98960
+DEBUG   | ColorBuffer 17, 1243x1024, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 5095424, type: 0, props: 15 / 1]
 VERBOSE | Created RenderThread. Active RenderThreads: 13
-DEBUG   | Started new RenderThread (total 13) @0x6536bd9903c0
-DEBUG   | ColorBuffer 22, 1080x126, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 544320, type: 0, props: 15 / 1]
+DEBUG   | Started new RenderThread (total 13) @0x59b63bc26f00
+DEBUG   | ColorBuffer 20, 1x1, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 16, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 21, 1080x126, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 544320, type: 0, props: 15 / 1]
 DEBUG   | ColorBuffer 24, 1080x126, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 544320, type: 0, props: 15 / 1]
 DEBUG   | ColorBuffer 25, 1080x126, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 544320, type: 0, props: 15 / 1]
 DEBUG   | ColorBuffer 26, 1080x63, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 276480, type: 0, props: 15 / 1]
-DEBUG   | ColorBuffer 28, 1080x63, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 276480, type: 0, props: 15 / 1]
-DEBUG   | ColorBuffer 29, 1243x1024, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 5095424, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 28, 1243x1024, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 5095424, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 29, 1080x63, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 276480, type: 0, props: 15 / 1]
 DEBUG   | ColorBuffer 30, 1080x63, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 276480, type: 0, props: 15 / 1]
 DEBUG   | ColorBuffer 31, 1080x1920, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 8294400, type: 0, props: 15 / 1]
 DEBUG   | ColorBuffer 33, 1080x1920, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 8294400, type: 0, props: 15 / 1]
 DEBUG   | ColorBuffer 34, 1080x1920, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 8294400, type: 0, props: 15 / 1]
 DEBUG   | ColorBuffer 36, 1080x1920, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 8294400, type: 0, props: 15 / 1]
 DEBUG   | ColorBuffer 37, 1243x1024, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 5095424, type: 0, props: 15 / 1]
-DEBUG   | ColorBuffer 38, 1080x1920, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 8294400, type: 0, props: 15 / 1]
-DEBUG   | ColorBuffer 39, 1080x126, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 544320, type: 0, props: 15 / 1]
-DEBUG   | ColorBuffer 41, 76x82, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 24928, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 38, 1080x126, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 544320, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 40, 76x82, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 24928, type: 0, props: 15 / 1]
 VERBOSE | Created RenderThread. Active RenderThreads: 14
-DEBUG   | Started new RenderThread (total 14) @0x6536be141680
-DEBUG   | ColorBuffer 44, 1x1, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 16, type: 0, props: 15 / 1]
+DEBUG   | Started new RenderThread (total 14) @0x59b63cd992c0
+DEBUG   | ColorBuffer 43, 1x1, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 16, type: 0, props: 15 / 1]
 VERBOSE | Created RenderThread. Active RenderThreads: 15
-DEBUG   | Started new RenderThread (total 15) @0x6536ce1b90e0
+DEBUG   | Started new RenderThread (total 15) @0x59b63cc0b2c0
+DEBUG   | ColorBuffer 46, 76x82, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 24928, type: 0, props: 15 / 1]
 DEBUG   | ColorBuffer 47, 76x82, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 24928, type: 0, props: 15 / 1]
 DEBUG   | ColorBuffer 48, 76x82, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 24928, type: 0, props: 15 / 1]
 DEBUG   | ColorBuffer 49, 76x82, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 24928, type: 0, props: 15 / 1]
 DEBUG   | ColorBuffer 50, 76x82, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 24928, type: 0, props: 15 / 1]
-DEBUG   | ColorBuffer 51, 76x82, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 24928, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 51, 1080x1920, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 8294400, type: 0, props: 15 / 1]
 DEBUG   | ColorBuffer 52, 1080x126, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 544320, type: 0, props: 15 / 1]
 DEBUG   | ColorBuffer 53, 1080x63, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 276480, type: 0, props: 15 / 1]
 DEBUG   | ColorBuffer 55, 1080x63, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 276480, type: 0, props: 15 / 1]
-DEBUG   | ColorBuffer 56, 76x82, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 24928, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 56, 1080x63, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 276480, type: 0, props: 15 / 1]
 DEBUG   | ColorBuffer 57, 76x82, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 24928, type: 0, props: 15 / 1]
 DEBUG   | ColorBuffer 58, 76x82, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 24928, type: 0, props: 15 / 1]
 DEBUG   | ColorBuffer 59, 76x82, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 24928, type: 0, props: 15 / 1]
 DEBUG   | ColorBuffer 60, 76x82, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 24928, type: 0, props: 15 / 1]
 DEBUG   | ColorBuffer 61, 76x82, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 24928, type: 0, props: 15 / 1]
-DEBUG   | ColorBuffer 62, 1080x126, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 544320, type: 0, props: 15 / 1]
-DEBUG   | ColorBuffer 63, 1080x63, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 276480, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 62, 76x82, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 24928, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 63, 1080x126, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 544320, type: 0, props: 15 / 1]
+DEBUG   | Waiting for exit signal RenderThread @0x59b63cd992c0
 DEBUG   | ColorBuffer 64, 1080x1920, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 8294400, type: 0, props: 15 / 1]
 VERBOSE | Created RenderThread. Active RenderThreads: 16
-DEBUG   | Started new RenderThread (total 16) @0x6536be140b40
+DEBUG   | Exited a RenderThread @0x59b63cd992c0
+VERBOSE | Destroyed RenderThread. Active RenderThreads: 15
+DEBUG   | Started new RenderThread (total 15) @0x59b63cc0b860
 VERBOSE | glReadPixels seems OK for tex(internal:0x8058 fmt:0x1908 type:0x1401) read(fmt:0x1908 type:0x1401).
 DEBUG   | ColorBuffer 65, 76x82, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 24928, type: 0, props: 15 / 1]
-DEBUG   | ColorBuffer 66, 76x82, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 24928, type: 0, props: 15 / 1]
-DEBUG   | ColorBuffer 67, 76x82, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 24928, type: 0, props: 15 / 1]
-DEBUG   | ColorBuffer 68, 76x82, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 24928, type: 0, props: 15 / 1]
+VERBOSE | Created RenderThread. Active RenderThreads: 16
+DEBUG   | Started new RenderThread (total 16) @0x59b63cd992c0
+DEBUG   | ColorBuffer 68, 1x1, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 16, type: 0, props: 15 / 1]
 DEBUG   | ColorBuffer 69, 76x82, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 24928, type: 0, props: 15 / 1]
 DEBUG   | ColorBuffer 70, 76x82, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 24928, type: 0, props: 15 / 1]
-DEBUG   | ColorBuffer 71, 1080x1920, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 8294400, type: 0, props: 15 / 1]
-VERBOSE | Created RenderThread. Active RenderThreads: 17
-DEBUG   | Started new RenderThread (total 17) @0x6536ce1b8f00
-DEBUG   | ColorBuffer 74, 1x1, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 16, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 71, 76x82, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 24928, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 72, 76x82, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 24928, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 73, 76x82, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 24928, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 74, 76x82, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 24928, type: 0, props: 15 / 1]
 DEBUG   | ColorBuffer 75, 76x82, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 24928, type: 0, props: 15 / 1]
 DEBUG   | ColorBuffer 76, 76x82, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 24928, type: 0, props: 15 / 1]
-VERBOSE | Created RenderThread. Active RenderThreads: 18
-DEBUG   | Started new RenderThread (total 18) @0x6536bd991e00
-DEBUG   | ColorBuffer 77, 38x38, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 5776, type: 0, props: 15 / 1]
-DEBUG   | ColorBuffer 78, 76x82, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 24928, type: 0, props: 15 / 1]
-DEBUG   | ColorBuffer 79, 76x82, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 24928, type: 0, props: 15 / 1]
+VERBOSE | Created RenderThread. Active RenderThreads: 17
+DEBUG   | Started new RenderThread (total 17) @0x59b63cd990e0
+DEBUG   | ColorBuffer 79, 1x1, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 16, type: 0, props: 15 / 1]
 DEBUG   | ColorBuffer 80, 76x82, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 24928, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 81, 76x82, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 24928, type: 0, props: 15 / 1]
+VERBOSE | Created RenderThread. Active RenderThreads: 18
+DEBUG   | Started new RenderThread (total 18) @0x59b65479ad20
 DEBUG   | ColorBuffer 82, 76x82, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 24928, type: 0, props: 15 / 1]
 DEBUG   | ColorBuffer 83, 38x38, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 5776, type: 0, props: 15 / 1]
-DEBUG   | ColorBuffer 84, 42x42, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 7056, type: 0, props: 15 / 1]
-DEBUG   | ColorBuffer 86, 42x42, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 7056, type: 0, props: 15 / 1]
-DEBUG   | ColorBuffer 87, 138x138, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 76176, type: 0, props: 15 / 1]
-INFO         | Boot completed in 37584 ms
+INFO         | Boot completed in 33802 ms
 INFO         | Increasing screen off timeout, logcat buffer size to 2M.
+DEBUG   | ColorBuffer 85, 38x38, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 5776, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 86, 42x42, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 7056, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 88, 42x42, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 7056, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 89, 138x138, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 76176, type: 0, props: 15 / 1]
 VERBOSE | Created RenderThread. Active RenderThreads: 19
-DEBUG   | Started new RenderThread (total 19) @0x6536ce1b8b40
-DEBUG   | ColorBuffer 91, 1x1, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 16, type: 0, props: 15 / 1]
-DEBUG   | ColorBuffer 92, 138x138, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 76176, type: 0, props: 15 / 1]
-DEBUG   | ColorBuffer 93, 138x138, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 76176, type: 0, props: 15 / 1]
+DEBUG   | Started new RenderThread (total 19) @0x59b65586e3c0
+DEBUG   | ColorBuffer 93, 1x1, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 16, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 94, 138x138, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 76176, type: 0, props: 15 / 1]
 DEBUG   | ColorBuffer 95, 138x138, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 76176, type: 0, props: 15 / 1]
-DEBUG   | ColorBuffer 96, 1080x1920, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 8294400, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 97, 138x138, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 76176, type: 0, props: 15 / 1]
 DEBUG   | ColorBuffer 98, 1080x1920, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 8294400, type: 0, props: 15 / 1]
-DEBUG   | ColorBuffer 99, 1080x1920, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 8294400, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 100, 1080x1920, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 8294400, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 101, 1080x1920, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 8294400, type: 0, props: 15 / 1]
 VERBOSE | Created RenderThread. Active RenderThreads: 20
-DEBUG   | Started new RenderThread (total 20) @0x6536bd991860
-DEBUG   | ColorBuffer 102, 1x1, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 16, type: 0, props: 15 / 1]
-DEBUG   | ColorBuffer 103, 1080x1920, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 8294400, type: 0, props: 15 / 1]
-VERBOSE | Created RenderThread. Active RenderThreads: 21
-DEBUG   | Started new RenderThread (total 21) @0x6536bd991680
+DEBUG   | Started new RenderThread (total 20) @0x59b64eb510e0
+DEBUG   | ColorBuffer 104, 1x1, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 16, type: 0, props: 15 / 1]
 DEBUG   | ColorBuffer 105, 1080x1920, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 8294400, type: 0, props: 15 / 1]
-DEBUG   | ColorBuffer 106, 1080x1920, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 8294400, type: 0, props: 15 / 1]
-DEBUG   | Waiting for exit signal RenderThread @0x6536be141680
+VERBOSE | Created RenderThread. Active RenderThreads: 21
+DEBUG   | Started new RenderThread (total 21) @0x59b64eb512c0
+DEBUG   | ColorBuffer 107, 1080x1920, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 8294400, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 108, 1080x1920, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 8294400, type: 0, props: 15 / 1]
+DEBUG   | Waiting for exit signal RenderThread @0x59b63cd992c0
 DEBUG   | Registering pipe service multidisplay
-DEBUG   | MultiDisplayPipe created 0x6536bea760e0
+DEBUG   | MultiDisplayPipe created 0x59b63e27fdc0
 DEBUG   | MultiDisplayPipe recevied QUERY
 DEBUG   | MultiDisplayPipe send add id 0 width 1080 height 1920 dpi 0 flag 0
 VERBOSE | Created RenderThread. Active RenderThreads: 22
-DEBUG   | Exited a RenderThread @0x6536be141680
+DEBUG   | Exited a RenderThread @0x59b63cd992c0
 VERBOSE | Destroyed RenderThread. Active RenderThreads: 21
-DEBUG   | Started new RenderThread (total 21) @0x6536ce1b83c0
-DEBUG   | ColorBuffer 109, 32x32, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 4096, type: 0, props: 15 / 1]
+DEBUG   | Started new RenderThread (total 21) @0x59b65586e780
+DEBUG   | ColorBuffer 111, 32x32, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 4096, type: 0, props: 15 / 1]
 VERBOSE | Created RenderThread. Active RenderThreads: 22
-DEBUG   | Started new RenderThread (total 22) @0x6536be141680
-DEBUG   | ColorBuffer 112, 32x32, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 4096, type: 0, props: 15 / 1]
-DEBUG   | ColorBuffer 115, 1x1, VK_FORMAT_R5G6B5_UNORM_PACK16, Memory [size: 16, type: 0, props: 15 / 1]
-DEBUG   | ColorBuffer 118, 1x1, VK_FORMAT_R5G6B5_UNORM_PACK16, Memory [size: 16, type: 0, props: 15 / 1]
+DEBUG   | Started new RenderThread (total 22) @0x59b63cd992c0
+DEBUG   | ColorBuffer 114, 1x1, VK_FORMAT_R5G6B5_UNORM_PACK16, Memory [size: 16, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 117, 1x1, VK_FORMAT_R5G6B5_UNORM_PACK16, Memory [size: 16, type: 0, props: 15 / 1]
 VERBOSE | Created RenderThread. Active RenderThreads: 23
-DEBUG   | Started new RenderThread (total 23) @0x6536cf9f03c0
-DEBUG   | ColorBuffer 121, 32x32, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 4096, type: 0, props: 15 / 1]
-DEBUG   | ColorBuffer 124, 2x2, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 16, type: 0, props: 15 / 1]
-DEBUG   | ColorBuffer 127, 32x32, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 4096, type: 0, props: 15 / 1]
+DEBUG   | Started new RenderThread (total 23) @0x59b64eb51a40
+DEBUG   | ColorBuffer 120, 32x32, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 4096, type: 0, props: 15 / 1]
 VERBOSE | Created RenderThread. Active RenderThreads: 24
-DEBUG   | Started new RenderThread (total 24) @0x6536cf024000
-DEBUG   | ColorBuffer 130, 32x32, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 4096, type: 0, props: 15 / 1]
-DEBUG   | Waiting for exit signal RenderThread @0x6536cf024000
-DEBUG   | ColorBuffer 133, 32x32, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 4096, type: 0, props: 15 / 1]
-DEBUG   | ColorBuffer 136, 32x32, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 4096, type: 0, props: 15 / 1]
-DEBUG   | ColorBuffer 139, 32x32, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 4096, type: 0, props: 15 / 1]
+DEBUG   | Started new RenderThread (total 24) @0x59b63d8ae780
+DEBUG   | ColorBuffer 123, 32x32, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 4096, type: 0, props: 15 / 1]
 VERBOSE | Created RenderThread. Active RenderThreads: 25
-DEBUG   | Exited a RenderThread @0x6536cf024000
-VERBOSE | Destroyed RenderThread. Active RenderThreads: 24
-DEBUG   | Started new RenderThread (total 24) @0x6536cf0241e0
-DEBUG   | ColorBuffer 142, 32x32, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 4096, type: 0, props: 15 / 1]
-DEBUG   | Waiting for exit signal RenderThread @0x6536bd990000
-DEBUG   | Waiting for exit signal RenderThread @0x6536bd431680
-DEBUG   | Waiting for exit signal RenderThread @0x6536cf9f03c0
-VERBOSE | Created RenderThread. Active RenderThreads: 25
-DEBUG   | Exited a RenderThread @0x6536bd431680
-VERBOSE | Destroyed RenderThread. Active RenderThreads: 24
-DEBUG   | Exited a RenderThread @0x6536bd990000
-VERBOSE | Destroyed RenderThread. Active RenderThreads: 23
-DEBUG   | Exited a RenderThread @0x6536cf9f03c0
-VERBOSE | Destroyed RenderThread. Active RenderThreads: 22
-DEBUG   | Started new RenderThread (total 22) @0x6536ce1b81e0
-DEBUG   | ColorBuffer 145, 32x32, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 4096, type: 0, props: 15 / 1]
-VERBOSE | Created RenderThread. Active RenderThreads: 23
-DEBUG   | Started new RenderThread (total 23) @0x6536cf024000
-DEBUG   | ColorBuffer 148, 32x32, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 4096, type: 0, props: 15 / 1]
-VERBOSE | Created RenderThread. Active RenderThreads: 24
-DEBUG   | Started new RenderThread (total 24) @0x6536cf9f12c0
-DEBUG   | ColorBuffer 151, 2x2, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 16, type: 0, props: 15 / 1]
-DEBUG   | Waiting for exit signal RenderThread @0x6536ce1b81e0
-DEBUG   | ColorBuffer 154, 32x32, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 4096, type: 0, props: 15 / 1]
-DEBUG   | Waiting for exit signal RenderThread @0x6536cf9f12c0
-DEBUG   | Waiting for exit signal RenderThread @0x6536cf024000
-DEBUG   | Waiting for exit signal RenderThread @0x6536cf0241e0
-DEBUG   | Waiting for exit signal RenderThread @0x6536ce1b83c0
+DEBUG   | Started new RenderThread (total 25) @0x59b63d8afa40
+DEBUG   | ColorBuffer 126, 2x2, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 16, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 129, 32x32, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 4096, type: 0, props: 15 / 1]
+DEBUG   | Waiting for exit signal RenderThread @0x59b63d8ae780
+DEBUG   | ColorBuffer 132, 32x32, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 4096, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 135, 32x32, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 4096, type: 0, props: 15 / 1]
+VERBOSE | Created RenderThread. Active RenderThreads: 26
+DEBUG   | Exited a RenderThread @0x59b63d8ae780
+VERBOSE | Destroyed RenderThread. Active RenderThreads: 25
+DEBUG   | Started new RenderThread (total 25) @0x59b65586e5a0
+DEBUG   | ColorBuffer 138, 32x32, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 4096, type: 0, props: 15 / 1]
+VERBOSE | Created RenderThread. Active RenderThreads: 26
+DEBUG   | Started new RenderThread (total 26) @0x59b63d8ae780
+DEBUG   | ColorBuffer 141, 32x32, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 4096, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 144, 32x32, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 4096, type: 0, props: 15 / 1]
+DEBUG   | Waiting for exit signal RenderThread @0x59b63bc27e00
+DEBUG   | Waiting for exit signal RenderThread @0x59b63bc27a40
+VERBOSE | Created RenderThread. Active RenderThreads: 27
+DEBUG   | Exited a RenderThread @0x59b63bc27a40
+VERBOSE | Destroyed RenderThread. Active RenderThreads: 26
+DEBUG   | Exited a RenderThread @0x59b63bc27e00
+VERBOSE | Destroyed RenderThread. Active RenderThreads: 25
+DEBUG   | Started new RenderThread (total 25) @0x59b65586f4a0
+DEBUG   | ColorBuffer 147, 32x32, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 4096, type: 0, props: 15 / 1]
+DEBUG   | ColorBuffer 150, 32x32, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 4096, type: 0, props: 15 / 1]
+DEBUG   | Waiting for exit signal RenderThread @0x59b63d8afa40
+VERBOSE | Created RenderThread. Active RenderThreads: 26
+DEBUG   | Exited a RenderThread @0x59b63d8afa40
+VERBOSE | Destroyed RenderThread. Active RenderThreads: 25
+DEBUG   | Started new RenderThread (total 25) @0x59b63bc27e00
+DEBUG   | ColorBuffer 153, 2x2, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 16, type: 0, props: 15 / 1]
+VERBOSE | Created RenderThread. Active RenderThreads: 26
+DEBUG   | Started new RenderThread (total 26) @0x59b63d8afc20
+DEBUG   | ColorBuffer 156, 32x32, VK_FORMAT_R8G8B8A8_UNORM, Memory [size: 4096, type: 0, props: 15 / 1]
+DEBUG   | Waiting for exit signal RenderThread @0x59b65586f4a0
+DEBUG   | Waiting for exit signal RenderThread @0x59b63d8afc20
+DEBUG   | Waiting for exit signal RenderThread @0x59b63d8ae780
+DEBUG   | Waiting for exit signal RenderThread @0x59b65586e5a0
+DEBUG   | Waiting for exit signal RenderThread @0x59b64eb51a40
+DEBUG   | Waiting for exit signal RenderThread @0x59b65586e780
+DEBUG   | Waiting for exit signal RenderThread @0x59b63bc27e00
