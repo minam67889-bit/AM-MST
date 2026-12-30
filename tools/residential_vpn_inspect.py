@@ -41,6 +41,14 @@ def main() -> None:
             for pat,key in ((URL_RE,"urls"),(DOMAIN_RE,"domains"),(IPPORT_RE,"ip_ports"),(PATH_RE,"api_paths"),(PROTO_RE,"protocol_markers")):
                 for value in pat.findall(line):
                     value=value.rstrip(".,;:)")
+                    # Never publish URL query values or fragments: mobile clients
+                    # sometimes embed short-lived credentials in deep links.
+                    if key=="urls":
+                        from urllib.parse import urlsplit, urlunsplit
+                        u=urlsplit(value)
+                        value=urlunsplit((u.scheme,u.netloc,u.path,"[redacted]" if u.query else "", ""))
+                    elif key=="api_paths":
+                        value=value.split("?",1)[0].split("#",1)[0]
                     if key=="domains" and value.lower() in {"android.com","google.com","example.com","w3.org","schemas.android.com","xml.org","apache.org","kotlinlang.org"}:
                         continue
                     hits[key].add(value)

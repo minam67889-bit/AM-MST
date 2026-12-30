@@ -39,11 +39,17 @@ jobs:
       - name: Decode and inspect
         run: |
           set -euo pipefail
-          sudo apt-get update -qq
-          sudo apt-get install -y -qq apktool jadx default-jre-headless binutils
           mkdir -p /tmp/resvpn/apktool /tmp/resvpn/jadx analysis-residential/report
+          exec > >(tee /tmp/resvpn/decode.log) 2>&1
+          sudo apt-get update -qq
+          sudo apt-get install -y apktool default-jre-headless binutils unzip
+          curl -fSL --retry 3 --retry-all-errors -o /tmp/resvpn/jadx.zip \\
+            https://github.com/skylot/jadx/releases/download/v1.5.1/jadx-1.5.1.zip
+          unzip -q /tmp/resvpn/jadx.zip -d /tmp/resvpn/jadx-bin
+          chmod +x /tmp/resvpn/jadx-bin/bin/jadx
+          /tmp/resvpn/jadx-bin/bin/jadx --version
           apktool d -f -o /tmp/resvpn/apktool /tmp/resvpn/client.apk > /tmp/resvpn/apktool.log 2>&1
-          jadx --show-bad-code -d /tmp/resvpn/jadx /tmp/resvpn/client.apk > /tmp/resvpn/jadx.log 2>&1 || true
+          /tmp/resvpn/jadx-bin/bin/jadx --show-bad-code -d /tmp/resvpn/jadx /tmp/resvpn/client.apk > /tmp/resvpn/jadx.log 2>&1 || true
           {
             echo '## package / SDK / permissions'
             grep -E '<manifest|<uses-sdk|<uses-permission|<application|<service|<receiver|<provider' /tmp/resvpn/apktool/AndroidManifest.xml | head -250
@@ -74,6 +80,9 @@ jobs:
         if: always()
         run: |
           set -euo pipefail
+          mkdir -p analysis-residential/report
+          cp /tmp/resvpn/sha256.txt analysis-residential/report/source-sha256.txt 2>/dev/null || true
+          cp /tmp/resvpn/decode.log analysis-residential/report/decode-run.log 2>/dev/null || true
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add analysis-residential/report
