@@ -59,7 +59,7 @@ jobs:
           mkdir -p /tmp/resvpn/apktool /tmp/resvpn/jadx analysis-residential/report
           exec > >(tee /tmp/resvpn/decode.log) 2>&1
           sudo apt-get update -qq
-          sudo apt-get install -y apktool default-jre-headless binutils unzip
+          sudo apt-get install -y apktool default-jre-headless binutils unzip zip
           curl -fSL --retry 3 --retry-all-errors -o /tmp/resvpn/jadx.zip \
             https://github.com/skylot/jadx/releases/download/v1.5.1/jadx-1.5.1.zip
           unzip -q /tmp/resvpn/jadx.zip -d /tmp/resvpn/jadx-bin
