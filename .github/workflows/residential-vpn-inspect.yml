@@ -43,7 +43,7 @@ jobs:
           exec > >(tee /tmp/resvpn/decode.log) 2>&1
           sudo apt-get update -qq
           sudo apt-get install -y apktool default-jre-headless binutils unzip
-          curl -fSL --retry 3 --retry-all-errors -o /tmp/resvpn/jadx.zip \\
+          curl -fSL --retry 3 --retry-all-errors -o /tmp/resvpn/jadx.zip \
             https://github.com/skylot/jadx/releases/download/v1.5.1/jadx-1.5.1.zip
           unzip -q /tmp/resvpn/jadx.zip -d /tmp/resvpn/jadx-bin
           chmod +x /tmp/resvpn/jadx-bin/bin/jadx
