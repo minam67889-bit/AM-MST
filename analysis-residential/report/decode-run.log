@@ -64,7 +64,7 @@ Get:30 http://azure.archive.ubuntu.com/ubuntu jammy/universe amd64 libxmlunit-ja
 Get:31 http://azure.archive.ubuntu.com/ubuntu jammy/universe amd64 libxpp3-java all 1.1.4c-3 [292 kB]
 Get:32 http://azure.archive.ubuntu.com/ubuntu jammy-updates/universe amd64 libyaml-snake-java all 1.29-1ubuntu0.22.04.1 [314 kB]
 Get:33 http://azure.archive.ubuntu.com/ubuntu jammy/universe amd64 apktool all 2.5.0+dfsg.1-2build1 [212 kB]
-Fetched 64.3 MB in 4s (15.2 MB/s)
+Fetched 64.3 MB in 2s (30.2 MB/s)
 Selecting previously unselected package android-framework-res.
 (Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 263965 files and directories currently installed.)
 Preparing to unpack .../00-android-framework-res_1%3a10.0.0+r36-3_all.deb ...
@@ -345,15 +345,15 @@ No user sessions are running outdated binaries.
 No VM guests are running outdated hypervisor (qemu) binaries on this host.
   % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
                                  Dload  Upload   Total   Spent    Left  Speed
-  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
-100  110M  100  110M    0     0   136M      0 --:--:-- --:--:-- --:--:--  136M
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
+ 81  110M   81 90.3M    0     0   105M      0  0:00:01 --:--:--  0:00:01  105M100  110M  100  110M    0     0   111M      0 --:--:-- --:--:-- --:--:--  156M
 1.5.1
-scanned 1906 files; urls=37, domains=1705, endpoints=12, ip:ports=0, credential-field files=25
+scanned 1906 files; urls=37, domains=1252, endpoints=12, ip:ports=0, credential-field files=25
 apk sha256: ae948f0c63f7da6f9759a154dce63d08dfcd38083ef1563991c9b560536aae8d
 apktool: I: Copying META-INF/services directory
 INFO  - loading ...
 INFO  - processing ...
-INFO  - progress: 0 of 1009 (0%)INFO  - progress: 250 of 1009 (24%)INFO  - progress: 392 of 1009 (38%)INFO  - progress: 485 of 1009 (48%)INFO  - progress: 561 of 1009 (55%)INFO  - progress: 691 of 1009 (68%)INFO  - progress: 776 of 1009 (76%)INFO  - progress: 846 of 1009 (83%)                                                             ERROR - finished with errors, count: 3
+INFO  - progress: 0 of 1009 (0%)INFO  - progress: 238 of 1009 (23%)INFO  - progress: 304 of 1009 (30%)INFO  - progress: 417 of 1009 (41%)INFO  - progress: 485 of 1009 (48%)INFO  - progress: 519 of 1009 (51%)INFO  - progress: 591 of 1009 (58%)INFO  - progress: 682 of 1009 (67%)INFO  - progress: 758 of 1009 (75%)INFO  - progress: 813 of 1009 (80%)INFO  - progress: 957 of 1009 (94%)                                                             ERROR - finished with errors, count: 3
 ## URLs / domains / endpoints / protocols (credential values suppressed)
 files scanned: 1906
 
@@ -396,161 +396,161 @@ https://www.w3.org/Style/CSS/Test/Fonts/Ahem/
 https://youtrack.jetbrains.com/issue/KT-46465
 https://youtrack.jetbrains.com/issue/KT-55980
 
-### domains (1705)
-0.debH
-0.uoI
-0123456789.EE
-0150898.fromInteger
-0F.Fe
-0h.IyD
-1.FV
+### domains (1252)
 1.llvm.called
-1F.HxD
-1N.ST
-1e.AF
-2.rZO
-2P.QW
-5.Yzx
-6.Bl
-6A6.AnD
-6b.PV
-7.AND
-7F.FeFP
-7F.FeFe
-8.uDH
-8.ucH
-AA.AAAA
-AAConvexPathRenderer.cpp
-After.CombinedUsed
-After.New.Capacity
-After.New.External
-After.New.Used
-After.Old.Capacity
-After.Old.External
-After.Old.Used
-AndroidManifest.xml
-AppLifecycleState.detached
-AppLifecycleState.hidden
-AppLifecycleState.inactive
-AppLifecycleState.paused
-AppLifecycleState.resumed
-ArgumentError.value
-AtlasTextOp.cpp
-B.Dh
-B.FeF
-BackgroundIsolateBinaryMessenger.ensureInitialized
-BackgroundIsolateBinaryMessenger.instance
-BackgroundUse.g.kt
-Before.CombinedUsed
-Before.New.Capacity
-Before.New.External
-Before.New.Used
-Before.Old.Capacity
-Before.Old.External
-Before.Old.Used
-Bitmap.Config
-Bitmap.Config.valueOf
-Bitmap.copyPixelsFromBuffer
-Bitmap.createBitmap
-Boolean.value
-Brightness.dark
-Brightness.light
-Buffer.position
-Build.MANUFACTURER
-Build.MODEL
-Build.VERSION.RELEASE
-Byte.value
-ByteBuffer.allocateDirect
-ByteBuffer.array
-ByteBuffer.arrayOffset
-CallbackProxy.callback
-CancelHandler.UserSupplied
-Canvas.clipPath
-Canvas.drawAtlas
-Canvas.drawImage
-Canvas.drawImageNine
-Canvas.drawImageRect
-Canvas.drawPath
-Canvas.drawPicture
-Canvas.drawRawAtlas
-Canvas.drawShader
-Canvas.drawVertices
-Cargo.toml
-ChannelBuffers-class.html
-Char.code
-CharBuffer.array
-CharBuffer.arrayOffset
-Character.value
-Class.getComponentType
-Clipboard.getData
-Clipboard.hasStrings
-Clipboard.setData
-CommandBuffer.copyBufferToTexture
-CommandBuffer.copyTextureToBuffer
-CommandBuffer.copyTextureToTexture
-Configuration.Builder.setContentUriTriggerWorkersLimit
-ContextMenu.hideSystemContextMenu
-ContextMenu.onDismissSystemContextMenu
-ContextMenu.onPerformCustomAction
-ContextMenu.showSystemContextMenu
-CrossAxisAlignment.baseline
-D.FF
-D.Fd
-D.Hog
-D.IyD
-D.JzD
-D.hF
-D.xox
-D.yoy
-DebugProbes.kt
-DebugProbesKt.bin
-DefaultCupertinoLocalizations.delegate
-DefaultMaterialLocalizations.delegate
-DefaultSelectionStyle.fallback
-DefaultSelectionStyle.of
-DefaultTextStyle.fallback
-DefaultTextStyle.of
-Device.cpp
-DeviceOrientation.landscapeLeft
-DeviceOrientation.landscapeRight
-DeviceOrientation.portraitDown
-DeviceOrientation.portraitUp
-Directory.fromRawPath
-Dispatchers.Default
-Dispatchers.IO
-Dispatchers.Main
-Dispatchers.Main.immediate
-Dispatchers.shutdown
-Double.value
-DoubleBuffer.array
-DoubleBuffer.arrayOffset
-DownloadListener.onDownloadStart
-DrawMeshOp.cpp
-DynamicLibrary.codeAsset
-DynamicLibrary.executable
-DynamicLibrary.process
-E.fA
-F.FHF
-F.FRh
-F.FUF
-F.FXF
-F.Fl
-F.FxD
-F.H.IxDyD
-F.HF
-F.HxD
-F.HxDJ
-F.IyD
-F.IyDQ
-F.JzD
-F.dnd
-F3F.FS
-FieldAccessError.staticFieldAccessedWithoutIsolate
-File.fromRawPath
-FillRRectOp.cpp
-Float.value
-Float64List.fromList
-FloatBuffer.array
-FloatBuffer.arrayOffset
-FloatingActionButtonLocation.centerDocked
-FloatingActionButtonLocation.centerFloat
+1000.xyz
+1049.xyz
+107.xyz
+1139.xyz
+1141.xyz
+1142.xyz
+1240.xyz
+1309.yx
+1357.xyz
+1485.yx
+1726.yz
+1726.zy
+1871.xyz
+1873.xyz
+1874.xyz
+2098.yx
+21.wwww
+2226.yx
+2435.xyz
+2437.xyz
+2438.xyz
+2461.xyz
+2462.xyz
+2464.xyz
+2467.xyz
+2883.yx
+3011.yx
+318.xyz
+333.xyz
+3412.xyz
+3413.xyz
+539.xyz
+657.xyz
+758.xy
+80.xy
+80.xyz
+812.xy
+83.xyz
+830.yx
+932.xyz
+a.2.vx
+a.color
+a.eval
+a.pos
+a.tex
+a.xw
+a.xxx
+a.xy
+a.xyz
+a.yw
+a.yz
+a.zw
+aarch64.rs
+abbrev.debug
+abbrev.dwo.debug
+abbrev.rs
+about.hbs
+about.toml
+acquired.assertion
+add.cc.inc
+addr.debug
+addr.rs
+address.rs
+adjust.xy
+adjust.zw
+ae.svg
+aead.cc.inc
+aes.cc.inc
+aeshwclmulmovbe.rs
+agreement.rs
+akey.cc
+al.svg
+alg.block
+algor.cc
+algorithm.cc
+algorithm.rs
+all.cc
+alloc.cc
+allocation.cc
+allocation.dart
+allocator.cc
+alt.cc
+am.svg
+android.cc
+android.googlesource.com
+android.type.verbatim
+androidx.startup
+androidx.window.extensions
+androidx.window.sidecar
+androidx.work.systemjobscheduler
+androidx.work.util.id
+androidx.work.util.preferences
+androidx.work.workdb
+ao.svg
+api.flutter.dev
+app.apk
+ar.svg
+aranges.debug
+archive.cc
+arm.cc
+arm64.cc
+array.cc
+array.rs
+asciitilde.liga
+asn1.cc
+async.cc
+at.liga
+at.svg
+atlas.cc
+au.svg
+audioplayers.global
+auth.res.rep
+auth.res.ver
+auth.ver
+authority.rs
+az.svg
+b-c.xy
+b.eval
+b.xw
+b.xyz
+b.yw
+b.yz
+b.zw
+b.zy
+ba.svg
+backtrace.rs
+backtraces.debug
+bar.liga
+base.cc
+base.rs
+base64.rs
+baseline.prof
+baseline.profm
+bb.svg
+bcons.cc
+bd.svg
+be.svg
+bg.svg
+bh.svg
+bhcomp.rs
+bigint.rs
+bignum.rs
+bio.cc
+bitst.cc
+bitstr.cc
+block.rs
+bn.cc.inc
+bo.svg
+bool.hk
+both.cc
+br.svg
+braceleft.alt
+braceleft.alt.white
+braceright.alt
+braceright.alt.white
+braceright.liga

@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "android": {
+    "versionName": "1.0.13",
+    "versionCode": 13,
+    "minVersionCode": 13,
+    "apkUrl": "https://residential-vpn.b-cdn.net/residential-vpn-1.0.13.apk",
+    "sha256": "ae948f0c63f7da6f9759a154dce63d08dfcd38083ef1563991c9b560536aae8d",
+    "size": 72849215
+  },
+  "desktop": {
+    "minVersion": "1.0.13"
+  }
+}
