@@ -36,6 +36,23 @@ jobs:
           sed -n '1,80p' /tmp/resvpn/archive-list.txt
           test "$(stat -c%s /tmp/resvpn/client.apk)" -gt 100000
 
+      - name: Read the app's public version manifest
+        run: |
+          set -euo pipefail
+          mkdir -p analysis-residential/report
+          curl -fSL --retry 3 --retry-all-errors --connect-timeout 15 --max-time 60 \
+            -o /tmp/resvpn/version.json https://residential-vpn.b-cdn.net/version.json
+          python3 - <<'PY'
+          import hashlib, json, pathlib
+          meta=json.load(open('/tmp/resvpn/version.json'))
+          apk=pathlib.Path('/tmp/resvpn/client.apk').read_bytes()
+          expected=meta['android']['sha256']
+          actual=hashlib.sha256(apk).hexdigest()
+          assert actual==expected, (actual,expected)
+          pathlib.Path('analysis-residential/report/version.json').write_text(json.dumps(meta,indent=2)+chr(10))
+          print(f"version manifest confirms APK hash; Android version {meta['android']['versionName']} ({meta['android']['versionCode']}), {meta['android']['size']} bytes")
+          PY
+
       - name: Decode and inspect
         run: |
           set -euo pipefail

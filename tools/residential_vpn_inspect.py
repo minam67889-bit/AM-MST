@@ -8,7 +8,7 @@ from __future__ import annotations
 import argparse, json, pathlib, re, subprocess
 
 URL_RE = re.compile(r"https?://[A-Za-z0-9._~:/?#\[\]@!$&'()*+,;=%-]+", re.I)
-DOMAIN_RE = re.compile(r"(?<![\w.-])(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,}(?![\w.-])", re.I)
+DOMAIN_RE = re.compile(r"(?<![A-Za-z0-9.-])(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,24}(?![A-Za-z0-9.-])")
 IPPORT_RE = re.compile(r"(?<!\d)(?:(?:\d{1,3}\.){3}\d{1,3}|\[[0-9a-f:]+\]):\d{1,5}(?!\d)", re.I)
 PATH_RE = re.compile(r"(?<![\w])/(?:api|v\d|auth|config|server|vpn|proxy|node|location|subscription|client|connect|region|country|device)[A-Za-z0-9_./{}?=&%-]*", re.I)
 PROTO_RE = re.compile(r"wireguard|openvpn|shadowsocks|trojan|vless|vmess|hysteria2?|tuic|socks5?|http-connect|ssh-tunnel|residential|proxy", re.I)
