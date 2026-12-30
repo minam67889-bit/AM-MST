@@ -101,22 +101,38 @@ jobs:
       - name: Package decoded code and architecture note
         run: |
           set -euo pipefail
-          mkdir -p /tmp/resvpn/bundle/decompiled
-          cp -a /tmp/resvpn/apktool/AndroidManifest.xml /tmp/resvpn/bundle/decompiled/
-          cp -a /tmp/resvpn/apktool/res /tmp/resvpn/apktool/assets /tmp/resvpn/bundle/decompiled/ 2>/dev/null || true
-          find /tmp/resvpn/apktool -maxdepth 1 -type d -name 'smali*' -exec cp -a {} /tmp/resvpn/bundle/decompiled/ +
-          cp -a /tmp/resvpn/jadx/sources /tmp/resvpn/bundle/decompiled/jadx-sources 2>/dev/null || true
-          cp -a /tmp/resvpn/apktool/lib /tmp/resvpn/bundle/decompiled/native-libraries 2>/dev/null || true
-          cp analysis-residential/package/residential-vpn-architecture.md /tmp/resvpn/bundle/README-architecture.md
-          cat > /tmp/resvpn/bundle/decompile-status.txt <<'EOF'
-          APK identity verified against publisher version manifest before decode.
-          apktool output contains decoded Android resources, manifest and smali bytecode.
-          JADX Java reconstruction included where generated; Flutter Dart AOT is not reconstructed as Dart source.
-          Native .so files are extracted binaries, not successfully decompiled source.
-          EOF
-          (cd /tmp/resvpn && zip -qr residential-vpn-decompiled.zip bundle)
-          ls -lh /tmp/resvpn/residential-vpn-decompiled.zip
-          unzip -tq /tmp/resvpn/residential-vpn-decompiled.zip
+          python3 - <<'PY'
+          from pathlib import Path
+          import shutil, zipfile
+          root=Path('/tmp/resvpn')
+          bundle=root/'bundle'
+          out=bundle/'decompiled'
+          out.mkdir(parents=True, exist_ok=True)
+          sources=[(root/'apktool/AndroidManifest.xml',out/'AndroidManifest.xml'),
+                   (root/'apktool/res',out/'res'),(root/'apktool/assets',out/'assets'),
+                   (root/'apktool/lib',out/'native-libraries'),
+                   (root/'jadx/sources',out/'jadx-sources')]
+          for src,dst in sources:
+              if src.is_dir(): shutil.copytree(src,dst,dirs_exist_ok=True)
+              elif src.is_file(): shutil.copy2(src,dst)
+          for src in (root/'apktool').glob('smali*'):
+              if src.is_dir(): shutil.copytree(src,out/src.name,dirs_exist_ok=True)
+          guide=Path('analysis-residential/package/residential-vpn-architecture.md')
+          if not guide.is_file(): raise SystemExit(f'Missing architecture guide: {guide}')
+          shutil.copy2(guide,bundle/'README-architecture.md')
+          (bundle/'decompile-status.txt').write_text(
+              'APK hash verified against publisher manifest before decode.\\n'
+              'apktool output contains Android resources, manifest and smali bytecode.\\n'
+              'JADX Java reconstruction is included where generated. Flutter Dart AOT is not reconstructed as Dart source.\\n'
+              'Native .so files are extracted binaries, not successfully decompiled source.\\n')
+          files=[p for p in bundle.rglob('*') if p.is_file()]
+          if not files: raise SystemExit('Decoded bundle is empty')
+          archive=root/'residential-vpn-decompiled.zip'
+          with zipfile.ZipFile(archive,'w',zipfile.ZIP_DEFLATED,compresslevel=6) as z:
+              for p in files: z.write(p,p.relative_to(root))
+          with zipfile.ZipFile(archive) as z: assert z.testzip() is None
+          print(f'Created {archive}, files={len(files)}, bytes={archive.stat().st_size}')
+          PY
 
       - name: Upload decoded archive to Filebin
         run: |
