@@ -2,4 +2,4 @@ apk sha256: ae948f0c63f7da6f9759a154dce63d08dfcd38083ef1563991c9b560536aae8d
 apktool: I: Copying META-INF/services directory
 INFO  - loading ...
 INFO  - processing ...
-INFO  - progress: 0 of 1009 (0%)INFO  - progress: 299 of 1009 (29%)INFO  - progress: 484 of 1009 (47%)INFO  - progress: 582 of 1009 (57%)INFO  - progress: 740 of 1009 (73%)INFO  - progress: 860 of 1009 (85%)                                                             ERROR - finished with errors, count: 3
+INFO  - progress: 0 of 1009 (0%)INFO  - progress: 246 of 1009 (24%)INFO  - progress: 383 of 1009 (37%)INFO  - progress: 484 of 1009 (47%)INFO  - progress: 528 of 1009 (52%)INFO  - progress: 617 of 1009 (61%)INFO  - progress: 712 of 1009 (70%)INFO  - progress: 792 of 1009 (78%)INFO  - progress: 954 of 1009 (94%)                                                             ERROR - finished with errors, count: 3

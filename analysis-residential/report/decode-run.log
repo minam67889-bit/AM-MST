@@ -64,7 +64,7 @@ Get:30 http://azure.archive.ubuntu.com/ubuntu jammy/universe amd64 libxmlunit-ja
 Get:31 http://azure.archive.ubuntu.com/ubuntu jammy/universe amd64 libxpp3-java all 1.1.4c-3 [292 kB]
 Get:32 http://azure.archive.ubuntu.com/ubuntu jammy-updates/universe amd64 libyaml-snake-java all 1.29-1ubuntu0.22.04.1 [314 kB]
 Get:33 http://azure.archive.ubuntu.com/ubuntu jammy/universe amd64 apktool all 2.5.0+dfsg.1-2build1 [212 kB]
-Fetched 64.3 MB in 5s (13.2 MB/s)
+Fetched 64.3 MB in 2s (37.2 MB/s)
 Selecting previously unselected package android-framework-res.
 (Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 263965 files and directories currently installed.)
 Preparing to unpack .../00-android-framework-res_1%3a10.0.0+r36-3_all.deb ...
@@ -346,14 +346,14 @@ No VM guests are running outdated hypervisor (qemu) binaries on this host.
   % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
                                  Dload  Upload   Total   Spent    Left  Speed
   0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
- 97  110M   97  108M    0     0   162M      0 --:--:-- --:--:-- --:--:--  162M100  110M  100  110M    0     0   160M      0 --:--:-- --:--:-- --:--:--  100M
+ 17  110M   17 19.7M    0     0  45.8M      0  0:00:02 --:--:--  0:00:02 45.8M100  110M  100  110M    0     0   170M      0 --:--:-- --:--:-- --:--:--  419M
 1.5.1
 scanned 1906 files; urls=37, domains=60, endpoints=10, ip:ports=0, credential-field files=25
 apk sha256: ae948f0c63f7da6f9759a154dce63d08dfcd38083ef1563991c9b560536aae8d
 apktool: I: Copying META-INF/services directory
 INFO  - loading ...
 INFO  - processing ...
-INFO  - progress: 0 of 1009 (0%)INFO  - progress: 299 of 1009 (29%)INFO  - progress: 484 of 1009 (47%)INFO  - progress: 582 of 1009 (57%)INFO  - progress: 740 of 1009 (73%)INFO  - progress: 860 of 1009 (85%)                                                             ERROR - finished with errors, count: 3
+INFO  - progress: 0 of 1009 (0%)INFO  - progress: 246 of 1009 (24%)INFO  - progress: 383 of 1009 (37%)INFO  - progress: 484 of 1009 (47%)INFO  - progress: 528 of 1009 (52%)INFO  - progress: 617 of 1009 (61%)INFO  - progress: 712 of 1009 (70%)INFO  - progress: 792 of 1009 (78%)INFO  - progress: 954 of 1009 (94%)                                                             ERROR - finished with errors, count: 3
 ## URLs / domains / endpoints / protocols (credential values suppressed)
 files scanned: 1906
 
