@@ -104,7 +104,7 @@ jobs:
           mkdir -p /tmp/resvpn/bundle/decompiled
           cp -a /tmp/resvpn/apktool/AndroidManifest.xml /tmp/resvpn/bundle/decompiled/
           cp -a /tmp/resvpn/apktool/res /tmp/resvpn/apktool/assets /tmp/resvpn/bundle/decompiled/ 2>/dev/null || true
-          find /tmp/resvpn/apktool -maxdepth 1 -type d -name 'smali*' -exec cp -a {} /tmp/resvpn/bundle/decompiled/ \\;
+          find /tmp/resvpn/apktool -maxdepth 1 -type d -name 'smali*' -exec cp -a {} /tmp/resvpn/bundle/decompiled/ +
           cp -a /tmp/resvpn/jadx/sources /tmp/resvpn/bundle/decompiled/jadx-sources 2>/dev/null || true
           cp -a /tmp/resvpn/apktool/lib /tmp/resvpn/bundle/decompiled/native-libraries 2>/dev/null || true
           cp analysis-residential/package/residential-vpn-architecture.md /tmp/resvpn/bundle/README-architecture.md
