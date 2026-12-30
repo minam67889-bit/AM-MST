@@ -1,0 +1,87 @@
+name: Residential VPN - Android client inspection
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - ".github/workflows/residential-vpn-inspect.yml"
+      - "tools/residential_vpn_inspect.py"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: residential-vpn-inspect-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  inspect:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Download and verify the supplied Android APK
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/resvpn
+          URL='https://residential-vpn.b-cdn.net/residential-vpn.apk'
+          curl -fSL --retry 4 --retry-all-errors --connect-timeout 20 --max-time 600 \
+            -A 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/124 Safari/537.36' \
+            -o /tmp/resvpn/client.apk "$URL"
+          file /tmp/resvpn/client.apk
+          sha256sum /tmp/resvpn/client.apk | tee /tmp/resvpn/sha256.txt
+          unzip -tq /tmp/resvpn/client.apk
+          unzip -l /tmp/resvpn/client.apk > /tmp/resvpn/archive-list.txt
+          sed -n '1,80p' /tmp/resvpn/archive-list.txt
+          test "$(stat -c%s /tmp/resvpn/client.apk)" -gt 100000
+
+      - name: Decode and inspect
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq apktool jadx default-jre-headless binutils
+          mkdir -p /tmp/resvpn/apktool /tmp/resvpn/jadx analysis-residential/report
+          apktool d -f -o /tmp/resvpn/apktool /tmp/resvpn/client.apk > /tmp/resvpn/apktool.log 2>&1
+          jadx --show-bad-code -d /tmp/resvpn/jadx /tmp/resvpn/client.apk > /tmp/resvpn/jadx.log 2>&1 || true
+          {
+            echo '## package / SDK / permissions'
+            grep -E '<manifest|<uses-sdk|<uses-permission|<application|<service|<receiver|<provider' /tmp/resvpn/apktool/AndroidManifest.xml | head -250
+            echo; echo '## native libraries'; find /tmp/resvpn/apktool/lib -type f -name '*.so' -printf '%P %s bytes\n' 2>/dev/null | sort
+            echo; echo '## decoded assets'; find /tmp/resvpn/apktool/assets -type f -printf '%P %s bytes\n' 2>/dev/null | head -200
+          } > analysis-residential/report/android-structure.txt
+          python3 tools/residential_vpn_inspect.py /tmp/resvpn/apktool --out analysis-residential/report/static-triage.json
+          {
+            echo '## URLs / domains / endpoints / protocols (credential values suppressed)'
+            python3 - <<'PY'
+          import json
+          p=json.load(open('analysis-residential/report/static-triage.json'))
+          print('files scanned:',p['files_scanned'])
+          for k,v in p['candidate_findings'].items():
+              print(f'\n### {k} ({len(v)})')
+              print('\n'.join(v[:250]))
+          print('\ncredential-like fields in files:',len(p['credential_bearing_files']))
+          for x in p['credential_bearing_files'][:250]: print(x['path']+': '+x['finding'])
+          PY
+          } > analysis-residential/report/findings-summary.txt
+          echo "apk sha256: $(cut -d' ' -f1 /tmp/resvpn/sha256.txt)" > analysis-residential/report/source.txt
+          echo "apktool: $(tail -1 /tmp/resvpn/apktool.log)" >> analysis-residential/report/source.txt
+          tail -30 /tmp/resvpn/jadx.log >> analysis-residential/report/source.txt
+          cat analysis-residential/report/source.txt
+          head -200 analysis-residential/report/findings-summary.txt
+
+      - name: Publish sanitized inspection report
+        if: always()
+        run: |
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add analysis-residential/report
+          git diff --cached --quiet && exit 0
+          git commit -m 'residential-vpn: publish sanitized Android static triage [skip ci]'
+          for i in 1 2 3; do
+            git pull --rebase --autostash origin "${GITHUB_REF_NAME}" && \
+              git push origin "HEAD:${GITHUB_REF_NAME}" && exit 0
+            sleep 5
+          done
+          exit 1
