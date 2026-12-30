@@ -3,6 +3,7 @@ Building dependency tree...
 Reading state information...
 binutils is already the newest version (2.38-4ubuntu2.14).
 unzip is already the newest version (6.0-26ubuntu3.2).
+zip is already the newest version (3.0-12ubuntu0.1).
 The following additional packages will be installed:
   aapt android-framework-res android-libaapt android-libandroidfw
   android-libbacktrace android-libbase android-libcutils android-liblog
@@ -64,7 +65,7 @@ Get:30 http://azure.archive.ubuntu.com/ubuntu jammy/universe amd64 libxmlunit-ja
 Get:31 http://azure.archive.ubuntu.com/ubuntu jammy/universe amd64 libxpp3-java all 1.1.4c-3 [292 kB]
 Get:32 http://azure.archive.ubuntu.com/ubuntu jammy-updates/universe amd64 libyaml-snake-java all 1.29-1ubuntu0.22.04.1 [314 kB]
 Get:33 http://azure.archive.ubuntu.com/ubuntu jammy/universe amd64 apktool all 2.5.0+dfsg.1-2build1 [212 kB]
-Fetched 64.3 MB in 3s (20.8 MB/s)
+Fetched 64.3 MB in 30s (2141 kB/s)
 Selecting previously unselected package android-framework-res.
 (Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 263965 files and directories currently installed.)
 Preparing to unpack .../00-android-framework-res_1%3a10.0.0+r36-3_all.deb ...
@@ -346,14 +347,14 @@ No VM guests are running outdated hypervisor (qemu) binaries on this host.
   % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
                                  Dload  Upload   Total   Spent    Left  Speed
   0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
- 34  110M   34 37.8M    0     0  60.3M      0  0:00:01 --:--:--  0:00:01 60.3M100  110M  100  110M    0     0  81.6M      0  0:00:01  0:00:01 --:--:--  100M
+ 94  110M   94  104M    0     0   159M      0 --:--:-- --:--:-- --:--:--  159M100  110M  100  110M    0     0   164M      0 --:--:-- --:--:-- --:--:--  397M
 1.5.1
 scanned 1906 files; urls=37, domains=60, endpoints=10, ip:ports=0, credential-field files=25
 apk sha256: ae948f0c63f7da6f9759a154dce63d08dfcd38083ef1563991c9b560536aae8d
 apktool: I: Copying META-INF/services directory
 INFO  - loading ...
 INFO  - processing ...
-INFO  - progress: 0 of 1009 (0%)INFO  - progress: 237 of 1009 (23%)INFO  - progress: 272 of 1009 (26%)INFO  - progress: 421 of 1009 (41%)INFO  - progress: 487 of 1009 (48%)INFO  - progress: 540 of 1009 (53%)INFO  - progress: 630 of 1009 (62%)INFO  - progress: 702 of 1009 (69%)INFO  - progress: 774 of 1009 (76%)INFO  - progress: 820 of 1009 (81%)INFO  - progress: 961 of 1009 (95%)                                                             ERROR - finished with errors, count: 3
+INFO  - progress: 0 of 1009 (0%)INFO  - progress: 275 of 1009 (27%)INFO  - progress: 462 of 1009 (45%)INFO  - progress: 533 of 1009 (52%)INFO  - progress: 681 of 1009 (67%)INFO  - progress: 810 of 1009 (80%)INFO  - progress: 994 of 1009 (98%)                                                             ERROR - finished with errors, count: 3
 ## URLs / domains / endpoints / protocols (credential values suppressed)
 files scanned: 1906
 
