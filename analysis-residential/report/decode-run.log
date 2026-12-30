@@ -64,7 +64,7 @@ Get:30 http://azure.archive.ubuntu.com/ubuntu jammy/universe amd64 libxmlunit-ja
 Get:31 http://azure.archive.ubuntu.com/ubuntu jammy/universe amd64 libxpp3-java all 1.1.4c-3 [292 kB]
 Get:32 http://azure.archive.ubuntu.com/ubuntu jammy-updates/universe amd64 libyaml-snake-java all 1.29-1ubuntu0.22.04.1 [314 kB]
 Get:33 http://azure.archive.ubuntu.com/ubuntu jammy/universe amd64 apktool all 2.5.0+dfsg.1-2build1 [212 kB]
-Fetched 64.3 MB in 2s (29.0 MB/s)
+Fetched 64.3 MB in 4s (15.2 MB/s)
 Selecting previously unselected package android-framework-res.
 (Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 263965 files and directories currently installed.)
 Preparing to unpack .../00-android-framework-res_1%3a10.0.0+r36-3_all.deb ...
@@ -345,10 +345,212 @@ No user sessions are running outdated binaries.
 No VM guests are running outdated hypervisor (qemu) binaries on this host.
   % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
                                  Dload  Upload   Total   Spent    Left  Speed
-  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0curl: (6) Could not resolve host: \
-Warning: Problem : timeout. Will retry in 1 seconds. 3 retries left.
-  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0curl: (6) Could not resolve host: \
-Warning: Problem : timeout. Will retry in 2 seconds. 2 retries left.
-  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0curl: (6) Could not resolve host: \
-Warning: Problem : timeout. Will retry in 4 seconds. 1 retries left.
-  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0curl: (6) Could not resolve host: \
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
+100  110M  100  110M    0     0   136M      0 --:--:-- --:--:-- --:--:--  136M
+1.5.1
+scanned 1906 files; urls=37, domains=1705, endpoints=12, ip:ports=0, credential-field files=25
+apk sha256: ae948f0c63f7da6f9759a154dce63d08dfcd38083ef1563991c9b560536aae8d
+apktool: I: Copying META-INF/services directory
+INFO  - loading ...
+INFO  - processing ...
+INFO  - progress: 0 of 1009 (0%)INFO  - progress: 250 of 1009 (24%)INFO  - progress: 392 of 1009 (38%)INFO  - progress: 485 of 1009 (48%)INFO  - progress: 561 of 1009 (55%)INFO  - progress: 691 of 1009 (68%)INFO  - progress: 776 of 1009 (76%)INFO  - progress: 846 of 1009 (83%)                                                             ERROR - finished with errors, count: 3
+## URLs / domains / endpoints / protocols (credential values suppressed)
+files scanned: 1906
+
+### urls (37)
+http://ns.adobe.com/xap/1.0/
+http://schemas.android.com/apk/res/android
+http://www.apache.org/licenses/
+http://www.unicode.org/copyright.html
+http://www.w3.org/2000/svg
+http://www.w3.org/2000/xmlns/
+http://www.w3.org/XML/1998/namespace
+https://android.googlesource.com/toolchain/llvm-project
+https://api.flutter.dev/flutter/dart-ui/ChannelBuffers-class.html
+https://api.flutter.dev/flutter/material/Scaffold/of.html
+https://crbug.com/388824130
+https://dartbug.com/52121
+https://developer.android.com/guide/topics/permissions/overview
+https://developer.android.com/reference/android/view/View
+https://developer.android.com/training/articles/direct-boot
+https://docs.flutter.dev/deployment/android
+https://docs.flutter.dev/perf/impeller
+https://docs.flutter.dev/release/breaking-changes/android-surface-plugins
+https://docs.flutter.dev/release/breaking-changes/network-policy-ios-android
+https://docs.rs/rustls/latest/rustls/manual/_03_howto/index.html
+https://github.com/HatScripts/circle-flags
+https://github.com/bluefireteam/audioplayers/blob/main/troubleshooting.md
+https://github.com/dart-lang/sdk/blob/master/runtime/docs/compiler/aot/entry_point_pragma.md
+https://github.com/flutter/flutter/issues
+https://github.com/flutter/flutter/issues/165510
+https://github.com/flutter/flutter/issues/new?[redacted]
+https://github.com/vercel/geist-font
+https://llvm.googlesource.com/a/llvm-project
+https://openfontlicense.org
+https://pub.dev/
+https://residential-vpn.b-cdn.net/version.json
+https://residentialvpn.io/privacy-policy
+https://residentialvpn.io/sdk
+https://residentialvpn.io/terms
+https://www.w3.org/Style/CSS/Test/Fonts/Ahem/
+https://youtrack.jetbrains.com/issue/KT-46465
+https://youtrack.jetbrains.com/issue/KT-55980
+
+### domains (1705)
+0.debH
+0.uoI
+0123456789.EE
+0150898.fromInteger
+0F.Fe
+0h.IyD
+1.FV
+1.llvm.called
+1F.HxD
+1N.ST
+1e.AF
+2.rZO
+2P.QW
+5.Yzx
+6.Bl
+6A6.AnD
+6b.PV
+7.AND
+7F.FeFP
+7F.FeFe
+8.uDH
+8.ucH
+AA.AAAA
+AAConvexPathRenderer.cpp
+After.CombinedUsed
+After.New.Capacity
+After.New.External
+After.New.Used
+After.Old.Capacity
+After.Old.External
+After.Old.Used
+AndroidManifest.xml
+AppLifecycleState.detached
+AppLifecycleState.hidden
+AppLifecycleState.inactive
+AppLifecycleState.paused
+AppLifecycleState.resumed
+ArgumentError.value
+AtlasTextOp.cpp
+B.Dh
+B.FeF
+BackgroundIsolateBinaryMessenger.ensureInitialized
+BackgroundIsolateBinaryMessenger.instance
+BackgroundUse.g.kt
+Before.CombinedUsed
+Before.New.Capacity
+Before.New.External
+Before.New.Used
+Before.Old.Capacity
+Before.Old.External
+Before.Old.Used
+Bitmap.Config
+Bitmap.Config.valueOf
+Bitmap.copyPixelsFromBuffer
+Bitmap.createBitmap
+Boolean.value
+Brightness.dark
+Brightness.light
+Buffer.position
+Build.MANUFACTURER
+Build.MODEL
+Build.VERSION.RELEASE
+Byte.value
+ByteBuffer.allocateDirect
+ByteBuffer.array
+ByteBuffer.arrayOffset
+CallbackProxy.callback
+CancelHandler.UserSupplied
+Canvas.clipPath
+Canvas.drawAtlas
+Canvas.drawImage
+Canvas.drawImageNine
+Canvas.drawImageRect
+Canvas.drawPath
+Canvas.drawPicture
+Canvas.drawRawAtlas
+Canvas.drawShader
+Canvas.drawVertices
+Cargo.toml
+ChannelBuffers-class.html
+Char.code
+CharBuffer.array
+CharBuffer.arrayOffset
+Character.value
+Class.getComponentType
+Clipboard.getData
+Clipboard.hasStrings
+Clipboard.setData
+CommandBuffer.copyBufferToTexture
+CommandBuffer.copyTextureToBuffer
+CommandBuffer.copyTextureToTexture
+Configuration.Builder.setContentUriTriggerWorkersLimit
+ContextMenu.hideSystemContextMenu
+ContextMenu.onDismissSystemContextMenu
+ContextMenu.onPerformCustomAction
+ContextMenu.showSystemContextMenu
+CrossAxisAlignment.baseline
+D.FF
+D.Fd
+D.Hog
+D.IyD
+D.JzD
+D.hF
+D.xox
+D.yoy
+DebugProbes.kt
+DebugProbesKt.bin
+DefaultCupertinoLocalizations.delegate
+DefaultMaterialLocalizations.delegate
+DefaultSelectionStyle.fallback
+DefaultSelectionStyle.of
+DefaultTextStyle.fallback
+DefaultTextStyle.of
+Device.cpp
+DeviceOrientation.landscapeLeft
+DeviceOrientation.landscapeRight
+DeviceOrientation.portraitDown
+DeviceOrientation.portraitUp
+Directory.fromRawPath
+Dispatchers.Default
+Dispatchers.IO
+Dispatchers.Main
+Dispatchers.Main.immediate
+Dispatchers.shutdown
+Double.value
+DoubleBuffer.array
+DoubleBuffer.arrayOffset
+DownloadListener.onDownloadStart
+DrawMeshOp.cpp
+DynamicLibrary.codeAsset
+DynamicLibrary.executable
+DynamicLibrary.process
+E.fA
+F.FHF
+F.FRh
+F.FUF
+F.FXF
+F.Fl
+F.FxD
+F.H.IxDyD
+F.HF
+F.HxD
+F.HxDJ
+F.IyD
+F.IyDQ
+F.JzD
+F.dnd
+F3F.FS
+FieldAccessError.staticFieldAccessedWithoutIsolate
+File.fromRawPath
+FillRRectOp.cpp
+Float.value
+Float64List.fromList
+FloatBuffer.array
+FloatBuffer.arrayOffset
+FloatingActionButtonLocation.centerDocked
+FloatingActionButtonLocation.centerFloat
