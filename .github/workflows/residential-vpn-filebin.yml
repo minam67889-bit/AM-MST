@@ -1,0 +1,91 @@
+name: Residential VPN - decompile and upload to Filebin
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: residential-vpn-filebin-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  decompile-and-upload:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Download and verify APK against public manifest
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/resvpn work
+          curl -fSL --retry 4 --retry-all-errors --connect-timeout 20 --max-time 600 \
+            -A 'Mozilla/5.0' -o /tmp/resvpn/client.apk \
+            https://residential-vpn.b-cdn.net/residential-vpn-1.0.13.apk
+          curl -fSL --retry 4 --retry-all-errors --connect-timeout 20 --max-time 60 \
+            -o /tmp/resvpn/version.json https://residential-vpn.b-cdn.net/version.json
+          python3 - <<'PY'
+          import hashlib,json,pathlib
+          apk=pathlib.Path('/tmp/resvpn/client.apk').read_bytes()
+          meta=json.loads(pathlib.Path('/tmp/resvpn/version.json').read_text())['android']
+          actual=hashlib.sha256(apk).hexdigest()
+          assert actual == meta['sha256'], f'APK SHA-256 mismatch: {actual}'
+          assert len(apk) == meta['size'], f'APK size mismatch: {len(apk)}'
+          print(f"Verified Android {meta['versionName']} ({meta['versionCode'}), SHA-256 {actual}")
+          PY
+          unzip -tq /tmp/resvpn/client.apk
+
+      - name: Install decompilers and decode APK
+        shell: bash
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y apktool default-jre-headless binutils unzip zip
+          curl -fSL --retry 3 --retry-all-errors -o /tmp/resvpn/jadx.zip \
+            https://github.com/skylot/jadx/releases/download/v1.5.1/jadx-1.5.1.zip
+          unzip -q /tmp/resvpn/jadx.zip -d /tmp/resvpn/jadx-bin
+          chmod +x /tmp/resvpn/jadx-bin/bin/jadx
+          apktool d -f -o work/apktool /tmp/resvpn/client.apk
+          /tmp/resvpn/jadx-bin/bin/jadx --show-bad-code -d work/jadx /tmp/resvpn/client.apk || true
+          echo "APKTool output files: $(find work/apktool -type f | wc -l)"
+          echo "JADX output files: $(find work/jadx -type f | wc -l)"
+
+      - name: Assemble decompiled-code bundle with architecture note
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p bundle/decompiled
+          # Include readable decompiler outputs and Android metadata/assets needed to map code.
+          cp -a work/apktool/AndroidManifest.xml work/apktool/res work/apktool/assets bundle/decompiled/ 2>/dev/null || true
+          find work/apktool -maxdepth 1 -type d -name 'smali*' -exec cp -a {} bundle/decompiled/ \;
+          cp -a work/jadx/sources bundle/decompiled/jadx-sources 2>/dev/null || true
+          cp -a work/apktool/lib bundle/decompiled/native-libraries 2>/dev/null || true
+          cp analysis-residential/package/residential-vpn-architecture.md bundle/README-architecture.md
+          cat > bundle/decompile-status.txt <<'EOF'
+          APK identity was verified against the publisher's version manifest before decoding.
+          apktool output contains decoded Android resources, manifest and smali bytecode.
+          JADX Java reconstruction is included when generated; Flutter Dart AOT is not reconstructed as Dart source.
+          Native .so files are included as extracted binaries, not represented as successfully decompiled source.
+          EOF
+          zip -qr residential-vpn-decompiled.zip bundle
+          ls -lh residential-vpn-decompiled.zip
+          unzip -l residential-vpn-decompiled.zip | tail -25
+
+      - name: Upload archive to Filebin and print link
+        shell: bash
+        run: |
+          set -euo pipefail
+          BIN="residential-vpn-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          FILE='residential-vpn-decompiled.zip'
+          URL="https://filebin.net/${BIN}/${FILE}"
+          echo "Uploading ${FILE} to ${URL}"
+          curl --fail --show-error --silent --location --retry 2 --retry-all-errors \
+            --connect-timeout 30 --max-time 1800 \
+            --upload-file "${FILE}" "${URL}"
+          echo
+          echo "FILEBIN_URL=${URL}" | tee -a "$GITHUB_STEP_SUMMARY"
+          echo "Filebin link: ${URL}"
+          echo "Filebin bin: https://filebin.net/${BIN}" 
