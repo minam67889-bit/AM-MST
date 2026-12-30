@@ -1,0 +1,557 @@
+Reading package lists...
+Building dependency tree...
+Reading state information...
+binutils is already the newest version (2.38-4ubuntu2.14).
+unzip is already the newest version (6.0-26ubuntu3.2).
+zip is already the newest version (3.0-12ubuntu0.1).
+The following additional packages will be installed:
+  aapt android-framework-res android-libaapt android-libandroidfw
+  android-libbacktrace android-libbase android-libcutils android-liblog
+  android-libunwind android-libutils android-libziparchive
+  ca-certificates-java junit libantlr-java libantlr3-runtime-java
+  libapache-pom-java libatinject-jsr330-api-java libcommons-cli-java
+  libcommons-io-java libcommons-lang3-java libcommons-parent-java
+  libguava-java libjsr305-java libpcsclite1 libsmali-java
+  libstringtemplate-java libxmlunit-java libxpp3-java libyaml-snake-java
+  openjdk-11-jre-headless
+Suggested packages:
+  default-jre junit-doc libatinject-jsr330-api-java-doc libcommons-io-java-doc
+  libcommons-lang3-java-doc libjsr305-java-doc pcscd libnss-mdns
+  fonts-ipafont-gothic fonts-ipafont-mincho fonts-wqy-microhei
+  | fonts-wqy-zenhei fonts-indic
+The following NEW packages will be installed:
+  aapt android-framework-res android-libaapt android-libandroidfw
+  android-libbacktrace android-libbase android-libcutils android-liblog
+  android-libunwind android-libutils android-libziparchive apktool
+  ca-certificates-java default-jre-headless junit libantlr-java
+  libantlr3-runtime-java libapache-pom-java libatinject-jsr330-api-java
+  libcommons-cli-java libcommons-io-java libcommons-lang3-java
+  libcommons-parent-java libguava-java libjsr305-java libpcsclite1
+  libsmali-java libstringtemplate-java libxmlunit-java libxpp3-java
+  libyaml-snake-java openjdk-11-jre-headless
+0 upgraded, 32 newly installed, 0 to remove and 150 not upgraded.
+Need to get 64.3 MB of archives.
+After this operation, 235 MB of additional disk space will be used.
+Get:1 file:/etc/apt/apt-mirrors.txt Mirrorlist [144 B]
+Get:2 http://azure.archive.ubuntu.com/ubuntu jammy/universe amd64 android-framework-res all 1:10.0.0+r36-3 [13.9 MB]
+Get:3 http://azure.archive.ubuntu.com/ubuntu jammy/universe amd64 android-liblog amd64 1:10.0.0+r36-9 [42.7 kB]
+Get:4 http://azure.archive.ubuntu.com/ubuntu jammy/universe amd64 android-libbase amd64 1:10.0.0+r36-9 [33.3 kB]
+Get:5 http://azure.archive.ubuntu.com/ubuntu jammy/universe amd64 android-libunwind amd64 10.0.0+r36-4 [46.9 kB]
+Get:6 http://azure.archive.ubuntu.com/ubuntu jammy/universe amd64 android-libbacktrace amd64 1:10.0.0+r36-9 [162 kB]
+Get:7 http://azure.archive.ubuntu.com/ubuntu jammy/universe amd64 android-libcutils amd64 1:10.0.0+r36-9 [24.9 kB]
+Get:8 http://azure.archive.ubuntu.com/ubuntu jammy/universe amd64 android-libutils amd64 1:10.0.0+r36-9 [57.3 kB]
+Get:9 http://azure.archive.ubuntu.com/ubuntu jammy/universe amd64 android-libziparchive amd64 1:10.0.0+r36-9 [26.7 kB]
+Get:10 http://azure.archive.ubuntu.com/ubuntu jammy/universe amd64 android-libandroidfw amd64 1:10.0.0+r36-3 [145 kB]
+Get:11 http://azure.archive.ubuntu.com/ubuntu jammy/universe amd64 android-libaapt amd64 1:10.0.0+r36-3 [213 kB]
+Get:12 http://azure.archive.ubuntu.com/ubuntu jammy/universe amd64 aapt amd64 1:10.0.0+r36-3 [560 kB]
+Get:13 http://azure.archive.ubuntu.com/ubuntu jammy-updates/main amd64 ca-certificates-java all 20190909ubuntu1.5 [13.4 kB]
+Get:14 http://azure.archive.ubuntu.com/ubuntu jammy-updates/main amd64 libpcsclite1 amd64 1.9.5-3ubuntu1 [19.8 kB]
+Get:15 http://azure.archive.ubuntu.com/ubuntu jammy-updates/main amd64 openjdk-11-jre-headless amd64 11.0.33.1+1-1ubuntu1~22.04.1 [42.6 MB]
+Get:16 http://azure.archive.ubuntu.com/ubuntu jammy/main amd64 default-jre-headless amd64 2:1.11-72build2 [3042 B]
+Get:17 http://azure.archive.ubuntu.com/ubuntu jammy/universe amd64 libantlr3-runtime-java all 3.5.2-9 [164 kB]
+Get:18 http://azure.archive.ubuntu.com/ubuntu jammy/universe amd64 libcommons-cli-java all 1.4-2 [55.8 kB]
+Get:19 http://azure.archive.ubuntu.com/ubuntu jammy/universe amd64 libapache-pom-java all 18-1 [4720 B]
+Get:20 http://azure.archive.ubuntu.com/ubuntu jammy/universe amd64 libcommons-parent-java all 43-1 [10.8 kB]
+Get:21 http://azure.archive.ubuntu.com/ubuntu jammy/universe amd64 libcommons-io-java all 2.11.0-2 [297 kB]
+Get:22 http://azure.archive.ubuntu.com/ubuntu jammy-updates/universe amd64 libcommons-lang3-java all 3.11-1ubuntu0.1 [524 kB]
+Get:23 http://azure.archive.ubuntu.com/ubuntu jammy/universe amd64 libatinject-jsr330-api-java all 1.0+ds1-5 [5348 B]
+Get:24 http://azure.archive.ubuntu.com/ubuntu jammy/universe amd64 libjsr305-java all 0.1~+svn49-11 [27.0 kB]
+Get:25 http://azure.archive.ubuntu.com/ubuntu jammy/universe amd64 libguava-java all 29.0-6 [2418 kB]
+Get:26 http://azure.archive.ubuntu.com/ubuntu jammy/universe amd64 libsmali-java all 2.4.0-1 [1344 kB]
+Get:27 http://azure.archive.ubuntu.com/ubuntu jammy/universe amd64 libantlr-java all 2.7.7+dfsg-12 [448 kB]
+Get:28 http://azure.archive.ubuntu.com/ubuntu jammy/universe amd64 libstringtemplate-java all 3.2.1-3 [98.8 kB]
+Get:29 http://azure.archive.ubuntu.com/ubuntu jammy/universe amd64 junit all 3.8.2-9 [108 kB]
+Get:30 http://azure.archive.ubuntu.com/ubuntu jammy/universe amd64 libxmlunit-java all 1.6-2 [100 kB]
+Get:31 http://azure.archive.ubuntu.com/ubuntu jammy/universe amd64 libxpp3-java all 1.1.4c-3 [292 kB]
+Get:32 http://azure.archive.ubuntu.com/ubuntu jammy-updates/universe amd64 libyaml-snake-java all 1.29-1ubuntu0.22.04.1 [314 kB]
+Get:33 http://azure.archive.ubuntu.com/ubuntu jammy/universe amd64 apktool all 2.5.0+dfsg.1-2build1 [212 kB]
+Fetched 64.3 MB in 2min 1s (533 kB/s)
+Selecting previously unselected package android-framework-res.
+(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 263965 files and directories currently installed.)
+Preparing to unpack .../00-android-framework-res_1%3a10.0.0+r36-3_all.deb ...
+Unpacking android-framework-res (1:10.0.0+r36-3) ...
+Selecting previously unselected package android-liblog.
+Preparing to unpack .../01-android-liblog_1%3a10.0.0+r36-9_amd64.deb ...
+Unpacking android-liblog (1:10.0.0+r36-9) ...
+Selecting previously unselected package android-libbase.
+Preparing to unpack .../02-android-libbase_1%3a10.0.0+r36-9_amd64.deb ...
+Unpacking android-libbase (1:10.0.0+r36-9) ...
+Selecting previously unselected package android-libunwind.
+Preparing to unpack .../03-android-libunwind_10.0.0+r36-4_amd64.deb ...
+Unpacking android-libunwind (10.0.0+r36-4) ...
+Selecting previously unselected package android-libbacktrace.
+Preparing to unpack .../04-android-libbacktrace_1%3a10.0.0+r36-9_amd64.deb ...
+Unpacking android-libbacktrace (1:10.0.0+r36-9) ...
+Selecting previously unselected package android-libcutils.
+Preparing to unpack .../05-android-libcutils_1%3a10.0.0+r36-9_amd64.deb ...
+Unpacking android-libcutils (1:10.0.0+r36-9) ...
+Selecting previously unselected package android-libutils.
+Preparing to unpack .../06-android-libutils_1%3a10.0.0+r36-9_amd64.deb ...
+Unpacking android-libutils (1:10.0.0+r36-9) ...
+Selecting previously unselected package android-libziparchive.
+Preparing to unpack .../07-android-libziparchive_1%3a10.0.0+r36-9_amd64.deb ...
+Unpacking android-libziparchive (1:10.0.0+r36-9) ...
+Selecting previously unselected package android-libandroidfw:amd64.
+Preparing to unpack .../08-android-libandroidfw_1%3a10.0.0+r36-3_amd64.deb ...
+Unpacking android-libandroidfw:amd64 (1:10.0.0+r36-3) ...
+Selecting previously unselected package android-libaapt:amd64.
+Preparing to unpack .../09-android-libaapt_1%3a10.0.0+r36-3_amd64.deb ...
+Unpacking android-libaapt:amd64 (1:10.0.0+r36-3) ...
+Selecting previously unselected package aapt.
+Preparing to unpack .../10-aapt_1%3a10.0.0+r36-3_amd64.deb ...
+Unpacking aapt (1:10.0.0+r36-3) ...
+Selecting previously unselected package ca-certificates-java.
+Preparing to unpack .../11-ca-certificates-java_20190909ubuntu1.5_all.deb ...
+Unpacking ca-certificates-java (20190909ubuntu1.5) ...
+Selecting previously unselected package libpcsclite1:amd64.
+Preparing to unpack .../12-libpcsclite1_1.9.5-3ubuntu1_amd64.deb ...
+Unpacking libpcsclite1:amd64 (1.9.5-3ubuntu1) ...
+Selecting previously unselected package openjdk-11-jre-headless:amd64.
+Preparing to unpack .../13-openjdk-11-jre-headless_11.0.33.1+1-1ubuntu1~22.04.1_amd64.deb ...
+Unpacking openjdk-11-jre-headless:amd64 (11.0.33.1+1-1ubuntu1~22.04.1) ...
+Selecting previously unselected package default-jre-headless.
+Preparing to unpack .../14-default-jre-headless_2%3a1.11-72build2_amd64.deb ...
+Unpacking default-jre-headless (2:1.11-72build2) ...
+Selecting previously unselected package libantlr3-runtime-java.
+Preparing to unpack .../15-libantlr3-runtime-java_3.5.2-9_all.deb ...
+Unpacking libantlr3-runtime-java (3.5.2-9) ...
+Selecting previously unselected package libcommons-cli-java.
+Preparing to unpack .../16-libcommons-cli-java_1.4-2_all.deb ...
+Unpacking libcommons-cli-java (1.4-2) ...
+Selecting previously unselected package libapache-pom-java.
+Preparing to unpack .../17-libapache-pom-java_18-1_all.deb ...
+Unpacking libapache-pom-java (18-1) ...
+Selecting previously unselected package libcommons-parent-java.
+Preparing to unpack .../18-libcommons-parent-java_43-1_all.deb ...
+Unpacking libcommons-parent-java (43-1) ...
+Selecting previously unselected package libcommons-io-java.
+Preparing to unpack .../19-libcommons-io-java_2.11.0-2_all.deb ...
+Unpacking libcommons-io-java (2.11.0-2) ...
+Selecting previously unselected package libcommons-lang3-java.
+Preparing to unpack .../20-libcommons-lang3-java_3.11-1ubuntu0.1_all.deb ...
+Unpacking libcommons-lang3-java (3.11-1ubuntu0.1) ...
+Selecting previously unselected package libatinject-jsr330-api-java.
+Preparing to unpack .../21-libatinject-jsr330-api-java_1.0+ds1-5_all.deb ...
+Unpacking libatinject-jsr330-api-java (1.0+ds1-5) ...
+Selecting previously unselected package libjsr305-java.
+Preparing to unpack .../22-libjsr305-java_0.1~+svn49-11_all.deb ...
+Unpacking libjsr305-java (0.1~+svn49-11) ...
+Selecting previously unselected package libguava-java.
+Preparing to unpack .../23-libguava-java_29.0-6_all.deb ...
+Unpacking libguava-java (29.0-6) ...
+Selecting previously unselected package libsmali-java.
+Preparing to unpack .../24-libsmali-java_2.4.0-1_all.deb ...
+Unpacking libsmali-java (2.4.0-1) ...
+Selecting previously unselected package libantlr-java.
+Preparing to unpack .../25-libantlr-java_2.7.7+dfsg-12_all.deb ...
+Unpacking libantlr-java (2.7.7+dfsg-12) ...
+Selecting previously unselected package libstringtemplate-java.
+Preparing to unpack .../26-libstringtemplate-java_3.2.1-3_all.deb ...
+Unpacking libstringtemplate-java (3.2.1-3) ...
+Selecting previously unselected package junit.
+Preparing to unpack .../27-junit_3.8.2-9_all.deb ...
+Unpacking junit (3.8.2-9) ...
+Selecting previously unselected package libxmlunit-java.
+Preparing to unpack .../28-libxmlunit-java_1.6-2_all.deb ...
+Unpacking libxmlunit-java (1.6-2) ...
+Selecting previously unselected package libxpp3-java.
+Preparing to unpack .../29-libxpp3-java_1.1.4c-3_all.deb ...
+Unpacking libxpp3-java (1.1.4c-3) ...
+Selecting previously unselected package libyaml-snake-java.
+Preparing to unpack .../30-libyaml-snake-java_1.29-1ubuntu0.22.04.1_all.deb ...
+Unpacking libyaml-snake-java (1.29-1ubuntu0.22.04.1) ...
+Selecting previously unselected package apktool.
+Preparing to unpack .../31-apktool_2.5.0+dfsg.1-2build1_all.deb ...
+Unpacking apktool (2.5.0+dfsg.1-2build1) ...
+Setting up libjsr305-java (0.1~+svn49-11) ...
+Setting up android-liblog (1:10.0.0+r36-9) ...
+Setting up libcommons-cli-java (1.4-2) ...
+Setting up android-framework-res (1:10.0.0+r36-3) ...
+Setting up junit (3.8.2-9) ...
+Setting up android-libunwind (10.0.0+r36-4) ...
+Setting up libapache-pom-java (18-1) ...
+Setting up libxpp3-java (1.1.4c-3) ...
+Setting up libatinject-jsr330-api-java (1.0+ds1-5) ...
+Setting up libpcsclite1:amd64 (1.9.5-3ubuntu1) ...
+Setting up libantlr3-runtime-java (3.5.2-9) ...
+Setting up libsmali-java (2.4.0-1) ...
+Setting up ca-certificates-java (20190909ubuntu1.5) ...
+head: cannot open '/etc/ssl/certs/java/cacerts' for reading: No such file or directory
+Adding debian:AC_RAIZ_FNMT-RCM.pem
+Adding debian:Sectigo_Public_Server_Authentication_Root_R46.pem
+Adding debian:SECOM_TLS_ECC_Root_CA_2024.pem
+Adding debian:e-Szigno_TLS_Root_CA_2023.pem
+Adding debian:HARICA_TLS_ECC_Root_CA_2021.pem
+Adding debian:TUBITAK_Kamu_SM_SSL_Kok_Sertifikasi_-_Surum_1.pem
+Adding debian:Hongkong_Post_Root_CA_3.pem
+Adding debian:Izenpe.com.pem
+Adding debian:IdenTrust_Public_Sector_Root_CA_1.pem
+Adding debian:DigiCert_Global_Root_G3.pem
+Adding debian:vTrus_Root_CA.pem
+Adding debian:Certum_EC-384_CA.pem
+Adding debian:TunTrust_Root_CA.pem
+Adding debian:D-TRUST_Root_Class_3_CA_2_EV_2009.pem
+Adding debian:BJCA_Global_Root_CA2.pem
+Adding debian:Microsoft_ECC_Root_Certificate_Authority_2017.pem
+Adding debian:SwissSign_RSA_TLS_Root_CA_2022_-_1.pem
+Adding debian:Hellenic_Academic_and_Research_Institutions_ECC_RootCA_2015.pem
+Adding debian:Starfield_Services_Root_Certificate_Authority_-_G2.pem
+Adding debian:Actalis_Authentication_Root_CA.pem
+Adding debian:OISTE_WISeKey_Global_Root_GB_CA.pem
+Adding debian:DigiCert_Trusted_Root_G4.pem
+Adding debian:GlobalSign_Root_CA_-_R3.pem
+Adding debian:GTS_Root_R3.pem
+Adding debian:Amazon_Root_CA_1.pem
+Adding debian:e-Szigno_Root_CA_2017.pem
+Adding debian:D-TRUST_BR_Root_CA_1_2020.pem
+Adding debian:HiPKI_Root_CA_-_G1.pem
+Adding debian:GlobalSign_Root_CA_-_R6.pem
+Adding debian:Sectigo_Public_Server_Authentication_Root_E46.pem
+Adding debian:Security_Communication_ECC_RootCA1.pem
+Adding debian:SSL.com_TLS_RSA_Root_CA_2022.pem
+Adding debian:GTS_Root_R1.pem
+Adding debian:ISRG_Root_X1.pem
+Adding debian:CFCA_EV_ROOT.pem
+Adding debian:T-TeleSec_GlobalRoot_Class_2.pem
+Adding debian:SecureSign_Root_CA15.pem
+Adding debian:ssl-cert-snakeoil.pem
+Adding debian:Certum_Trusted_Network_CA_2.pem
+Adding debian:Microsec_e-Szigno_Root_CA_2009.pem
+Adding debian:GTS_Root_R4.pem
+Adding debian:Certum_Trusted_Network_CA.pem
+Adding debian:TrustAsia_TLS_RSA_Root_CA.pem
+Adding debian:NAVER_Global_Root_Certification_Authority.pem
+Adding debian:Telekom_Security_TLS_RSA_Root_2023.pem
+Adding debian:NetLock_Arany_=Class_Gold=_Főtanúsítvány.pem
+Adding debian:SecureSign_Root_CA14.pem
+Adding debian:Telia_EC_TLS_Root_CA_v3.pem
+Adding debian:SSL.com_Root_Certification_Authority_ECC.pem
+Adding debian:USERTrust_ECC_Certification_Authority.pem
+Adding debian:Security_Communication_RootCA2.pem
+Adding debian:TWCA_Root_Certification_Authority.pem
+Adding debian:TrustAsia_Global_Root_CA_G4.pem
+Adding debian:Telia_RSA_TLS_Root_CA_v3.pem
+Adding debian:Go_Daddy_Root_Certificate_Authority_-_G2.pem
+Adding debian:COMODO_ECC_Certification_Authority.pem
+Adding debian:SSL.com_EV_Root_Certification_Authority_RSA_R2.pem
+Adding debian:certSIGN_Root_CA_G2.pem
+Adding debian:ANF_Secure_Server_Root_CA.pem
+Adding debian:IdenTrust_Commercial_Root_CA_1.pem
+Adding debian:TrustAsia_Global_Root_CA_G3.pem
+Adding debian:Certainly_Root_E1.pem
+Adding debian:Atos_TrustedRoot_Root_CA_RSA_TLS_2021.pem
+Adding debian:TrustAsia_TLS_ECC_Root_CA.pem
+Adding debian:HARICA_TLS_RSA_Root_CA_2021.pem
+Adding debian:GDCA_TrustAUTH_R5_ROOT.pem
+Adding debian:Telekom_Security_TLS_ECC_Root_2020.pem
+Adding debian:D-TRUST_BR_Root_CA_2_2023.pem
+Adding debian:Certainly_Root_R1.pem
+Adding debian:DigiCert_TLS_RSA4096_Root_G5.pem
+Adding debian:Autoridad_de_Certificacion_Firmaprofesional_CIF_A62634068.pem
+Adding debian:SSL.com_Root_Certification_Authority_RSA.pem
+Adding debian:Atos_TrustedRoot_Root_CA_ECC_TLS_2021.pem
+Adding debian:DigiCert_Assured_ID_Root_G2.pem
+Adding debian:BJCA_Global_Root_CA1.pem
+Adding debian:TWCA_Global_Root_CA.pem
+Adding debian:T-TeleSec_GlobalRoot_Class_3.pem
+Adding debian:UCA_Global_G2_Root.pem
+Adding debian:Hellenic_Academic_and_Research_Institutions_RootCA_2015.pem
+Adding debian:AC_RAIZ_FNMT-RCM_SERVIDORES_SEGUROS.pem
+Adding debian:TWCA_CYBER_Root_CA.pem
+Adding debian:Microsoft_RSA_Root_Certificate_Authority_2017.pem
+Adding debian:ACCVRAIZ1.pem
+Adding debian:DigiCert_TLS_ECC_P384_Root_G5.pem
+Adding debian:OISTE_Server_Root_ECC_G1.pem
+Adding debian:Certum_Trusted_Root_CA.pem
+Adding debian:D-TRUST_Root_Class_3_CA_2_2009.pem
+Adding debian:D-TRUST_EV_Root_CA_2_2023.pem
+Adding debian:GlobalSign_Root_E46.pem
+Adding debian:Amazon_Root_CA_4.pem
+Adding debian:UCA_Extended_Validation_Root.pem
+Adding debian:Amazon_Root_CA_2.pem
+Adding debian:GlobalSign_ECC_Root_CA_-_R5.pem
+Adding debian:DigiCert_Global_Root_G2.pem
+Adding debian:GlobalSign_ECC_Root_CA_-_R4.pem
+Adding debian:OISTE_Server_Root_RSA_G1.pem
+Adding debian:SZAFIR_ROOT_CA2.pem
+Adding debian:ISRG_Root_X2.pem
+Adding debian:SSL.com_TLS_ECC_Root_CA_2022.pem
+Adding debian:D-TRUST_EV_Root_CA_1_2020.pem
+Adding debian:SSL.com_EV_Root_Certification_Authority_ECC.pem
+Adding debian:Amazon_Root_CA_3.pem
+Adding debian:QuoVadis_Root_CA_2_G3.pem
+Adding debian:DigiCert_Assured_ID_Root_G3.pem
+Adding debian:SECOM_TLS_RSA_Root_CA_2024.pem
+Adding debian:GlobalSign_Root_R46.pem
+Adding debian:OISTE_WISeKey_Global_Root_GC_CA.pem
+Adding debian:COMODO_RSA_Certification_Authority.pem
+Adding debian:vTrus_ECC_Root_CA.pem
+Adding debian:USERTrust_RSA_Certification_Authority.pem
+Adding debian:Starfield_Root_Certificate_Authority_-_G2.pem
+Adding debian:CA_Disig_Root_R2.pem
+Adding debian:Telia_Root_CA_v2.pem
+done.
+Setting up libantlr-java (2.7.7+dfsg-12) ...
+Setting up libyaml-snake-java (1.29-1ubuntu0.22.04.1) ...
+Setting up android-libbase (1:10.0.0+r36-9) ...
+Setting up android-libziparchive (1:10.0.0+r36-9) ...
+Setting up android-libcutils (1:10.0.0+r36-9) ...
+Setting up libcommons-parent-java (43-1) ...
+Setting up libstringtemplate-java (3.2.1-3) ...
+Setting up libxmlunit-java (1.6-2) ...
+Setting up libguava-java (29.0-6) ...
+Setting up libcommons-lang3-java (3.11-1ubuntu0.1) ...
+Setting up android-libbacktrace (1:10.0.0+r36-9) ...
+Setting up libcommons-io-java (2.11.0-2) ...
+Setting up android-libutils (1:10.0.0+r36-9) ...
+Setting up android-libandroidfw:amd64 (1:10.0.0+r36-3) ...
+Setting up android-libaapt:amd64 (1:10.0.0+r36-3) ...
+Setting up aapt (1:10.0.0+r36-3) ...
+Setting up apktool (2.5.0+dfsg.1-2build1) ...
+Setting up default-jre-headless (2:1.11-72build2) ...
+Setting up openjdk-11-jre-headless:amd64 (11.0.33.1+1-1ubuntu1~22.04.1) ...
+Processing triggers for man-db (2.10.2-1) ...
+Not building database; man-db/auto-update is not 'true'.
+Processing triggers for ca-certificates (20261130ubuntu0.22.04.1) ...
+Updating certificates in /etc/ssl/certs...
+0 added, 0 removed; done.
+Running hooks in /etc/ca-certificates/update.d...
+/etc/ssl/certs/adoptium/cacerts successfully populated.
+
+done.
+Updating Mono key store
+Mono Certificate Store Sync - version 6.12.0.200
+Populate Mono certificate store from a concatenated list of certificates.
+Copyright 2002, 2003 Motus Technologies. Copyright 2004-2008 Novell. BSD licensed.
+
+Importing into legacy system store:
+I already trust 112, your new list has 112
+Import process completed.
+
+Importing into BTLS system store:
+I already trust 112, your new list has 112
+Import process completed.
+Done
+done.
+Processing triggers for libc-bin (2.35-0ubuntu3.19) ...
+
+Running kernel seems to be up-to-date.
+
+No services need to be restarted.
+
+No containers need to be restarted.
+
+No user sessions are running outdated binaries.
+
+No VM guests are running outdated hypervisor (qemu) binaries on this host.
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
+  9  110M    9 10.0M    0     0  24.2M      0  0:00:04 --:--:--  0:00:04 24.2M100  110M  100  110M    0     0   146M      0 --:--:-- --:--:-- --:--:--  293M
+1.5.1
+scanned 1906 files; urls=37, domains=60, endpoints=10, ip:ports=0, credential-field files=25
+apk sha256: ae948f0c63f7da6f9759a154dce63d08dfcd38083ef1563991c9b560536aae8d
+apktool: I: Copying META-INF/services directory
+INFO  - loading ...
+INFO  - processing ...
+INFO  - progress: 0 of 1009 (0%)INFO  - progress: 244 of 1009 (24%)INFO  - progress: 392 of 1009 (38%)INFO  - progress: 484 of 1009 (47%)INFO  - progress: 542 of 1009 (53%)INFO  - progress: 660 of 1009 (65%)INFO  - progress: 738 of 1009 (73%)INFO  - progress: 807 of 1009 (79%)INFO  - progress: 955 of 1009 (94%)                                                             ERROR - finished with errors, count: 3
+## URLs / domains / endpoints / protocols (credential values suppressed)
+files scanned: 1906
+
+### urls (37)
+http://ns.adobe.com/xap/1.0/
+http://schemas.android.com/apk/res/android
+http://www.apache.org/licenses/
+http://www.unicode.org/copyright.html
+http://www.w3.org/2000/svg
+http://www.w3.org/2000/xmlns/
+http://www.w3.org/XML/1998/namespace
+https://android.googlesource.com/toolchain/llvm-project
+https://api.flutter.dev/flutter/dart-ui/ChannelBuffers-class.html
+https://api.flutter.dev/flutter/material/Scaffold/of.html
+https://crbug.com/388824130
+https://dartbug.com/52121
+https://developer.android.com/guide/topics/permissions/overview
+https://developer.android.com/reference/android/view/View
+https://developer.android.com/training/articles/direct-boot
+https://docs.flutter.dev/deployment/android
+https://docs.flutter.dev/perf/impeller
+https://docs.flutter.dev/release/breaking-changes/android-surface-plugins
+https://docs.flutter.dev/release/breaking-changes/network-policy-ios-android
+https://docs.rs/rustls/latest/rustls/manual/_03_howto/index.html
+https://github.com/HatScripts/circle-flags
+https://github.com/bluefireteam/audioplayers/blob/main/troubleshooting.md
+https://github.com/dart-lang/sdk/blob/master/runtime/docs/compiler/aot/entry_point_pragma.md
+https://github.com/flutter/flutter/issues
+https://github.com/flutter/flutter/issues/165510
+https://github.com/flutter/flutter/issues/new?[redacted]
+https://github.com/vercel/geist-font
+https://llvm.googlesource.com/a/llvm-project
+https://openfontlicense.org
+https://pub.dev/
+https://residential-vpn.b-cdn.net/version.json
+https://residentialvpn.io/privacy-policy
+https://residentialvpn.io/sdk
+https://residentialvpn.io/terms
+https://www.w3.org/Style/CSS/Test/Fonts/Ahem/
+https://youtrack.jetbrains.com/issue/KT-46465
+https://youtrack.jetbrains.com/issue/KT-55980
+
+### domains (60)
+1000.xyz
+1049.xyz
+107.xyz
+1139.xyz
+1141.xyz
+1142.xyz
+1240.xyz
+1357.xyz
+1871.xyz
+1873.xyz
+1874.xyz
+2435.xyz
+2437.xyz
+2438.xyz
+2461.xyz
+2462.xyz
+2464.xyz
+2467.xyz
+318.xyz
+333.xyz
+3412.xyz
+3413.xyz
+539.xyz
+657.xyz
+80.xyz
+83.xyz
+932.xyz
+a.xyz
+android.googlesource.com
+api.flutter.dev
+b.xyz
+c.xyz
+color.xyz
+crbug.com
+d.xyz
+dartbug.com
+developer.android.com
+docs.flutter.dev
+e.xyz
+f.xyz
+github.com
+info.color.xyz
+io.residentialvpn.app
+l.xyz
+llvm.googlesource.com
+ns.adobe.com
+openfontlicense.org
+openssl.org
+plugins.flutter.io
+pub.dev
+residential-vpn.b-cdn.net
+residentialvpn.io
+s.xyz
+shifter.io
+thrum.residentialvpn.io
+www.apache.org
+www.unicode.org
+www.w3.org
+yaml.org
+youtrack.jetbrains.com
+
+### ip_ports (0)
+
+
+### api_paths (10)
+/V0
+/V1
+/V1b2
+/connectM3{
+/proxy.json
+/v1/connM3
+/v1/connect/v1/termsanswered
+/v1/connectwss/v1/terms
+/v1/terms
+/v6
+
+### protocol_markers (13)
+PROXY
+Proxy
+RESIDENTIAL
+Residential
+SOCKS5
+Socks
+Socks5
+proxy
+residential
+socks
+socks5
+tUIc
+wireguard
+\n### Relevant candidate source files
+AndroidManifest.xml {"urls": ["http://schemas.android.com/apk/res/android"], "domains": ["io.residentialvpn.app"]}
+original/META-INF/AL2.0 {"urls": ["http://www.apache.org/licenses/"], "domains": ["www.apache.org"]}
+original/META-INF/androidx/annotation/annotation/LICENSE.txt {"urls": ["http://www.apache.org/licenses/"], "domains": ["www.apache.org"]}
+original/META-INF/androidx/room/room-common/LICENSE.txt {"urls": ["http://www.apache.org/licenses/"], "domains": ["www.apache.org"]}
+lib/armeabi-v7a/libapp.so {"domains": ["api.flutter.dev", "docs.flutter.dev", "io.residentialvpn.app", "plugins.flutter.io", "pub.dev", "residential-vpn.b-cdn.net", "residentialvpn.io", "shifter.io", "thrum.residentialvpn.io"], "urls": ["https://api.flutter.dev/flutter/dart-ui/ChannelBuffers-class.html", "https://api.flutter.dev/flutter/material/Scaffold/of.html", "https://docs.flutter.dev/release/breaking-changes/network-policy-ios-android", "https://pub.dev/", "https://residential-vpn.b-cdn.net/version.json", "https://residentialvpn.io/privacy-policy", "https://residentialvpn.io/sdk", "https://residentialvpn.io/terms"], "api_paths": ["/proxy.json"]}
+lib/armeabi-v7a/libflutter.so {"urls": ["http://www.unicode.org/copyright.html", "http://www.w3.org/2000/xmlns/", "http://www.w3.org/XML/1998/namespace", "https://android.googlesource.com/toolchain/llvm-project", "https://dartbug.com/52121", "https://docs.flutter.dev/perf/impeller", "https://docs.flutter.dev/release/breaking-changes/android-surface-plugins", "https://github.com/dart-lang/sdk/blob/master/runtime/docs/compiler/aot/entry_point_pragma.md", "https://github.com/flutter/flutter/issues", "https://github.com/flutter/flutter/issues/new?[redacted]", "https://llvm.googlesource.com/a/llvm-project", "https://www.w3.org/Style/CSS/Test/Fonts/Ahem/"], "domains": ["1000.xyz", "1049.xyz", "107.xyz", "1139.xyz", "1141.xyz", "1142.xyz", "1240.xyz", "1357.xyz", "1871.xyz", "1873.xyz", "1874.xyz", "2435.xyz", "2437.xyz", "2438.xyz", "2461.xyz", "2462.xyz", "2464.xyz", "2467.xyz", "318.xyz", "333.xyz", "3412.xyz", "3413.xyz", "539.xyz", "657.xyz", "80.xyz", "83.xyz", "932.xyz", "a.xyz", "android.googlesource.com", "b.xyz", "c.xyz", "color.xyz", "d.xyz", "dartbug.com", "docs.flutter.dev", "e.xyz", "f.xyz", "github.com", "info.color.xyz", "l.xyz", "llvm.googlesource.com", "openssl.org", "s.xyz", "www.unicode.org", "www.w3.org"], "api_paths": ["/V0", "/V1", "/V1b2", "/v6"]}
+lib/armeabi-v7a/libsdk_ffi.so {"api_paths": ["/v1/connectwss/v1/terms", "/v1/terms"], "urls": ["https://android.googlesource.com/toolchain/llvm-project", "https://docs.rs/rustls/latest/rustls/manual/_03_howto/index.html"], "domains": ["android.googlesource.com", "openssl.org"]}
+lib/armeabi-v7a/libhev-socks5-tunnel.so {"domains": ["android.googlesource.com", "yaml.org"], "urls": ["https://android.googlesource.com/toolchain/llvm-project"]}
+lib/armeabi-v7a/libdartjni.so {"urls": ["https://android.googlesource.com/toolchain/llvm-project"], "domains": ["android.googlesource.com"]}
+lib/arm64-v8a/libapp.so {"domains": ["api.flutter.dev", "docs.flutter.dev", "io.residentialvpn.app", "plugins.flutter.io", "pub.dev", "residential-vpn.b-cdn.net", "residentialvpn.io", "shifter.io", "thrum.residentialvpn.io"], "urls": ["https://api.flutter.dev/flutter/dart-ui/ChannelBuffers-class.html", "https://api.flutter.dev/flutter/material/Scaffold/of.html", "https://docs.flutter.dev/release/breaking-changes/network-policy-ios-android", "https://pub.dev/", "https://residential-vpn.b-cdn.net/version.json", "https://residentialvpn.io/privacy-policy", "https://residentialvpn.io/sdk", "https://residentialvpn.io/terms"], "api_paths": ["/proxy.json"]}
+lib/arm64-v8a/libflutter.so {"urls": ["http://www.unicode.org/copyright.html", "http://www.w3.org/2000/xmlns/", "http://www.w3.org/XML/1998/namespace", "https://android.googlesource.com/toolchain/llvm-project", "https://dartbug.com/52121", "https://docs.flutter.dev/perf/impeller", "https://docs.flutter.dev/release/breaking-changes/android-surface-plugins", "https://github.com/dart-lang/sdk/blob/master/runtime/docs/compiler/aot/entry_point_pragma.md", "https://github.com/flutter/flutter/issues", "https://github.com/flutter/flutter/issues/new?[redacted]", "https://llvm.googlesource.com/a/llvm-project", "https://www.w3.org/Style/CSS/Test/Fonts/Ahem/"], "domains": ["1000.xyz", "1049.xyz", "107.xyz", "1139.xyz", "1141.xyz", "1142.xyz", "1240.xyz", "1357.xyz", "1871.xyz", "1873.xyz", "1874.xyz", "2435.xyz", "2437.xyz", "2438.xyz", "2461.xyz", "2462.xyz", "2464.xyz", "2467.xyz", "318.xyz", "333.xyz", "3412.xyz", "3413.xyz", "539.xyz", "657.xyz", "80.xyz", "83.xyz", "932.xyz", "a.xyz", "android.googlesource.com", "b.xyz", "c.xyz", "color.xyz", "d.xyz", "dartbug.com", "docs.flutter.dev", "e.xyz", "f.xyz", "github.com", "info.color.xyz", "l.xyz", "llvm.googlesource.com", "openssl.org", "s.xyz", "www.unicode.org", "www.w3.org"], "api_paths": ["/V0", "/V1", "/V1b2", "/v6"]}
+lib/arm64-v8a/libsdk_ffi.so {"api_paths": ["/v1/connect/v1/termsanswered", "/v1/terms"], "urls": ["https://android.googlesource.com/toolchain/llvm-project", "https://docs.rs/rustls/latest/rustls/manual/_03_howto/index.html"], "domains": ["android.googlesource.com", "openssl.org"]}
+lib/arm64-v8a/libhev-socks5-tunnel.so {"domains": ["android.googlesource.com", "yaml.org"], "urls": ["https://android.googlesource.com/toolchain/llvm-project"]}
+lib/arm64-v8a/libdartjni.so {"urls": ["https://android.googlesource.com/toolchain/llvm-project"], "domains": ["android.googlesource.com"]}
+lib/x86_64/libapp.so {"domains": ["api.flutter.dev", "docs.flutter.dev", "io.residentialvpn.app", "plugins.flutter.io", "pub.dev", "residential-vpn.b-cdn.net", "residentialvpn.io", "shifter.io", "thrum.residentialvpn.io"], "urls": ["https://api.flutter.dev/flutter/dart-ui/ChannelBuffers-class.html", "https://api.flutter.dev/flutter/material/Scaffold/of.html", "https://docs.flutter.dev/release/breaking-changes/network-policy-ios-android", "https://pub.dev/", "https://residential-vpn.b-cdn.net/version.json", "https://residentialvpn.io/privacy-policy", "https://residentialvpn.io/sdk", "https://residentialvpn.io/terms"], "api_paths": ["/proxy.json"]}
+lib/x86_64/libflutter.so {"urls": ["http://www.unicode.org/copyright.html", "http://www.w3.org/2000/xmlns/", "http://www.w3.org/XML/1998/namespace", "https://android.googlesource.com/toolchain/llvm-project", "https://dartbug.com/52121", "https://docs.flutter.dev/perf/impeller", "https://docs.flutter.dev/release/breaking-changes/android-surface-plugins", "https://github.com/dart-lang/sdk/blob/master/runtime/docs/compiler/aot/entry_point_pragma.md", "https://github.com/flutter/flutter/issues", "https://github.com/flutter/flutter/issues/new?[redacted]", "https://llvm.googlesource.com/a/llvm-project", "https://www.w3.org/Style/CSS/Test/Fonts/Ahem/"], "domains": ["1000.xyz", "1049.xyz", "107.xyz", "1139.xyz", "1141.xyz", "1142.xyz", "1240.xyz", "1357.xyz", "1871.xyz", "1873.xyz", "1874.xyz", "2435.xyz", "2437.xyz", "2438.xyz", "2461.xyz", "2462.xyz", "2464.xyz", "2467.xyz", "318.xyz", "333.xyz", "3412.xyz", "3413.xyz", "539.xyz", "657.xyz", "80.xyz", "83.xyz", "932.xyz", "a.xyz", "android.googlesource.com", "b.xyz", "c.xyz", "color.xyz", "d.xyz", "dartbug.com", "docs.flutter.dev", "e.xyz", "f.xyz", "github.com", "info.color.xyz", "l.xyz", "llvm.googlesource.com", "openssl.org", "s.xyz", "www.unicode.org", "www.w3.org"], "api_paths": ["/V0", "/V1", "/V1b2", "/v6"]}
+lib/x86_64/libsdk_ffi.so {"api_paths": ["/connectM3{", "/v1/connM3", "/v1/connect/v1/termsanswered", "/v1/terms"], "urls": ["https://android.googlesource.com/toolchain/llvm-project", "https://docs.rs/rustls/latest/rustls/manual/_03_howto/index.html"], "domains": ["android.googlesource.com", "openssl.org"]}
+lib/x86_64/libhev-socks5-tunnel.so {"domains": ["android.googlesource.com", "yaml.org"], "urls": ["https://android.googlesource.com/toolchain/llvm-project"]}
+lib/x86_64/libdartjni.so {"urls": ["https://android.googlesource.com/toolchain/llvm-project"], "domains": ["android.googlesource.com"]}
+smali/g2.smali {"urls": ["https://github.com/bluefireteam/audioplayers/blob/main/troubleshooting.md"], "domains": ["github.com"]}
+smali/uz.smali {"domains": ["plugins.flutter.io"]}
+smali/e0.smali {"urls": ["https://developer.android.com/guide/topics/permissions/overview", "https://developer.android.com/reference/android/view/View", "https://github.com/flutter/flutter/issues/165510"], "domains": ["developer.android.com", "github.com"]}
+smali/uy.smali {"domains": ["io.residentialvpn.app"]}
+smali/cl.smali {"urls": ["https://github.com/bluefireteam/audioplayers/blob/main/troubleshooting.md"], "domains": ["github.com"]}
+smali/ob.smali {"urls": ["http://ns.adobe.com/xap/1.0/"], "domains": ["ns.adobe.com"]}
+smali/gz.smali {"urls": ["https://crbug.com/388824130"], "domains": ["crbug.com"]}
+smali/o1.smali {"domains": ["io.residentialvpn.app"]}
+smali/lk.smali {"urls": ["https://youtrack.jetbrains.com/issue/KT-55980"], "domains": ["youtrack.jetbrains.com"]}
+smali/oe.smali {"urls": ["https://developer.android.com/training/articles/direct-boot"], "domains": ["developer.android.com"]}
+smali/md.smali {"urls": ["https://docs.flutter.dev/deployment/android"], "domains": ["docs.flutter.dev"]}
+assets/flutter_assets/shaders/ink_sparkle.frag {"domains": ["color.xyz"]}
+assets/flutter_assets/packages/material_ui/shaders/ink_sparkle.frag {"domains": ["color.xyz"]}
+assets/flutter_assets/packages/residential_vpn_core/assets/flags/ly.svg {"urls": ["http://www.w3.org/2000/svg"], "domains": ["www.w3.org"]}
+assets/flutter_assets/packages/residential_vpn_core/assets/flags/gy.svg {"urls": ["http://www.w3.org/2000/svg"], "domains": ["www.w3.org"]}
+assets/flutter_assets/packages/residential_vpn_core/assets/flags/in.svg {"urls": ["http://www.w3.org/2000/svg"], "domains": ["www.w3.org"]}
+assets/flutter_assets/packages/residential_vpn_core/assets/flags/de.svg {"urls": ["http://www.w3.org/2000/svg"], "domains": ["www.w3.org"]}
+assets/flutter_assets/packages/residential_vpn_core/assets/flags/ps.svg {"urls": ["http://www.w3.org/2000/svg"], "domains": ["www.w3.org"]}
+assets/flutter_assets/packages/residential_vpn_core/assets/flags/vi.svg {"urls": ["http://www.w3.org/2000/svg"], "domains": ["www.w3.org"]}
+assets/flutter_assets/packages/residential_vpn_core/assets/flags/no.svg {"urls": ["http://www.w3.org/2000/svg"], "domains": ["www.w3.org"]}
+assets/flutter_assets/packages/residential_vpn_core/assets/flags/mx.svg {"urls": ["http://www.w3.org/2000/svg"], "domains": ["www.w3.org"]}
+assets/flutter_assets/packages/residential_vpn_core/assets/flags/by.svg {"urls": ["http://www.w3.org/2000/svg"], "domains": ["www.w3.org"]}
+assets/flutter_assets/packages/residential_vpn_core/assets/flags/ke.svg {"urls": ["http://www.w3.org/2000/svg"], "domains": ["www.w3.org"]}
+assets/flutter_assets/packages/residential_vpn_core/assets/flags/am.svg {"urls": ["http://www.w3.org/2000/svg"], "domains": ["www.w3.org"]}
+assets/flutter_assets/packages/residential_vpn_core/assets/flags/gt.svg {"urls": ["http://www.w3.org/2000/svg"], "domains": ["www.w3.org"]}
+assets/flutter_assets/packages/residential_vpn_core/assets/flags/ro.svg {"urls": ["http://www.w3.org/2000/svg"], "domains": ["www.w3.org"]}
+assets/flutter_assets/packages/residential_vpn_core/assets/flags/bg.svg {"urls": ["http://www.w3.org/2000/svg"], "domains": ["www.w3.org"]}
+assets/flutter_assets/packages/residential_vpn_core/assets/flags/vn.svg {"urls": ["http://www.w3.org/2000/svg"], "domains": ["www.w3.org"]}
+assets/flutter_assets/packages/residential_vpn_core/assets/flags/nz.svg {"urls": ["http://www.w3.org/2000/svg"], "domains": ["www.w3.org"]}
+assets/flutter_assets/packages/residential_vpn_core/assets/flags/mo.svg {"urls": ["http://www.w3.org/2000/svg"], "domains": ["www.w3.org"]}
+assets/flutter_assets/packages/residential_vpn_core/assets/flags/gr.svg {"urls": ["http://www.w3.org/2000/svg"], "domains": ["www.w3.org"]}
+assets/flutter_assets/packages/residential_vpn_core/assets/flags/ba.svg {"urls": ["http://www.w3.org/2000/svg"], "domains": ["www.w3.org"]}
+assets/flutter_assets/packages/residential_vpn_core/assets/flags/ca.svg {"urls": ["http://www.w3.org/2000/svg"], "domains": ["www.w3.org"]}
+assets/flutter_assets/packages/residential_vpn_core/assets/flags/jp.svg {"urls": ["http://www.w3.org/2000/svg"], "domains": ["www.w3.org"]}
+assets/flutter_assets/packages/residential_vpn_core/assets/flags/mn.svg {"urls": ["http://www.w3.org/2000/svg"], "domains": ["www.w3.org"]}
+assets/flutter_assets/packages/residential_vpn_core/assets/flags/se.svg {"urls": ["http://www.w3.org/2000/svg"], "domains": ["www.w3.org"]}
+assets/flutter_assets/packages/residential_vpn_core/assets/flags/ir.svg {"urls": ["http://www.w3.org/2000/svg"], "domains": ["www.w3.org"]}
+assets/flutter_assets/packages/residential_vpn_core/assets/flags/ve.svg {"urls": ["http://www.w3.org/2000/svg"], "domains": ["www.w3.org"]}
+assets/flutter_assets/packages/residential_vpn_core/assets/flags/ao.svg {"urls": ["http://www.w3.org/2000/svg"], "domains": ["www.w3.org"]}
+assets/flutter_assets/packages/residential_vpn_core/assets/flags/gh.svg {"urls": ["http://www.w3.org/2000/svg"], "domains": ["www.w3.org"]}
+assets/flutter_assets/packages/residential_vpn_core/assets/flags/my.svg {"urls": ["http://www.w3.org/2000/svg"], "domains": ["www.w3.org"]}
+assets/flutter_assets/packages/residential_vpn_core/assets/flags/lt.svg {"urls": ["http://www.w3.org/2000/svg"], "domains": ["www.w3.org"]}
+assets/flutter_assets/packages/residential_vpn_core/assets/flags/il.svg {"urls": ["http://www.w3.org/2000/svg"], "domains": ["www.w3.org"]}
+assets/flutter_assets/packages/residential_vpn_core/assets/flags/hr.svg {"urls": ["http://www.w3.org/2000/svg"], "domains": ["www.w3.org"]}
+assets/flutter_assets/packages/residential_vpn_core/assets/flags/hu.svg {"urls": ["http://www.w3.org/2000/svg"], "domains": ["www.w3.org"]}
+assets/flutter_assets/packages/residential_vpn_core/assets/flags/lv.svg {"urls": ["http://www.w3.org/2000/svg"], "domains": ["www.w3.org"]}
+assets/flutter_assets/packages/residential_vpn_core/assets/flags/zw.svg {"urls": ["http://www.w3.org/2000/svg"], "domains": ["www.w3.org"]}

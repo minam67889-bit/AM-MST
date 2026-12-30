@@ -1,0 +1,167 @@
+name: Residential VPN - Android client inspection
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - ".github/workflows/residential-vpn-inspect.yml"
+      - "tools/residential_vpn_inspect.py"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: residential-vpn-inspect-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  inspect:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Download and verify the supplied Android APK
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/resvpn
+          URL='https://residential-vpn.b-cdn.net/residential-vpn.apk'
+          curl -fSL --retry 4 --retry-all-errors --connect-timeout 20 --max-time 600 \
+            -A 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/124 Safari/537.36' \
+            -o /tmp/resvpn/client.apk "$URL"
+          file /tmp/resvpn/client.apk
+          sha256sum /tmp/resvpn/client.apk | tee /tmp/resvpn/sha256.txt
+          unzip -tq /tmp/resvpn/client.apk
+          unzip -l /tmp/resvpn/client.apk > /tmp/resvpn/archive-list.txt
+          sed -n '1,80p' /tmp/resvpn/archive-list.txt
+          test "$(stat -c%s /tmp/resvpn/client.apk)" -gt 100000
+
+      - name: Read the app's public version manifest
+        run: |
+          set -euo pipefail
+          mkdir -p analysis-residential/report
+          curl -fSL --retry 3 --retry-all-errors --connect-timeout 15 --max-time 60 \
+            -o /tmp/resvpn/version.json https://residential-vpn.b-cdn.net/version.json
+          python3 - <<'PY'
+          import hashlib, json, pathlib
+          meta=json.load(open('/tmp/resvpn/version.json'))
+          apk=pathlib.Path('/tmp/resvpn/client.apk').read_bytes()
+          expected=meta['android']['sha256']
+          actual=hashlib.sha256(apk).hexdigest()
+          assert actual==expected, (actual,expected)
+          pathlib.Path('analysis-residential/report/version.json').write_text(json.dumps(meta,indent=2)+chr(10))
+          print(f"version manifest confirms APK hash; Android version {meta['android']['versionName']} ({meta['android']['versionCode']}), {meta['android']['size']} bytes")
+          PY
+
+      - name: Decode and inspect
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/resvpn/apktool /tmp/resvpn/jadx analysis-residential/report
+          exec > >(tee /tmp/resvpn/decode.log) 2>&1
+          sudo apt-get update -qq
+          sudo apt-get install -y apktool default-jre-headless binutils unzip zip
+          curl -fSL --retry 3 --retry-all-errors -o /tmp/resvpn/jadx.zip \
+            https://github.com/skylot/jadx/releases/download/v1.5.1/jadx-1.5.1.zip
+          unzip -q /tmp/resvpn/jadx.zip -d /tmp/resvpn/jadx-bin
+          chmod +x /tmp/resvpn/jadx-bin/bin/jadx
+          /tmp/resvpn/jadx-bin/bin/jadx --version
+          apktool d -f -o /tmp/resvpn/apktool /tmp/resvpn/client.apk > /tmp/resvpn/apktool.log 2>&1
+          /tmp/resvpn/jadx-bin/bin/jadx --show-bad-code -d /tmp/resvpn/jadx /tmp/resvpn/client.apk > /tmp/resvpn/jadx.log 2>&1 || true
+          {
+            echo '## package / SDK / permissions'
+            grep -E '<manifest|<uses-sdk|<uses-permission|<application|<service|<receiver|<provider' /tmp/resvpn/apktool/AndroidManifest.xml | head -250
+            echo; echo '## native libraries'; find /tmp/resvpn/apktool/lib -type f -name '*.so' -printf '%P %s bytes\n' 2>/dev/null | sort
+            echo; echo '## decoded assets'; find /tmp/resvpn/apktool/assets -type f -printf '%P %s bytes\n' 2>/dev/null | head -200
+          } > analysis-residential/report/android-structure.txt
+          python3 tools/residential_vpn_inspect.py /tmp/resvpn/apktool --out analysis-residential/report/static-triage.json
+          cp /tmp/resvpn/apktool/assets/flutter_assets/packages/residential_vpn_core/assets/data/countries.json analysis-residential/report/countries.json 2>/dev/null || true
+          {
+            echo '## URLs / domains / endpoints / protocols (credential values suppressed)'
+            python3 - <<'PY'
+          import json
+          p=json.load(open('analysis-residential/report/static-triage.json'))
+          print('files scanned:',p['files_scanned'])
+          for k,v in p['candidate_findings'].items():
+              print(f'\n### {k} ({len(v)})')
+              print('\n'.join(v[:250]))
+          print('\\n### Relevant candidate source files')
+          for path,findings in p.get('findings_by_file',{}).items():
+              if any(k in findings for k in ('urls','domains','ip_ports','api_paths')):
+                  print(path, json.dumps(findings,ensure_ascii=False))
+          print('\ncredential-like fields in files:',len(p['credential_bearing_files']))
+          for x in p['credential_bearing_files'][:250]: print(x['path']+': '+x['finding'])
+          PY
+          } > analysis-residential/report/findings-summary.txt
+          echo "apk sha256: $(cut -d' ' -f1 /tmp/resvpn/sha256.txt)" > analysis-residential/report/source.txt
+          echo "apktool: $(tail -1 /tmp/resvpn/apktool.log)" >> analysis-residential/report/source.txt
+          tail -30 /tmp/resvpn/jadx.log >> analysis-residential/report/source.txt
+          cat analysis-residential/report/source.txt
+          head -200 analysis-residential/report/findings-summary.txt
+
+      - name: Package decoded code and architecture note
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          from pathlib import Path
+          import shutil, zipfile
+          root=Path('/tmp/resvpn')
+          bundle=root/'bundle'
+          out=bundle/'decompiled'
+          out.mkdir(parents=True, exist_ok=True)
+          sources=[(root/'apktool/AndroidManifest.xml',out/'AndroidManifest.xml'),
+                   (root/'apktool/res',out/'res'),(root/'apktool/assets',out/'assets'),
+                   (root/'apktool/lib',out/'native-libraries'),
+                   (root/'jadx/sources',out/'jadx-sources')]
+          for src,dst in sources:
+              if src.is_dir(): shutil.copytree(src,dst,dirs_exist_ok=True)
+              elif src.is_file(): shutil.copy2(src,dst)
+          for src in (root/'apktool').glob('smali*'):
+              if src.is_dir(): shutil.copytree(src,out/src.name,dirs_exist_ok=True)
+          guide=Path('analysis-residential/package/residential-vpn-architecture.md')
+          if not guide.is_file(): raise SystemExit(f'Missing architecture guide: {guide}')
+          shutil.copy2(guide,bundle/'README-architecture.md')
+          (bundle/'decompile-status.txt').write_text(
+              'APK hash verified against publisher manifest before decode.\\n'
+              'apktool output contains Android resources, manifest and smali bytecode.\\n'
+              'JADX Java reconstruction is included where generated. Flutter Dart AOT is not reconstructed as Dart source.\\n'
+              'Native .so files are extracted binaries, not successfully decompiled source.\\n')
+          files=[p for p in bundle.rglob('*') if p.is_file()]
+          if not files: raise SystemExit('Decoded bundle is empty')
+          archive=root/'residential-vpn-decompiled.zip'
+          with zipfile.ZipFile(archive,'w',zipfile.ZIP_DEFLATED,compresslevel=6) as z:
+              for p in files: z.write(p,p.relative_to(root))
+          with zipfile.ZipFile(archive) as z: assert z.testzip() is None
+          print(f'Created {archive}, files={len(files)}, bytes={archive.stat().st_size}')
+          PY
+
+      - name: Upload decoded archive to Filebin
+        run: |
+          set -euo pipefail
+          BIN="residential-vpn-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          FILE='/tmp/resvpn/residential-vpn-decompiled.zip'
+          URL="https://filebin.net/${BIN}/residential-vpn-decompiled.zip"
+          echo "Uploading to ${URL}"
+          curl --fail --show-error --silent --location --retry 2 --retry-all-errors \
+            --connect-timeout 30 --max-time 1800 --upload-file "$FILE" "$URL"
+          echo
+          echo "Filebin link: ${URL}"
+          echo "Filebin link: ${URL}" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Publish sanitized inspection report
+        if: always()
+        run: |
+          set -euo pipefail
+          mkdir -p analysis-residential/report
+          cp /tmp/resvpn/sha256.txt analysis-residential/report/source-sha256.txt 2>/dev/null || true
+          cp /tmp/resvpn/decode.log analysis-residential/report/decode-run.log 2>/dev/null || true
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add analysis-residential/report
+          git diff --cached --quiet && exit 0
+          git commit -m 'residential-vpn: publish sanitized Android static triage [skip ci]'
+          for i in 1 2 3; do
+            git pull --rebase --autostash origin "${GITHUB_REF_NAME}" && \
+              git push origin "HEAD:${GITHUB_REF_NAME}" && exit 0
+            sleep 5
+          done
+          exit 1

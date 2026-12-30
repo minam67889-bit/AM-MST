@@ -1,0 +1,5 @@
+apk sha256: ae948f0c63f7da6f9759a154dce63d08dfcd38083ef1563991c9b560536aae8d
+apktool: I: Copying META-INF/services directory
+INFO  - loading ...
+INFO  - processing ...
+INFO  - progress: 0 of 1009 (0%)INFO  - progress: 244 of 1009 (24%)INFO  - progress: 392 of 1009 (38%)INFO  - progress: 484 of 1009 (47%)INFO  - progress: 542 of 1009 (53%)INFO  - progress: 660 of 1009 (65%)INFO  - progress: 738 of 1009 (73%)INFO  - progress: 807 of 1009 (79%)INFO  - progress: 955 of 1009 (94%)                                                             ERROR - finished with errors, count: 3

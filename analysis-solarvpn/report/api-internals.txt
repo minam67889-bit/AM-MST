@@ -1,0 +1,1792 @@
+### moshi wire names in the WG models
+--- WgConfigData
+  GeneratedJsonAdapter(WgConfigData)
+  Interface
+  Peer
+  moshi
+  reader
+  toString(...)
+  value_ was null! Wrap in .nullSafe() to write nullable values.
+  wgInterface
+  wgPeer
+  writer
+--- WgInterfaceDto
+  Address
+  DNS
+  GeneratedJsonAdapter(WgInterfaceDto)
+  PrivateKey
+  address
+  dns
+  moshi
+  privateKey
+  reader
+  toString(...)
+  value_ was null! Wrap in .nullSafe() to write nullable values.
+  writer
+--- WgPeerDto
+  AllowedIPs
+  Endpoint
+  GeneratedJsonAdapter(WgPeerDto)
+  PersistentKeepalive
+  PublicKey
+  allowIps
+  endpoint
+  moshi
+  persistentKeepAlive
+  publicKey
+  reader
+  toString(...)
+  value_ was null! Wrap in .nullSafe() to write nullable values.
+  writer
+--- ConnectionWgData
+  GeneratedJsonAdapter(ConnectionWgData)
+  Interface
+  Peer
+  connectInfo
+  moshi
+  reader
+  server
+  sessionId
+  toString(...)
+  value_ was null! Wrap in .nullSafe() to write nullable values.
+  wgInterface
+  wgPeer
+  writer
+--- ServerRemote
+  GeneratedJsonAdapter(ServerRemote)
+  cityId
+  city_id
+  id
+  moshi
+  reader
+  toString(...)
+  usagePercentage
+  usage_percentage
+  value_ was null! Wrap in .nullSafe() to write nullable values.
+  writer
+--- InfoServerData
+  GeneratedJsonAdapter(InfoServerData)
+  moshi
+  reader
+  servers
+  toString(...)
+  value_ was null! Wrap in .nullSafe() to write nullable values.
+  writer
+--- AuthenticationData
+  GeneratedJsonAdapter(AuthenticationData)
+  moshi
+  reader
+  toString(...)
+  tokens
+  user
+  value_ was null! Wrap in .nullSafe() to write nullable values.
+  writer
+--- Token
+  GeneratedJsonAdapter(Token)
+  expires
+  moshi
+  reader
+  toString(...)
+  token
+  value_ was null! Wrap in .nullSafe() to write nullable values.
+  writer
+--- TokenData
+  GeneratedJsonAdapter(TokenData)
+  expires
+  moshi
+  reader
+  toString(...)
+  token
+  value_ was null! Wrap in .nullSafe() to write nullable values.
+  writer
+--- TokensData
+  GeneratedJsonAdapter(TokensData)
+  access
+  moshi
+  reader
+  refresh
+  toString(...)
+  value_ was null! Wrap in .nullSafe() to write nullable values.
+  writer
+--- UserData
+  GeneratedJsonAdapter(UserData)
+  email
+  hasPassword
+  has_password
+  id
+  isEmailVerified
+  is_email_verified
+  moshi
+  name
+  reader
+  toString(...)
+  value_ was null! Wrap in .nullSafe() to write nullable values.
+  writer
+--- ConnectInfoData
+  GeneratedJsonAdapter(ConnectInfoData)
+  also(...)
+  cityId
+  cityName
+  countryId
+  countryName
+  entry_country_id
+  flag
+  isFastestServer
+  is_fastest_server
+  moshi
+  newInstance(...)
+  reader
+  server_id
+  toString(...)
+  value_ was null! Wrap in .nullSafe() to write nullable values.
+  writer
+--- ResponseObject
+
+### who sets apiKey / sessionId / Authorization
+smali/h8/e.smali-13-
+smali/h8/e.smali-14-    .line 1
+smali/h8/e.smali:15:    const-string v0, "sessionId"
+smali/h8/e.smali-16-
+smali/h8/e.smali-17-    invoke-static {p1, v0}, Ls6/m;->k(Ljava/lang/Object;Ljava/lang/String;)V
+smali/h8/e.smali-18-
+smali/h8/e.smali-19-    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+smali/h8/e.smali-20-
+smali/h8/e.smali-21-    iput-object p1, p0, Lh8/e;->a:Ljava/lang/String;
+--
+smali/u6/l.smali-895-    .line 12
+smali/u6/l.smali-896-    .line 13
+smali/u6/l.smali:897:    const-string v1, "apiKey"
+smali/u6/l.smali-898-
+smali/u6/l.smali-899-    .line 14
+smali/u6/l.smali-900-    .line 15
+smali/u6/l.smali-901-    iget-object v2, p0, Lu6/l;->a:Ljava/lang/String;
+smali/u6/l.smali-902-
+smali/u6/l.smali-903-    .line 16
+--
+smali/com/google/android/gms/internal/fido/zzh.smali-294-    sput-object v0, Lcom/google/android/gms/internal/fido/zzh;->zzB:Lcom/google/android/gms/internal/fido/zzbj;
+smali/com/google/android/gms/internal/fido/zzh.smali-295-
+smali/com/google/android/gms/internal/fido/zzh.smali:296:    const-string v0, "sessionId"
+smali/com/google/android/gms/internal/fido/zzh.smali-297-
+smali/com/google/android/gms/internal/fido/zzh.smali-298-    invoke-static {v0}, Lcom/google/android/gms/internal/fido/zzbk;->zzb(Ljava/lang/String;)Lcom/google/android/gms/internal/fido/zzbj;
+smali/com/google/android/gms/internal/fido/zzh.smali-299-
+smali/com/google/android/gms/internal/fido/zzh.smali-300-    move-result-object v0
+smali/com/google/android/gms/internal/fido/zzh.smali-301-
+smali/com/google/android/gms/internal/fido/zzh.smali-302-    sput-object v0, Lcom/google/android/gms/internal/fido/zzh;->zzC:Lcom/google/android/gms/internal/fido/zzbj;
+--
+smali/com/google/android/gms/internal/firebase-auth-api/zzags.smali-732-    if-nez v1, :cond_4
+smali/com/google/android/gms/internal/firebase-auth-api/zzags.smali-733-
+smali/com/google/android/gms/internal/firebase-auth-api/zzags.smali:734:    const-string v1, "sessionId"
+smali/com/google/android/gms/internal/firebase-auth-api/zzags.smali-735-
+smali/com/google/android/gms/internal/firebase-auth-api/zzags.smali-736-    iget-object v2, p0, Lcom/google/android/gms/internal/firebase-auth-api/zzags;->zzl:Ljava/lang/String;
+smali/com/google/android/gms/internal/firebase-auth-api/zzags.smali-737-
+smali/com/google/android/gms/internal/firebase-auth-api/zzags.smali-738-    invoke-virtual {v0, v1, v2}, Lorg/json/JSONObject;->put(Ljava/lang/String;Ljava/lang/Object;)Lorg/json/JSONObject;
+smali/com/google/android/gms/internal/firebase-auth-api/zzags.smali-739-
+smali/com/google/android/gms/internal/firebase-auth-api/zzags.smali-740-    :cond_4
+--
+smali/com/google/firebase/auth/internal/GenericIdpActivity.smali-4741-
+smali/com/google/firebase/auth/internal/GenericIdpActivity.smali-4742-    .line 327
+smali/com/google/firebase/auth/internal/GenericIdpActivity.smali:4743:    const-string v8, "apiKey"
+smali/com/google/firebase/auth/internal/GenericIdpActivity.smali-4744-
+smali/com/google/firebase/auth/internal/GenericIdpActivity.smali-4745-    .line 328
+smali/com/google/firebase/auth/internal/GenericIdpActivity.smali-4746-    .line 329
+smali/com/google/firebase/auth/internal/GenericIdpActivity.smali-4747-    invoke-virtual {v2, v8, v4}, Landroid/net/Uri$Builder;->appendQueryParameter(Ljava/lang/String;Ljava/lang/String;)Landroid/net/Uri$Builder;
+smali/com/google/firebase/auth/internal/GenericIdpActivity.smali-4748-
+smali/com/google/firebase/auth/internal/GenericIdpActivity.smali-4749-    .line 330
+--
+smali/com/google/firebase/auth/internal/GenericIdpActivity.smali-4765-
+smali/com/google/firebase/auth/internal/GenericIdpActivity.smali-4766-    .line 339
+smali/com/google/firebase/auth/internal/GenericIdpActivity.smali:4767:    const-string v4, "sessionId"
+smali/com/google/firebase/auth/internal/GenericIdpActivity.smali-4768-
+smali/com/google/firebase/auth/internal/GenericIdpActivity.smali-4769-    .line 340
+smali/com/google/firebase/auth/internal/GenericIdpActivity.smali-4770-    .line 341
+smali/com/google/firebase/auth/internal/GenericIdpActivity.smali-4771-    invoke-virtual {v2, v4, v12}, Landroid/net/Uri$Builder;->appendQueryParameter(Ljava/lang/String;Ljava/lang/String;)Landroid/net/Uri$Builder;
+smali/com/google/firebase/auth/internal/GenericIdpActivity.smali-4772-
+smali/com/google/firebase/auth/internal/GenericIdpActivity.smali-4773-    .line 342
+--
+smali/com/google/firebase/auth/internal/RecaptchaActivity.smali-1627-    .line 158
+smali/com/google/firebase/auth/internal/RecaptchaActivity.smali-1628-    :goto_0
+smali/com/google/firebase/auth/internal/RecaptchaActivity.smali:1629:    const-string v7, "apiKey"
+smali/com/google/firebase/auth/internal/RecaptchaActivity.smali-1630-
+smali/com/google/firebase/auth/internal/RecaptchaActivity.smali-1631-    .line 159
+smali/com/google/firebase/auth/internal/RecaptchaActivity.smali-1632-    .line 160
+smali/com/google/firebase/auth/internal/RecaptchaActivity.smali-1633-    invoke-virtual {v0, v7, v3}, Landroid/net/Uri$Builder;->appendQueryParameter(Ljava/lang/String;Ljava/lang/String;)Landroid/net/Uri$Builder;
+smali/com/google/firebase/auth/internal/RecaptchaActivity.smali-1634-
+smali/com/google/firebase/auth/internal/RecaptchaActivity.smali-1635-    .line 161
+--
+smali/com/solarvpn/data/model/ConnectionWgData.smali-25-    .param p1    # Ljava/lang/String;
+smali/com/solarvpn/data/model/ConnectionWgData.smali-26-        .annotation runtime Lga/i;
+smali/com/solarvpn/data/model/ConnectionWgData.smali:27:            name = "sessionId"
+smali/com/solarvpn/data/model/ConnectionWgData.smali-28-        .end annotation
+smali/com/solarvpn/data/model/ConnectionWgData.smali-29-    .end param
+smali/com/solarvpn/data/model/ConnectionWgData.smali-30-    .param p2    # Lcom/solarvpn/data/model/ConnectInfoData;
+smali/com/solarvpn/data/model/ConnectionWgData.smali-31-        .annotation runtime Lga/i;
+smali/com/solarvpn/data/model/ConnectionWgData.smali-32-            name = "server"
+smali/com/solarvpn/data/model/ConnectionWgData.smali-33-        .end annotation
+--
+smali/com/solarvpn/data/model/ConnectionWgData.smali-44-    .end param
+smali/com/solarvpn/data/model/ConnectionWgData.smali-45-
+smali/com/solarvpn/data/model/ConnectionWgData.smali:46:    const-string v0, "sessionId"
+smali/com/solarvpn/data/model/ConnectionWgData.smali-47-
+smali/com/solarvpn/data/model/ConnectionWgData.smali-48-    invoke-static {p1, v0}, Ls6/m;->k(Ljava/lang/Object;Ljava/lang/String;)V
+smali/com/solarvpn/data/model/ConnectionWgData.smali-49-
+smali/com/solarvpn/data/model/ConnectionWgData.smali-50-    const-string v0, "connectInfo"
+smali/com/solarvpn/data/model/ConnectionWgData.smali-51-
+smali/com/solarvpn/data/model/ConnectionWgData.smali-52-    invoke-static {p2, v0}, Ls6/m;->k(Ljava/lang/Object;Ljava/lang/String;)V
+--
+smali/com/solarvpn/data/model/ConnectionWgData.smali-71-    .param p1    # Ljava/lang/String;
+smali/com/solarvpn/data/model/ConnectionWgData.smali-72-        .annotation runtime Lga/i;
+smali/com/solarvpn/data/model/ConnectionWgData.smali:73:            name = "sessionId"
+smali/com/solarvpn/data/model/ConnectionWgData.smali-74-        .end annotation
+smali/com/solarvpn/data/model/ConnectionWgData.smali-75-    .end param
+smali/com/solarvpn/data/model/ConnectionWgData.smali-76-    .param p2    # Lcom/solarvpn/data/model/ConnectInfoData;
+smali/com/solarvpn/data/model/ConnectionWgData.smali-77-        .annotation runtime Lga/i;
+smali/com/solarvpn/data/model/ConnectionWgData.smali-78-            name = "server"
+smali/com/solarvpn/data/model/ConnectionWgData.smali-79-        .end annotation
+--
+smali/com/solarvpn/data/model/ConnectionWgData.smali-90-    .end param
+smali/com/solarvpn/data/model/ConnectionWgData.smali-91-
+smali/com/solarvpn/data/model/ConnectionWgData.smali:92:    const-string v0, "sessionId"
+smali/com/solarvpn/data/model/ConnectionWgData.smali-93-
+smali/com/solarvpn/data/model/ConnectionWgData.smali-94-    invoke-static {p1, v0}, Ls6/m;->k(Ljava/lang/Object;Ljava/lang/String;)V
+smali/com/solarvpn/data/model/ConnectionWgData.smali-95-
+smali/com/solarvpn/data/model/ConnectionWgData.smali-96-    const-string v0, "connectInfo"
+smali/com/solarvpn/data/model/ConnectionWgData.smali-97-
+smali/com/solarvpn/data/model/ConnectionWgData.smali-98-    invoke-static {p2, v0}, Ls6/m;->k(Ljava/lang/Object;Ljava/lang/String;)V
+--
+smali/com/solarvpn/data/model/ConnectionWgDataJsonAdapter.smali-39-    const-string v1, "Peer"
+smali/com/solarvpn/data/model/ConnectionWgDataJsonAdapter.smali-40-
+smali/com/solarvpn/data/model/ConnectionWgDataJsonAdapter.smali:41:    const-string v2, "sessionId"
+smali/com/solarvpn/data/model/ConnectionWgDataJsonAdapter.smali-42-
+smali/com/solarvpn/data/model/ConnectionWgDataJsonAdapter.smali-43-    const-string v3, "server"
+smali/com/solarvpn/data/model/ConnectionWgDataJsonAdapter.smali-44-
+smali/com/solarvpn/data/model/ConnectionWgDataJsonAdapter.smali-45-    filled-new-array {v2, v3, v0, v1}, [Ljava/lang/String;
+smali/com/solarvpn/data/model/ConnectionWgDataJsonAdapter.smali-46-
+smali/com/solarvpn/data/model/ConnectionWgDataJsonAdapter.smali-47-    move-result-object v0
+--
+grep: write error: Broken pipe
+
+### the request-wg-cert caller
+=================== smali/s9/a.smali
+.class public interface abstract Ls9/a;
+.super Ljava/lang/Object;
+.source "SourceFile"
+
+
+# virtual methods
+.method public abstract a(Lcb/d;)Ljava/lang/Object;
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "(",
+            "Lcb/d<",
+            "-",
+            "Lcom/solarvpn/data/util/ResponseObject<",
+            "Lcom/solarvpn/data/model/VerifyEmailToken;",
+            ">;>;)",
+            "Ljava/lang/Object;"
+        }
+    .end annotation
+
+    .annotation runtime Lxc/k;
+        value = {
+            "using_author: true"
+        }
+    .end annotation
+
+    .annotation runtime Lxc/o;
+        value = "/shared/module_user/v1/user/send-verification-email"
+    .end annotation
+.end method
+
+.method public abstract b(Ljava/lang/String;Ljava/lang/String;Lcb/d;)Ljava/lang/Object;
+    .param p1    # Ljava/lang/String;
+        .annotation runtime Lxc/c;
+            value = "email"
+        .end annotation
+    .end param
+    .param p2    # Ljava/lang/String;
+        .annotation runtime Lxc/c;
+            value = "password"
+        .end annotation
+    .end param
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "(",
+            "Ljava/lang/String;",
+            "Ljava/lang/String;",
+            "Lcb/d<",
+            "-",
+            "Lcom/solarvpn/data/util/ResponseObject<",
+            "Lcom/solarvpn/data/model/AuthenticationData;",
+            ">;>;)",
+            "Ljava/lang/Object;"
+        }
+    .end annotation
+
+    .annotation runtime Lxc/e;
+    .end annotation
+
+    .annotation runtime Lxc/o;
+        value = "/shared/module_auth/v1/auth/register"
+    .end annotation
+.end method
+
+.method public abstract c(Ljava/lang/String;JLjava/lang/Long;ILjava/lang/String;Ljava/lang/String;Ljava/lang/Long;Ljava/lang/Long;Ljava/lang/String;Lcb/d;)Ljava/lang/Object;
+    .param p1    # Ljava/lang/String;
+        .annotation runtime Lxc/i;
+            value = "device-info"
+        .end annotation
+    .end param
+    .param p2    # J
+        .annotation runtime Lxc/c;
+            value = "country_id"
+        .end annotation
+    .end param
+    .param p4    # Ljava/lang/Long;
+        .annotation runtime Lxc/c;
+            value = "city_id"
+        .end annotation
+    .end param
+    .param p5    # I
+        .annotation runtime Lxc/c;
+            value = "cybersec"
+        .end annotation
+    .end param
+    .param p6    # Ljava/lang/String;
+        .annotation runtime Lxc/c;
+            value = "pre_session"
+        .end annotation
+    .end param
+    .param p7    # Ljava/lang/String;
+        .annotation runtime Lxc/c;
+            value = "proto"
+        .end annotation
+    .end param
+    .param p8    # Ljava/lang/Long;
+        .annotation runtime Lxc/c;
+            value = "entry_country_id"
+        .end annotation
+    .end param
+    .param p9    # Ljava/lang/Long;
+        .annotation runtime Lxc/c;
+            value = "server_id"
+        .end annotation
+    .end param
+    .param p10    # Ljava/lang/String;
+        .annotation runtime Lxc/c;
+            value = "platform"
+        .end annotation
+    .end param
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "(",
+            "Ljava/lang/String;",
+            "J",
+            "Ljava/lang/Long;",
+            "I",
+            "Ljava/lang/String;",
+            "Ljava/lang/String;",
+            "Ljava/lang/Long;",
+            "Ljava/lang/Long;",
+            "Ljava/lang/String;",
+            "Lcb/d<",
+            "-",
+            "Lcom/solarvpn/data/util/ResponseObject<",
+            "Lcom/solarvpn/data/model/ConnectionOpenVPNData;",
+            ">;>;)",
+            "Ljava/lang/Object;"
+        }
+    .end annotation
+
+    .annotation runtime Lxc/e;
+    .end annotation
+
+    .annotation runtime Lxc/k;
+        value = {
+            "using_author: true"
+        }
+    .end annotation
+
+    .annotation runtime Lxc/o;
+        value = "/app/module_server/v1/vpn/request-solar-cert"
+    .end annotation
+.end method
+
+.method public abstract d(Lcb/d;)Ljava/lang/Object;
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "(",
+            "Lcb/d<",
+            "-",
+            "Lcom/solarvpn/data/util/ResponseObject<",
+            "Lcom/solarvpn/data/model/DeleteAccountResponse;",
+            ">;>;)",
+            "Ljava/lang/Object;"
+        }
+    .end annotation
+
+    .annotation runtime Lxc/b;
+        value = "/shared/module_user/v1/user/delete-account"
+    .end annotation
+
+    .annotation runtime Lxc/k;
+        value = {
+            "using_author: true"
+        }
+    .end annotation
+.end method
+
+.method public abstract e(Lcb/d;)Ljava/lang/Object;
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "(",
+            "Lcb/d<",
+            "-",
+            "Lcom/solarvpn/data/util/ResponseObject<",
+            "Lcom/solarvpn/data/model/IpInfoData;",
+            ">;>;)",
+            "Ljava/lang/Object;"
+        }
+    .end annotation
+
+    .annotation runtime Lxc/f;
+        value = "/shared/module_server/v1/ip/get-info"
+    .end annotation
+.end method
+
+.method public abstract f(Ljava/lang/String;Lcb/d;)Ljava/lang/Object;
+    .param p1    # Ljava/lang/String;
+        .annotation runtime Lxc/c;
+            value = "email"
+        .end annotation
+    .end param
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "(",
+            "Ljava/lang/String;",
+            "Lcb/d<",
+            "-",
+            "Lcom/solarvpn/data/util/ResponseObject<",
+            "Ljava/lang/Object;",
+            ">;>;)",
+            "Ljava/lang/Object;"
+        }
+    .end annotation
+
+    .annotation runtime Lxc/e;
+    .end annotation
+
+    .annotation runtime Lxc/o;
+        value = "/shared/module_auth/v1/auth/forgot-password"
+    .end annotation
+.end method
+
+.method public abstract g(Ljava/lang/String;Lcb/d;)Ljava/lang/Object;
+    .param p1    # Ljava/lang/String;
+        .annotation runtime Lxc/c;
+            value = "refresh_token"
+        .end annotation
+    .end param
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "(",
+            "Ljava/lang/String;",
+            "Lcb/d<",
+            "-",
+            "Lcom/solarvpn/data/util/ResponseObject<",
+            "Ljava/lang/Object;",
+            ">;>;)",
+            "Ljava/lang/Object;"
+        }
+    .end annotation
+
+    .annotation runtime Lxc/e;
+    .end annotation
+
+    .annotation runtime Lxc/o;
+        value = "/shared/module_auth/v1/auth/logout"
+    .end annotation
+.end method
+
+.method public abstract h(Ljava/lang/String;ILjava/lang/String;Lcb/d;)Ljava/lang/Object;
+    .param p1    # Ljava/lang/String;
+        .annotation runtime Lxc/t;
+            value = "language"
+        .end annotation
+    .end param
+    .param p2    # I
+        .annotation runtime Lxc/t;
+            value = "version_code"
+        .end annotation
+    .end param
+    .param p3    # Ljava/lang/String;
+        .annotation runtime Lxc/t;
+            value = "platform"
+        .end annotation
+    .end param
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "(",
+            "Ljava/lang/String;",
+            "I",
+            "Ljava/lang/String;",
+            "Lcb/d<",
+            "-",
+            "Lcom/solarvpn/data/util/ResponseObject<",
+            "Lcom/solarvpn/data/model/AppSettingData;",
+            ">;>;)",
+            "Ljava/lang/Object;"
+        }
+    .end annotation
+
+    .annotation runtime Lxc/f;
+        value = "/app/module_server/v1/settings/get-settings"
+    .end annotation
+.end method
+
+.method public abstract i(Ljava/lang/String;Ljava/lang/String;Lcb/d;)Ljava/lang/Object;
+    .param p1    # Ljava/lang/String;
+        .annotation runtime Lxc/c;
+            value = "old_password"
+        .end annotation
+    .end param
+    .param p2    # Ljava/lang/String;
+        .annotation runtime Lxc/c;
+            value = "new_password"
+        .end annotation
+    .end param
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "(",
+            "Ljava/lang/String;",
+            "Ljava/lang/String;",
+            "Lcb/d<",
+            "-",
+            "Lcom/solarvpn/data/util/ResponseObject<",
+            "Lcom/solarvpn/data/model/ChangePasswordData;",
+            ">;>;)",
+            "Ljava/lang/Object;"
+        }
+    .end annotation
+
+    .annotation runtime Lxc/e;
+    .end annotation
+
+    .annotation runtime Lxc/k;
+        value = {
+            "using_author: true"
+        }
+    .end annotation
+
+    .annotation runtime Lxc/p;
+        value = "/shared/module_user/v1/user/change-password"
+    .end annotation
+.end method
+
+.method public abstract j(Ljava/lang/String;Ljava/lang/String;Lcb/d;)Ljava/lang/Object;
+    .param p1    # Ljava/lang/String;
+        .annotation runtime Lxc/c;
+            value = "email"
+        .end annotation
+    .end param
+    .param p2    # Ljava/lang/String;
+        .annotation runtime Lxc/c;
+            value = "password"
+        .end annotation
+    .end param
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "(",
+            "Ljava/lang/String;",
+            "Ljava/lang/String;",
+            "Lcb/d<",
+            "-",
+            "Lcom/solarvpn/data/util/ResponseObject<",
+            "Lcom/solarvpn/data/model/AuthenticationData;",
+            ">;>;)",
+            "Ljava/lang/Object;"
+        }
+    .end annotation
+
+    .annotation runtime Lxc/e;
+    .end annotation
+
+    .annotation runtime Lxc/o;
+        value = "/shared/module_auth/v1/auth/login"
+    .end annotation
+.end method
+
+.method public abstract k(Lcb/d;)Ljava/lang/Object;
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "(",
+            "Lcb/d<",
+            "-",
+            "Lcom/solarvpn/data/model/IpInfoIOData;",
+            ">;)",
+            "Ljava/lang/Object;"
+        }
+    .end annotation
+
+    .annotation runtime Lxc/f;
+        value = "https://ipinfo.io/json"
+    .end annotation
+.end method
+
+.method public abstract l(Ljava/lang/String;Ljava/lang/String;Lcb/d;)Ljava/lang/Object;
+    .param p1    # Ljava/lang/String;
+        .annotation runtime Lxc/c;
+            value = "provider"
+        .end annotation
+    .end param
+    .param p2    # Ljava/lang/String;
+        .annotation runtime Lxc/c;
+            value = "token"
+        .end annotation
+    .end param
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "(",
+            "Ljava/lang/String;",
+            "Ljava/lang/String;",
+            "Lcb/d<",
+            "-",
+            "Lcom/solarvpn/data/util/ResponseObject<",
+            "Lcom/solarvpn/data/model/AuthenticationData;",
+            ">;>;)",
+            "Ljava/lang/Object;"
+        }
+    .end annotation
+
+    .annotation runtime Lxc/e;
+    .end annotation
+
+    .annotation runtime Lxc/o;
+        value = "/shared/module_auth/v1/auth/login-social"
+    .end annotation
+.end method
+
+.method public abstract m(Ljava/lang/String;Ljava/lang/String;Lcb/d;)Ljava/lang/Object;
+    .param p1    # Ljava/lang/String;
+        .annotation runtime Lxc/i;
+            value = "device-info"
+        .end annotation
+    .end param
+    .param p2    # Ljava/lang/String;
+        .annotation runtime Lxc/c;
+            value = "platform"
+        .end annotation
+    .end param
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "(",
+            "Ljava/lang/String;",
+            "Ljava/lang/String;",
+            "Lcb/d<",
+            "-",
+            "Lcom/solarvpn/data/util/ResponseObject<",
+            "Ljava/lang/Object;",
+            ">;>;)",
+            "Ljava/lang/Object;"
+        }
+    .end annotation
+
+    .annotation runtime Lxc/e;
+    .end annotation
+
+    .annotation runtime Lxc/o;
+        value = "/app/module_device/v1/devices/sync-device"
+    .end annotation
+.end method
+
+.method public abstract n(Ljava/lang/String;Ljava/lang/String;Lcb/d;)Ljava/lang/Object;
+    .param p1    # Ljava/lang/String;
+        .annotation runtime Lxc/t;
+            value = "language"
+        .end annotation
+    .end param
+    .param p2    # Ljava/lang/String;
+        .annotation runtime Lxc/t;
+            value = "platform"
+        .end annotation
+    .end param
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "(",
+            "Ljava/lang/String;",
+            "Ljava/lang/String;",
+            "Lcb/d<",
+            "-",
+            "Lcom/solarvpn/data/util/ResponseObject<",
+            "Lcom/solarvpn/data/model/LatestVersionData;",
+            ">;>;)",
+            "Ljava/lang/Object;"
+        }
+    .end annotation
+
+    .annotation runtime Lxc/f;
+        value = "/app/module_version/v1/versions/get-latest"
+    .end annotation
+.end method
+
+.method public abstract o(Ljava/lang/String;Lcb/d;)Ljava/lang/Object;
+    .param p1    # Ljava/lang/String;
+        .annotation runtime Lxc/t;
+            value = "country_code"
+        .end annotation
+    .end param
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "(",
+            "Ljava/lang/String;",
+            "Lcb/d<",
+            "-",
+            "Lcom/solarvpn/data/util/ResponseObject<",
+            "Lcom/solarvpn/data/model/CountriesData;",
+            ">;>;)",
+            "Ljava/lang/Object;"
+        }
+    .end annotation
+
+    .annotation runtime Lxc/f;
+        value = "/app/module_server/v1/country/get-list"
+    .end annotation
+.end method
+
+.method public abstract p(Ljava/lang/String;JLjava/lang/Long;ILjava/lang/String;Ljava/lang/Long;Ljava/lang/Long;Ljava/lang/String;Lcb/d;)Ljava/lang/Object;
+    .param p1    # Ljava/lang/String;
+        .annotation runtime Lxc/i;
+            value = "device-info"
+        .end annotation
+    .end param
+    .param p2    # J
+        .annotation runtime Lxc/c;
+            value = "country_id"
+        .end annotation
+    .end param
+    .param p4    # Ljava/lang/Long;
+        .annotation runtime Lxc/c;
+            value = "city_id"
+        .end annotation
+    .end param
+    .param p5    # I
+        .annotation runtime Lxc/c;
+            value = "cybersec"
+        .end annotation
+    .end param
+    .param p6    # Ljava/lang/String;
+        .annotation runtime Lxc/c;
+            value = "pre_session"
+        .end annotation
+    .end param
+    .param p7    # Ljava/lang/Long;
+        .annotation runtime Lxc/c;
+            value = "entry_country_id"
+        .end annotation
+    .end param
+    .param p8    # Ljava/lang/Long;
+        .annotation runtime Lxc/c;
+            value = "server_id"
+        .end annotation
+    .end param
+    .param p9    # Ljava/lang/String;
+        .annotation runtime Lxc/c;
+            value = "platform"
+        .end annotation
+    .end param
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "(",
+            "Ljava/lang/String;",
+            "J",
+            "Ljava/lang/Long;",
+            "I",
+            "Ljava/lang/String;",
+            "Ljava/lang/Long;",
+            "Ljava/lang/Long;",
+            "Ljava/lang/String;",
+            "Lcb/d<",
+            "-",
+            "Lcom/solarvpn/data/util/ResponseObject<",
+            "Lcom/solarvpn/data/model/ConnectionWgData;",
+            ">;>;)",
+            "Ljava/lang/Object;"
+        }
+    .end annotation
+
+    .annotation runtime Lxc/e;
+    .end annotation
+
+    .annotation runtime Lxc/k;
+        value = {
+            "using_author: true"
+        }
+    .end annotation
+
+    .annotation runtime Lxc/o;
+        value = "/app/module_server/v1/vpn/request-wg-cert"
+    .end annotation
+.end method
+
+.method public abstract q(Ljava/lang/String;JLjava/lang/Long;ILjava/lang/String;Ljava/lang/String;Ljava/lang/Long;Ljava/lang/Long;Ljava/lang/String;Lcb/d;)Ljava/lang/Object;
+    .param p1    # Ljava/lang/String;
+        .annotation runtime Lxc/i;
+            value = "device-info"
+        .end annotation
+    .end param
+    .param p2    # J
+        .annotation runtime Lxc/c;
+            value = "country_id"
+        .end annotation
+    .end param
+    .param p4    # Ljava/lang/Long;
+        .annotation runtime Lxc/c;
+            value = "city_id"
+        .end annotation
+    .end param
+    .param p5    # I
+        .annotation runtime Lxc/c;
+            value = "cybersec"
+        .end annotation
+    .end param
+    .param p6    # Ljava/lang/String;
+        .annotation runtime Lxc/c;
+            value = "pre_session"
+        .end annotation
+    .end param
+    .param p7    # Ljava/lang/String;
+        .annotation runtime Lxc/c;
+            value = "proto"
+        .end annotation
+    .end param
+    .param p8    # Ljava/lang/Long;
+        .annotation runtime Lxc/c;
+            value = "entry_country_id"
+        .end annotation
+    .end param
+    .param p9    # Ljava/lang/Long;
+        .annotation runtime Lxc/c;
+            value = "server_id"
+        .end annotation
+    .end param
+    .param p10    # Ljava/lang/String;
+        .annotation runtime Lxc/c;
+            value = "platform"
+        .end annotation
+    .end param
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "(",
+            "Ljava/lang/String;",
+            "J",
+            "Ljava/lang/Long;",
+            "I",
+            "Ljava/lang/String;",
+            "Ljava/lang/String;",
+            "Ljava/lang/Long;",
+            "Ljava/lang/Long;",
+            "Ljava/lang/String;",
+            "Lcb/d<",
+            "-",
+            "Lcom/solarvpn/data/util/ResponseObject<",
+            "Lcom/solarvpn/data/model/ConnectionOpenVPNData;",
+            ">;>;)",
+            "Ljava/lang/Object;"
+        }
+    .end annotation
+
+    .annotation runtime Lxc/e;
+    .end annotation
+
+    .annotation runtime Lxc/k;
+        value = {
+            "using_author: true"
+        }
+    .end annotation
+
+    .annotation runtime Lxc/o;
+        value = "/app/module_server/v1/vpn/request-openvpn-cert"
+    .end annotation
+.end method
+
+.method public abstract r(Ljava/lang/String;ILcb/d;)Ljava/lang/Object;
+    .param p1    # Ljava/lang/String;
+        .annotation runtime Lxc/t;
+            value = "language"
+        .end annotation
+    .end param
+    .param p2    # I
+        .annotation runtime Lxc/t;
+            value = "country_id"
+        .end annotation
+    .end param
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "(",
+            "Ljava/lang/String;",
+            "I",
+            "Lcb/d<",
+            "-",
+            "Lcom/solarvpn/data/util/ResponseObject<",
+            "Lcom/solarvpn/data/model/InfoServerData;",
+            ">;>;)",
+            "Ljava/lang/Object;"
+        }
+    .end annotation
+
+    .annotation runtime Lxc/f;
+        value = "/app/module_server/v1/servers/get-list"
+    .end annotation
+.end method
+
+.method public abstract s(Ljava/lang/String;Lcb/d;)Ljava/lang/Object;
+    .param p1    # Ljava/lang/String;
+        .annotation runtime Lxc/c;
+            value = "email"
+        .end annotation
+    .end param
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "(",
+            "Ljava/lang/String;",
+            "Lcb/d<",
+            "-",
+            "Lcom/solarvpn/data/util/ResponseObject<",
+            "Lcom/solarvpn/data/model/CheckEmailData;",
+            ">;>;)",
+            "Ljava/lang/Object;"
+        }
+    .end annotation
+
+    .annotation runtime Lxc/e;
+    .end annotation
+
+    .annotation runtime Lxc/o;
+        value = "/shared/module_auth/v1/auth/check-email-exists"
+    .end annotation
+.end method
+
+.method public abstract t(Lcb/d;)Ljava/lang/Object;
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "(",
+            "Lcb/d<",
+            "-",
+            "Lcom/solarvpn/data/util/ResponseObject<",
+            "Lcom/solarvpn/data/model/AuthenticationData;",
+            ">;>;)",
+            "Ljava/lang/Object;"
+        }
+    .end annotation
+
+    .annotation runtime Lxc/f;
+        value = "/shared/module_user/v1/user/get-info"
+    .end annotation
+
+    .annotation runtime Lxc/k;
+        value = {
+            "using_author: true"
+        }
+    .end annotation
+.end method
+
+.method public abstract u(Ljava/lang/String;Ljava/lang/String;Lcb/d;)Ljava/lang/Object;
+    .param p1    # Ljava/lang/String;
+        .annotation runtime Lxc/i;
+            value = "device-info"
+        .end annotation
+    .end param
+    .param p2    # Ljava/lang/String;
+        .annotation runtime Lxc/c;
+            value = "session_id"
+        .end annotation
+    .end param
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "(",
+            "Ljava/lang/String;",
+            "Ljava/lang/String;",
+            "Lcb/d<",
+            "-",
+            "Lcom/solarvpn/data/util/ResponseObject<",
+            "Ljava/lang/Object;",
+            ">;>;)",
+            "Ljava/lang/Object;"
+        }
+    .end annotation
+
+    .annotation runtime Lxc/e;
+    .end annotation
+
+    .annotation runtime Lxc/k;
+        value = {
+            "using_author: true"
+        }
+    .end annotation
+
+    .annotation runtime Lxc/p;
+        value = "/app/module_server/v1/vpn/disconnect"
+    .end annotation
+.end method
+
+### register / login caller bodies
+=================== smali/s9/a.smali
+.class public interface abstract Ls9/a;
+.super Ljava/lang/Object;
+.source "SourceFile"
+
+
+# virtual methods
+.method public abstract a(Lcb/d;)Ljava/lang/Object;
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "(",
+            "Lcb/d<",
+            "-",
+            "Lcom/solarvpn/data/util/ResponseObject<",
+            "Lcom/solarvpn/data/model/VerifyEmailToken;",
+            ">;>;)",
+            "Ljava/lang/Object;"
+        }
+    .end annotation
+
+    .annotation runtime Lxc/k;
+        value = {
+            "using_author: true"
+        }
+    .end annotation
+
+    .annotation runtime Lxc/o;
+        value = "/shared/module_user/v1/user/send-verification-email"
+    .end annotation
+.end method
+
+.method public abstract b(Ljava/lang/String;Ljava/lang/String;Lcb/d;)Ljava/lang/Object;
+    .param p1    # Ljava/lang/String;
+        .annotation runtime Lxc/c;
+            value = "email"
+        .end annotation
+    .end param
+    .param p2    # Ljava/lang/String;
+        .annotation runtime Lxc/c;
+            value = "password"
+        .end annotation
+    .end param
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "(",
+            "Ljava/lang/String;",
+            "Ljava/lang/String;",
+            "Lcb/d<",
+            "-",
+            "Lcom/solarvpn/data/util/ResponseObject<",
+            "Lcom/solarvpn/data/model/AuthenticationData;",
+            ">;>;)",
+            "Ljava/lang/Object;"
+        }
+    .end annotation
+
+    .annotation runtime Lxc/e;
+    .end annotation
+
+    .annotation runtime Lxc/o;
+        value = "/shared/module_auth/v1/auth/register"
+    .end annotation
+.end method
+
+.method public abstract c(Ljava/lang/String;JLjava/lang/Long;ILjava/lang/String;Ljava/lang/String;Ljava/lang/Long;Ljava/lang/Long;Ljava/lang/String;Lcb/d;)Ljava/lang/Object;
+    .param p1    # Ljava/lang/String;
+        .annotation runtime Lxc/i;
+            value = "device-info"
+        .end annotation
+    .end param
+    .param p2    # J
+        .annotation runtime Lxc/c;
+            value = "country_id"
+        .end annotation
+    .end param
+    .param p4    # Ljava/lang/Long;
+        .annotation runtime Lxc/c;
+            value = "city_id"
+        .end annotation
+    .end param
+    .param p5    # I
+        .annotation runtime Lxc/c;
+            value = "cybersec"
+        .end annotation
+    .end param
+    .param p6    # Ljava/lang/String;
+        .annotation runtime Lxc/c;
+            value = "pre_session"
+        .end annotation
+    .end param
+    .param p7    # Ljava/lang/String;
+        .annotation runtime Lxc/c;
+            value = "proto"
+        .end annotation
+    .end param
+    .param p8    # Ljava/lang/Long;
+        .annotation runtime Lxc/c;
+            value = "entry_country_id"
+        .end annotation
+    .end param
+    .param p9    # Ljava/lang/Long;
+        .annotation runtime Lxc/c;
+            value = "server_id"
+        .end annotation
+    .end param
+    .param p10    # Ljava/lang/String;
+        .annotation runtime Lxc/c;
+            value = "platform"
+        .end annotation
+    .end param
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "(",
+            "Ljava/lang/String;",
+            "J",
+            "Ljava/lang/Long;",
+            "I",
+            "Ljava/lang/String;",
+            "Ljava/lang/String;",
+            "Ljava/lang/Long;",
+            "Ljava/lang/Long;",
+            "Ljava/lang/String;",
+            "Lcb/d<",
+            "-",
+            "Lcom/solarvpn/data/util/ResponseObject<",
+            "Lcom/solarvpn/data/model/ConnectionOpenVPNData;",
+            ">;>;)",
+            "Ljava/lang/Object;"
+        }
+    .end annotation
+
+    .annotation runtime Lxc/e;
+    .end annotation
+
+    .annotation runtime Lxc/k;
+        value = {
+            "using_author: true"
+        }
+    .end annotation
+
+    .annotation runtime Lxc/o;
+        value = "/app/module_server/v1/vpn/request-solar-cert"
+    .end annotation
+.end method
+
+.method public abstract d(Lcb/d;)Ljava/lang/Object;
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "(",
+            "Lcb/d<",
+            "-",
+            "Lcom/solarvpn/data/util/ResponseObject<",
+            "Lcom/solarvpn/data/model/DeleteAccountResponse;",
+            ">;>;)",
+            "Ljava/lang/Object;"
+        }
+    .end annotation
+
+    .annotation runtime Lxc/b;
+        value = "/shared/module_user/v1/user/delete-account"
+    .end annotation
+
+    .annotation runtime Lxc/k;
+        value = {
+            "using_author: true"
+        }
+    .end annotation
+.end method
+
+.method public abstract e(Lcb/d;)Ljava/lang/Object;
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "(",
+            "Lcb/d<",
+            "-",
+            "Lcom/solarvpn/data/util/ResponseObject<",
+            "Lcom/solarvpn/data/model/IpInfoData;",
+            ">;>;)",
+            "Ljava/lang/Object;"
+        }
+    .end annotation
+
+    .annotation runtime Lxc/f;
+        value = "/shared/module_server/v1/ip/get-info"
+    .end annotation
+.end method
+
+.method public abstract f(Ljava/lang/String;Lcb/d;)Ljava/lang/Object;
+    .param p1    # Ljava/lang/String;
+        .annotation runtime Lxc/c;
+            value = "email"
+        .end annotation
+    .end param
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "(",
+            "Ljava/lang/String;",
+            "Lcb/d<",
+            "-",
+            "Lcom/solarvpn/data/util/ResponseObject<",
+            "Ljava/lang/Object;",
+            ">;>;)",
+            "Ljava/lang/Object;"
+        }
+    .end annotation
+
+    .annotation runtime Lxc/e;
+    .end annotation
+
+    .annotation runtime Lxc/o;
+        value = "/shared/module_auth/v1/auth/forgot-password"
+    .end annotation
+.end method
+
+.method public abstract g(Ljava/lang/String;Lcb/d;)Ljava/lang/Object;
+    .param p1    # Ljava/lang/String;
+        .annotation runtime Lxc/c;
+            value = "refresh_token"
+        .end annotation
+    .end param
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "(",
+            "Ljava/lang/String;",
+            "Lcb/d<",
+            "-",
+            "Lcom/solarvpn/data/util/ResponseObject<",
+            "Ljava/lang/Object;",
+            ">;>;)",
+            "Ljava/lang/Object;"
+        }
+    .end annotation
+
+    .annotation runtime Lxc/e;
+    .end annotation
+
+    .annotation runtime Lxc/o;
+        value = "/shared/module_auth/v1/auth/logout"
+    .end annotation
+.end method
+
+.method public abstract h(Ljava/lang/String;ILjava/lang/String;Lcb/d;)Ljava/lang/Object;
+    .param p1    # Ljava/lang/String;
+        .annotation runtime Lxc/t;
+            value = "language"
+        .end annotation
+    .end param
+    .param p2    # I
+        .annotation runtime Lxc/t;
+            value = "version_code"
+        .end annotation
+    .end param
+    .param p3    # Ljava/lang/String;
+        .annotation runtime Lxc/t;
+            value = "platform"
+        .end annotation
+    .end param
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "(",
+            "Ljava/lang/String;",
+            "I",
+            "Ljava/lang/String;",
+            "Lcb/d<",
+            "-",
+            "Lcom/solarvpn/data/util/ResponseObject<",
+            "Lcom/solarvpn/data/model/AppSettingData;",
+            ">;>;)",
+            "Ljava/lang/Object;"
+        }
+    .end annotation
+
+    .annotation runtime Lxc/f;
+        value = "/app/module_server/v1/settings/get-settings"
+    .end annotation
+.end method
+
+.method public abstract i(Ljava/lang/String;Ljava/lang/String;Lcb/d;)Ljava/lang/Object;
+    .param p1    # Ljava/lang/String;
+        .annotation runtime Lxc/c;
+            value = "old_password"
+        .end annotation
+    .end param
+    .param p2    # Ljava/lang/String;
+        .annotation runtime Lxc/c;
+            value = "new_password"
+        .end annotation
+    .end param
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "(",
+            "Ljava/lang/String;",
+            "Ljava/lang/String;",
+            "Lcb/d<",
+            "-",
+            "Lcom/solarvpn/data/util/ResponseObject<",
+            "Lcom/solarvpn/data/model/ChangePasswordData;",
+            ">;>;)",
+            "Ljava/lang/Object;"
+        }
+    .end annotation
+
+    .annotation runtime Lxc/e;
+    .end annotation
+
+    .annotation runtime Lxc/k;
+        value = {
+            "using_author: true"
+        }
+    .end annotation
+
+    .annotation runtime Lxc/p;
+        value = "/shared/module_user/v1/user/change-password"
+    .end annotation
+.end method
+
+.method public abstract j(Ljava/lang/String;Ljava/lang/String;Lcb/d;)Ljava/lang/Object;
+    .param p1    # Ljava/lang/String;
+        .annotation runtime Lxc/c;
+            value = "email"
+        .end annotation
+    .end param
+    .param p2    # Ljava/lang/String;
+        .annotation runtime Lxc/c;
+            value = "password"
+        .end annotation
+    .end param
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "(",
+            "Ljava/lang/String;",
+            "Ljava/lang/String;",
+            "Lcb/d<",
+            "-",
+            "Lcom/solarvpn/data/util/ResponseObject<",
+            "Lcom/solarvpn/data/model/AuthenticationData;",
+            ">;>;)",
+            "Ljava/lang/Object;"
+        }
+    .end annotation
+
+    .annotation runtime Lxc/e;
+    .end annotation
+
+    .annotation runtime Lxc/o;
+        value = "/shared/module_auth/v1/auth/login"
+    .end annotation
+.end method
+
+.method public abstract k(Lcb/d;)Ljava/lang/Object;
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "(",
+            "Lcb/d<",
+            "-",
+            "Lcom/solarvpn/data/model/IpInfoIOData;",
+            ">;)",
+            "Ljava/lang/Object;"
+        }
+    .end annotation
+
+    .annotation runtime Lxc/f;
+        value = "https://ipinfo.io/json"
+    .end annotation
+.end method
+
+.method public abstract l(Ljava/lang/String;Ljava/lang/String;Lcb/d;)Ljava/lang/Object;
+    .param p1    # Ljava/lang/String;
+        .annotation runtime Lxc/c;
+            value = "provider"
+        .end annotation
+    .end param
+    .param p2    # Ljava/lang/String;
+        .annotation runtime Lxc/c;
+            value = "token"
+        .end annotation
+    .end param
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "(",
+            "Ljava/lang/String;",
+            "Ljava/lang/String;",
+            "Lcb/d<",
+            "-",
+            "Lcom/solarvpn/data/util/ResponseObject<",
+            "Lcom/solarvpn/data/model/AuthenticationData;",
+            ">;>;)",
+            "Ljava/lang/Object;"
+        }
+    .end annotation
+
+    .annotation runtime Lxc/e;
+    .end annotation
+
+    .annotation runtime Lxc/o;
+        value = "/shared/module_auth/v1/auth/login-social"
+    .end annotation
+.end method
+
+.method public abstract m(Ljava/lang/String;Ljava/lang/String;Lcb/d;)Ljava/lang/Object;
+    .param p1    # Ljava/lang/String;
+        .annotation runtime Lxc/i;
+            value = "device-info"
+        .end annotation
+    .end param
+    .param p2    # Ljava/lang/String;
+        .annotation runtime Lxc/c;
+            value = "platform"
+        .end annotation
+    .end param
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "(",
+            "Ljava/lang/String;",
+            "Ljava/lang/String;",
+            "Lcb/d<",
+            "-",
+            "Lcom/solarvpn/data/util/ResponseObject<",
+            "Ljava/lang/Object;",
+            ">;>;)",
+            "Ljava/lang/Object;"
+        }
+    .end annotation
+
+    .annotation runtime Lxc/e;
+    .end annotation
+
+    .annotation runtime Lxc/o;
+        value = "/app/module_device/v1/devices/sync-device"
+    .end annotation
+.end method
+
+.method public abstract n(Ljava/lang/String;Ljava/lang/String;Lcb/d;)Ljava/lang/Object;
+    .param p1    # Ljava/lang/String;
+        .annotation runtime Lxc/t;
+            value = "language"
+        .end annotation
+    .end param
+    .param p2    # Ljava/lang/String;
+        .annotation runtime Lxc/t;
+            value = "platform"
+        .end annotation
+    .end param
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "(",
+            "Ljava/lang/String;",
+            "Ljava/lang/String;",
+            "Lcb/d<",
+            "-",
+            "Lcom/solarvpn/data/util/ResponseObject<",
+            "Lcom/solarvpn/data/model/LatestVersionData;",
+            ">;>;)",
+            "Ljava/lang/Object;"
+        }
+    .end annotation
+
+    .annotation runtime Lxc/f;
+        value = "/app/module_version/v1/versions/get-latest"
+    .end annotation
+.end method
+
+.method public abstract o(Ljava/lang/String;Lcb/d;)Ljava/lang/Object;
+    .param p1    # Ljava/lang/String;
+        .annotation runtime Lxc/t;
+            value = "country_code"
+        .end annotation
+    .end param
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "(",
+            "Ljava/lang/String;",
+            "Lcb/d<",
+            "-",
+            "Lcom/solarvpn/data/util/ResponseObject<",
+            "Lcom/solarvpn/data/model/CountriesData;",
+            ">;>;)",
+            "Ljava/lang/Object;"
+        }
+    .end annotation
+
+    .annotation runtime Lxc/f;
+        value = "/app/module_server/v1/country/get-list"
+    .end annotation
+.end method
+
+.method public abstract p(Ljava/lang/String;JLjava/lang/Long;ILjava/lang/String;Ljava/lang/Long;Ljava/lang/Long;Ljava/lang/String;Lcb/d;)Ljava/lang/Object;
+    .param p1    # Ljava/lang/String;
+        .annotation runtime Lxc/i;
+            value = "device-info"
+        .end annotation
+    .end param
+    .param p2    # J
+        .annotation runtime Lxc/c;
+            value = "country_id"
+        .end annotation
+    .end param
+    .param p4    # Ljava/lang/Long;
+        .annotation runtime Lxc/c;
+            value = "city_id"
+        .end annotation
+    .end param
+    .param p5    # I
+        .annotation runtime Lxc/c;
+            value = "cybersec"
+        .end annotation
+    .end param
+    .param p6    # Ljava/lang/String;
+        .annotation runtime Lxc/c;
+            value = "pre_session"
+        .end annotation
+    .end param
+    .param p7    # Ljava/lang/Long;
+        .annotation runtime Lxc/c;
+            value = "entry_country_id"
+        .end annotation
+    .end param
+    .param p8    # Ljava/lang/Long;
+        .annotation runtime Lxc/c;
+            value = "server_id"
+        .end annotation
+    .end param
+    .param p9    # Ljava/lang/String;
+        .annotation runtime Lxc/c;
+            value = "platform"
+        .end annotation
+    .end param
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "(",
+            "Ljava/lang/String;",
+            "J",
+            "Ljava/lang/Long;",
+            "I",
+            "Ljava/lang/String;",
+            "Ljava/lang/Long;",
+            "Ljava/lang/Long;",
+            "Ljava/lang/String;",
+            "Lcb/d<",
+            "-",
+            "Lcom/solarvpn/data/util/ResponseObject<",
+            "Lcom/solarvpn/data/model/ConnectionWgData;",
+            ">;>;)",
+            "Ljava/lang/Object;"
+        }
+    .end annotation
+
+    .annotation runtime Lxc/e;
+    .end annotation
+
+    .annotation runtime Lxc/k;
+        value = {
+            "using_author: true"
+        }
+    .end annotation
+
+    .annotation runtime Lxc/o;
+        value = "/app/module_server/v1/vpn/request-wg-cert"
+    .end annotation
+.end method
+
+.method public abstract q(Ljava/lang/String;JLjava/lang/Long;ILjava/lang/String;Ljava/lang/String;Ljava/lang/Long;Ljava/lang/Long;Ljava/lang/String;Lcb/d;)Ljava/lang/Object;
+    .param p1    # Ljava/lang/String;
+        .annotation runtime Lxc/i;
+            value = "device-info"
+        .end annotation
+    .end param
+    .param p2    # J
+        .annotation runtime Lxc/c;
+            value = "country_id"
+        .end annotation
+    .end param
+    .param p4    # Ljava/lang/Long;
+        .annotation runtime Lxc/c;
+            value = "city_id"
+        .end annotation
+    .end param
+    .param p5    # I
+        .annotation runtime Lxc/c;
+            value = "cybersec"
+        .end annotation
+    .end param
+    .param p6    # Ljava/lang/String;
+        .annotation runtime Lxc/c;
+            value = "pre_session"
+        .end annotation
+    .end param
+    .param p7    # Ljava/lang/String;
+        .annotation runtime Lxc/c;
+            value = "proto"
+        .end annotation
+    .end param
+    .param p8    # Ljava/lang/Long;
+        .annotation runtime Lxc/c;
+            value = "entry_country_id"
+        .end annotation
+    .end param
+    .param p9    # Ljava/lang/Long;
+        .annotation runtime Lxc/c;
+            value = "server_id"
+        .end annotation
+    .end param
+    .param p10    # Ljava/lang/String;
+        .annotation runtime Lxc/c;
+            value = "platform"
+        .end annotation
+    .end param
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "(",
+            "Ljava/lang/String;",
+            "J",
+            "Ljava/lang/Long;",
+            "I",
+            "Ljava/lang/String;",
+            "Ljava/lang/String;",
+            "Ljava/lang/Long;",
+            "Ljava/lang/Long;",
+            "Ljava/lang/String;",
+            "Lcb/d<",
+            "-",
+            "Lcom/solarvpn/data/util/ResponseObject<",
+            "Lcom/solarvpn/data/model/ConnectionOpenVPNData;",
+            ">;>;)",
+            "Ljava/lang/Object;"
+        }
+    .end annotation
+
+    .annotation runtime Lxc/e;
+    .end annotation
+
+    .annotation runtime Lxc/k;
+        value = {
+            "using_author: true"
+        }
+    .end annotation
+
+    .annotation runtime Lxc/o;
+        value = "/app/module_server/v1/vpn/request-openvpn-cert"
+    .end annotation
+.end method
+
+.method public abstract r(Ljava/lang/String;ILcb/d;)Ljava/lang/Object;
+    .param p1    # Ljava/lang/String;
+        .annotation runtime Lxc/t;
+            value = "language"
+        .end annotation
+    .end param
+    .param p2    # I
+        .annotation runtime Lxc/t;
+            value = "country_id"
+        .end annotation
+    .end param
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "(",
+            "Ljava/lang/String;",
+            "I",
+            "Lcb/d<",
+            "-",
+            "Lcom/solarvpn/data/util/ResponseObject<",
+            "Lcom/solarvpn/data/model/InfoServerData;",
+            ">;>;)",
+            "Ljava/lang/Object;"
+        }
+    .end annotation
+
+    .annotation runtime Lxc/f;
+        value = "/app/module_server/v1/servers/get-list"
+    .end annotation
+.end method
+
+.method public abstract s(Ljava/lang/String;Lcb/d;)Ljava/lang/Object;
+    .param p1    # Ljava/lang/String;
+        .annotation runtime Lxc/c;
+            value = "email"
+        .end annotation
+    .end param
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "(",
+            "Ljava/lang/String;",
+            "Lcb/d<",
+            "-",
+            "Lcom/solarvpn/data/util/ResponseObject<",
+            "Lcom/solarvpn/data/model/CheckEmailData;",
+            ">;>;)",
+            "Ljava/lang/Object;"
+        }
+    .end annotation
+
+    .annotation runtime Lxc/e;
+    .end annotation
+
+    .annotation runtime Lxc/o;
+        value = "/shared/module_auth/v1/auth/check-email-exists"
+    .end annotation
+.end method
+
+.method public abstract t(Lcb/d;)Ljava/lang/Object;
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "(",
+            "Lcb/d<",
+            "-",
+            "Lcom/solarvpn/data/util/ResponseObject<",
+            "Lcom/solarvpn/data/model/AuthenticationData;",
+            ">;>;)",
+            "Ljava/lang/Object;"
+        }
+    .end annotation
+
+    .annotation runtime Lxc/f;
+        value = "/shared/module_user/v1/user/get-info"
+    .end annotation
+
+    .annotation runtime Lxc/k;
+        value = {
+            "using_author: true"
+        }
+    .end annotation
+.end method
+
+.method public abstract u(Ljava/lang/String;Ljava/lang/String;Lcb/d;)Ljava/lang/Object;
+    .param p1    # Ljava/lang/String;
+        .annotation runtime Lxc/i;
+            value = "device-info"
+        .end annotation
+    .end param
+    .param p2    # Ljava/lang/String;
+        .annotation runtime Lxc/c;
+            value = "session_id"
+        .end annotation
+    .end param
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "(",
+            "Ljava/lang/String;",
+            "Ljava/lang/String;",
+            "Lcb/d<",
+            "-",
+            "Lcom/solarvpn/data/util/ResponseObject<",
+            "Ljava/lang/Object;",
+            ">;>;)",
+            "Ljava/lang/Object;"
+        }
+    .end annotation
+
+    .annotation runtime Lxc/e;
+    .end annotation
+
+    .annotation runtime Lxc/k;
+        value = {
+            "using_author: true"
+        }
+    .end annotation
+
+    .annotation runtime Lxc/p;
+        value = "/app/module_server/v1/vpn/disconnect"
+    .end annotation
+.end method

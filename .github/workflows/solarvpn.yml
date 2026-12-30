@@ -1,0 +1,394 @@
+name: Solar VPN - WireGuard hunt
+
+# com.solarvpn.client.android. Goal: extract the server list (WireGuard first)
+# into importable wireguard:// URIs + a JSON deliverable, and actually test the
+# connection from the runner. The APK arrives via filebin, so the download runs
+# here.
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - ".github/workflows/solarvpn.yml"
+      - "tools/solarvpn_hunt.py"
+      - "tools/solarvpn_*.py"
+      - "tools/utlsflow/**"
+
+permissions:
+  contents: write
+
+jobs:
+  hunt:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Toolchain
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq unzip curl binutils file python3 default-jre-headless
+
+      - name: Download the Solar VPN XAPK (APKPure, with filebin fallback)
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/sv && cd /tmp/sv
+          UA="Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/124 Safari/537.36"
+          URL="https://d.apkpure.net/b/XAPK/com.solarvpn.client.android?versionCode=20&nc=arm64-v8a&sv=23"
+          echo "Primary source: APKPure arm64 XAPK"
+          curl -fSL --retry 3 --retry-all-errors --connect-timeout 20 --max-time 300 \
+            -A "$UA" -o pack.zip "$URL" || true
+          if ! unzip -tq pack.zip >/dev/null 2>&1; then
+            echo "APKPure transfer incomplete; trying the supplied Filebin source"
+            URL="https://filebin.net/lya7b5w7jtu0r8oo/com.solarvpn.client.android.zip"
+            : > jar
+            for i in $(seq 1 10); do
+              curl -fsSL --retry 2 --retry-all-errors --connect-timeout 20 --max-time 300 \
+                -c jar -b jar -A "$UA" -e "https://filebin.net/" -o pack.zip "$URL" || true
+              if unzip -tq pack.zip >/dev/null 2>&1; then break; fi
+              echo "filebin attempt $i failed ($(stat -c%s pack.zip 2>/dev/null || echo 0) bytes)"
+              sleep 5
+            done
+          fi
+          unzip -tq pack.zip
+          rm -rf x && unzip -oq pack.zip -d x
+          file pack.zip; ls -lh pack.zip
+          unzip -o -q pack.zip -d x || true
+          find x -type f -printf '%10s  %p\n' | sort -rn > pack-list.txt
+          head -30 pack-list.txt
+          find x -name "*.apk" > apks.txt
+          wc -l apks.txt
+          # pick the APK that actually has code: the one carrying classes.dex
+          APK=""
+          for f in $(cat apks.txt); do
+            if unzip -l "$f" 2>/dev/null | grep -q "classes.dex"; then APK="$f"; break; fi
+          done
+          if [ -z "$APK" ]; then APK=$(cat apks.txt | head -1); fi
+          echo "$APK" > apk-choice.txt
+          echo "chosen APK: $APK"
+
+      - name: Decode the APK
+        run: |
+          set +e
+          cd /tmp/sv
+          APK=$(cat apk-choice.txt)
+          echo "APK=$APK"
+          unzip -l "$APK" | head -30
+          sudo apt-get install -y -qq apktool > /dev/null 2>&1
+          mkdir -p /tmp/svx
+          apktool d -f -o /tmp/svx/src "$APK" > apktool.log 2>&1 || true
+          tail -5 apktool.log
+          find /tmp/svx/src -maxdepth 2 | head -30
+          unzip -l "$APK" > apk-entries.txt 2>&1
+          wc -l apk-entries.txt
+          head -40 apk-entries.txt
+
+      - name: "Structure: manifest, assets, native libs"
+        run: |
+          set +e
+          cd /tmp/sv
+          R="$GITHUB_WORKSPACE/analysis-solarvpn/report"
+          mkdir -p "$R"
+          {
+            echo "### badging"
+            unzip -p "$(cat apk-choice.txt)" AndroidManifest.xml > /tmp/sv/manifest.bin 2>/dev/null
+            file /tmp/sv/manifest.bin
+            echo
+            echo "### manifest (decoded)"
+            head -120 /tmp/svx/src/AndroidManifest.xml 2>/dev/null
+            echo
+            echo "### top-level tree of the decode"
+            find /tmp/svx/src -maxdepth 3 -type d | head -60
+            echo
+            echo "### assets"
+            ls -l /tmp/svx/src/assets 2>/dev/null | head -40
+            echo
+            echo "### native libs"
+            unzip -l "$(cat apk-choice.txt)" | grep "\.so" | head -20
+            echo
+            echo "### biggest files in the decode"
+            find /tmp/svx/src -type f -size +1M | head -20
+          } > "$R/structure.txt" 2>&1
+          wc -l "$R/structure.txt"
+          head -60 "$R/structure.txt"
+
+      - name: Hunt for WireGuard material
+        run: |
+          set +e
+          cd /tmp/sv
+          R="$GITHUB_WORKSPACE/analysis-solarvpn/report"
+          python3 "$GITHUB_WORKSPACE/tools/solarvpn_hunt.py" /tmp/svx/src \
+            --out solarvpn-hunt.json --uris solarvpn-uris.txt --summary "$R/hunt-summary.txt"
+          wc -l "$R/hunt-summary.txt"
+          head -80 "$R/hunt-summary.txt"
+          cp solarvpn-hunt.json "$R/solarvpn-hunt.json" 2>/dev/null
+
+      - name: API surface and WireGuard config model
+        run: |
+          set +e
+          cd /tmp/svx/src
+          R="$GITHUB_WORKSPACE/analysis-solarvpn/report"
+          {
+            echo "### API base and its neighbours (smali/s6)"
+            ls smali/s6 2>/dev/null
+            echo
+            for f in smali/s6/r.smali smali/s6/m.smali; do
+              echo "=================== $f"
+              cat "$f" 2>/dev/null
+              echo
+            done
+            echo "### wireguard config model (smali/ba)"
+            ls smali/ba 2>/dev/null
+            for f in smali/ba/o.smali smali/ba/p.smali smali/ba/i.smali smali/ba/e.smali; do
+              echo "=================== $f"
+              cat "$f" 2>/dev/null
+              echo
+            done
+            echo "### protocol enum (smali/fa)"
+            cat smali/fa/c.smali 2>/dev/null
+            echo
+            echo "### every const-string that looks like an API path or a config key"
+            grep -rh 'const-string' smali | sed 's/.*const-string[^"]*"\([^"]*\)".*/\1/' | \
+              grep -iE "^(api|v[0-9]|/)|server|config|tunnel|wireguard|dns|key|token|login|user|pass|endpoint|address|mtu|listen|port|host|payload" | \
+              sort | uniq -c | sort -rn | head -120
+            echo
+            echo "### XAPK manifest"
+            cat /tmp/sv/x/manifest.json 2>/dev/null
+          } > "$R/api-surface.txt" 2>&1
+          wc -l "$R/api-surface.txt"
+          head -100 "$R/api-surface.txt"
+
+      - name: Mine the API interface and models
+        run: |
+          set +e
+          cd /tmp/svx/src
+          R="$GITHUB_WORKSPACE/analysis-solarvpn/report"
+          {
+            echo "### the com.solarvpn tree"
+            find smali/com/solarvpn -type f | sort
+          } > "$R/solar-tree.txt" 2>&1
+          {
+            echo "### retrofit annotation values = request paths"
+            grep -rh -B1 'value = ' smali --include="*.smali" | \
+              grep -A1 '\.annotation runtime' | grep 'value = ' | \
+              sed 's/.*value = "\([^"]*\)".*/\1/' | sort | uniq -c | sort -rn | head -60
+            echo
+            echo "### every const-string in com/solarvpn (names are unobfuscated)"
+            grep -rh 'const-string' smali/com/solarvpn --include="*.smali" | \
+              sed 's/.*const-string[^"]*"\([^"]*\)".*/\1/' | sort | uniq -c | sort -rn | head -150
+            echo
+            echo "### header-ish strings anywhere"
+            grep -rhoiE '"(x-[a-z0-9-]+|authorization|accept(-[a-z]+)?|content-type|user-agent|api[-_]?key|device[-_]?id|session[-_]?id|recaptcha[a-z-]*)"' \
+              smali --include="*.smali" | sort | uniq -c | sort -rn | head -40
+          } > "$R/api-paths.txt" 2>&1
+          wc -l "$R/solar-tree.txt" "$R/api-paths.txt"
+          head -120 "$R/api-paths.txt"
+
+      - name: Probe the panel API
+        run: |
+          set +e
+          R="$GITHUB_WORKSPACE/analysis-solarvpn/report"
+          UA="Mozilla/5.0 (Linux; Android 13; Pixel 7) AppleWebKit/537.36 Chrome/124 Mobile Safari/537.36"
+          {
+            for path in "" "api" "v1" "api/v1" "api/v1/servers" "servers" "api/servers" \
+                        "v1/servers" "api/v1/configs" "configs" "api/v1/user" "user"; do
+              url="https://web-api.solarvpn.com/$path"
+              echo "== $url"
+              curl -sS -m 15 -A "$UA" -o body.txt -w "http=%{http_code} type=%{content_type} size=%{size_download}\n" "$url" 2>&1
+              head -c 500 body.txt | tr '\n' ' '; echo; echo
+            done
+            echo "== DNS"
+            for h in web-api.solarvpn.com solarvpn.com solarvpn-7d681.appspot.com; do
+              echo "$h -> $(getent hosts $h | awk '{print $1}' | head -1)"
+            done
+          } > "$R/api-probe.txt" 2>&1
+          cat "$R/api-probe.txt"
+
+      - name: JSON wire format and API internals
+        run: |
+          set +e
+          cd /tmp/svx/src
+          R="$GITHUB_WORKSPACE/analysis-solarvpn/report"
+          {
+            echo "### moshi wire names in the WG models"
+            for f in WgConfigData WgInterfaceDto WgPeerDto ConnectionWgData ServerRemote \
+                     InfoServerData AuthenticationData Token TokenData TokensData UserData \
+                     ConnectInfoData ResponseObject; do
+              echo "--- $f"
+              grep 'const-string' "smali/com/solarvpn/data/model/${f}JsonAdapter.smali" 2>/dev/null | \
+                sed 's/.*const-string[^"]*"\([^"]*\)".*/  \1/' | sort -u | head -30
+            done
+            echo
+            echo "### who sets apiKey / sessionId / Authorization"
+            grep -rn -B2 -A6 '"apiKey"\|"sessionId"' smali --include="*.smali" | head -120
+            echo
+            echo "### the request-wg-cert caller"
+            for f in $(grep -rln "request-wg-cert" smali --include="*.smali"); do
+              echo "=================== $f"
+              cat "$f"
+            done
+            echo
+            echo "### register / login caller bodies"
+            for f in $(grep -rln "module_auth/v1/auth/register\|module_auth/v1/auth/login\"" smali --include="*.smali"); do
+              echo "=================== $f"
+              cat "$f"
+            done
+          } > "$R/api-internals.txt" 2>&1
+          wc -l "$R/api-internals.txt"
+          head -120 "$R/api-internals.txt"
+
+      - name: Live API - register and request WireGuard configs
+        run: |
+          set +e
+          R="$GITHUB_WORKSPACE/analysis-solarvpn/report"
+          python3 "$GITHUB_WORKSPACE/tools/solarvpn_api.py" --out "$R/api-calls.log" 2>&1 | tail -30
+          echo "== retry with probe matrix saved =="
+          python3 "$GITHUB_WORKSPACE/tools/solarvpn_api.py" --out "$R/api-probe2.log" --probe-only 2>&1 | tail -20
+          EMAIL="solar.test.$RANDOM$RANDOM@gmail.com"
+          python3 "$GITHUB_WORKSPACE/tools/solarvpn_api.py" --out "$R/api-register.log" \
+            --register "$EMAIL:SolarTest2026!" 2>&1 | tail -30
+
+      - name: Hunt the apiKey value
+        run: |
+          set +e
+          cd /tmp/svx/src
+          R="$GITHUB_WORKSPACE/analysis-solarvpn/report"
+          {
+            echo "=================== smali/u6/l.smali"
+            cat smali/u6/l.smali 2>/dev/null
+            echo
+            echo "### who constructs u6/l and with what string"
+            for f in $(grep -rl "Lu6/l;-><init>" smali --include="*.smali"); do
+              echo "=================== $f"
+              grep -n -B 25 "Lu6/l;-><init>" "$f" | head -60
+            done
+            echo
+            echo "### BuildConfig"
+            find smali -name "BuildConfig.smali" | head -5
+            for f in $(find smali -name "BuildConfig.smali" | head -5); do
+              echo "=================== $f"
+              cat "$f"
+            done
+            echo
+            echo "### opaque values in strings.xml"
+            grep -E "string name" res/values/strings.xml | grep -vE "facebook|google|firebase|app_name|theme|tag|menu" | head -60
+          } > "$R/api-key-src.txt" 2>&1
+          # candidate values: 16+ char const-strings near the constructors + xml values
+          grep -oE 'const-string [^"]*"[A-Za-z0-9_+/.=-]{16,80}"' "$R/api-key-src.txt" \
+            | sed 's/.*"\(.*\)"/\1/' | sort -u > "$R/api-key-candidates.txt"
+          grep -oE '>[A-Za-z0-9_+/.=-]{16,80}<' res/values/strings.xml \
+            | sed 's/[><]//g' | sort -u >> "$R/api-key-candidates.txt"
+          sort -u "$R/api-key-candidates.txt" -o "$R/api-key-candidates.txt"
+          wc -l "$R/api-key-candidates.txt"
+          head -30 "$R/api-key-candidates.txt"
+
+      - name: Exact request shape of the app
+        run: |
+          set +e
+          cd /tmp/svx/src
+          R="$GITHUB_WORKSPACE/analysis-solarvpn/report"
+          {
+            echo "=================== smali/wc/a.smali (interceptor)"
+            cat smali/wc/a.smali 2>/dev/null
+            echo "=================== smali/ga/z.smali"
+            cat smali/ga/z.smali 2>/dev/null | head -150
+            echo
+            echo "### every User-Agent context"
+            grep -rn -B 8 -A 8 '"User-Agent"' smali --include="*.smali" | head -120
+            echo
+            echo "### okhttp version string"
+            grep -rn "okhttp/" smali --include="*.smali" | head -10
+            echo
+            echo "### Accept / Accept-Language / Accept-Encoding setters"
+            grep -rn -B 4 -A 4 '"Accept-Language"\|"Accept-Encoding"' smali/wc smali/ga smali/s6 --include="*.smali" 2>/dev/null | head -60
+          } > "$R/ua-shape.txt" 2>&1
+          wc -l "$R/ua-shape.txt"
+          head -100 "$R/ua-shape.txt"
+
+      - name: TLS impersonation (utls okhttp) and the full API flow
+        run: |
+          set +e
+          R="$GITHUB_WORKSPACE/analysis-solarvpn/report"
+          mkdir -p /tmp/utlsflow
+          cp "$GITHUB_WORKSPACE/tools/utlsflow/main.go" /tmp/utlsflow/
+          cd /tmp/utlsflow
+          go mod init utlsflow > /dev/null 2>&1
+          go mod tidy > go-tidy.log 2>&1
+          tail -5 go-tidy.log
+          go build -o utlsflow . > go-build.log 2>&1
+          tail -15 go-build.log
+          cp go-build.log "$R/go-build.log" 2>/dev/null
+          cp go-tidy.log "$R/go-tidy.log" 2>/dev/null
+          if [ -x ./utlsflow ]; then
+            # probe every apiKey candidate first (app-like profile only)
+            : > "$R/api-key-probe.txt"
+            if [ -s "$R/api-key-candidates.txt" ]; then
+              head -15 "$R/api-key-candidates.txt" | while read -r cand; do
+                for name in apiKey x-api-key X-Api-Key; do
+                  out=$(timeout 60 ./utlsflow --log /tmp/probe.jsonl --probe-only \
+                        --header "$name=$cand" 2>&1 | tail -1)
+                  echo "$name=$cand -> $out" >> "$R/api-key-probe.txt"
+                  echo "$name=$cand -> $out"
+                done
+              done
+            fi
+            timeout 240 ./utlsflow --log "$R/api-utls.log" 2>&1 | tail -40
+          else
+            echo "go build failed" > "$R/api-utls.log"
+          fi
+
+      - name: Extract wireguard URIs and connection-test
+        run: |
+          set +e
+          R="$GITHUB_WORKSPACE/analysis-solarvpn/report"
+          mkdir -p /tmp/svresp
+          cp "$R"/api-*.log /tmp/svresp/ 2>/dev/null
+          python3 "$GITHUB_WORKSPACE/tools/solarvpn_extract.py" /tmp/svresp \
+            --out "$R/solarvpn-uris.txt" --json "$R/solarvpn-servers.json" 2>&1 | tail -20
+          if grep -q "wireguard://" "$R/solarvpn-uris.txt" 2>/dev/null; then
+            sudo apt-get install -y -qq wireguard-tools > /dev/null 2>&1
+            python3 "$GITHUB_WORKSPACE/tools/solarvpn_wgtest.py" "$R/solarvpn-uris.txt" \
+              --wait 25 --out "$R/wgtest.txt" 2>&1 | tail -30
+          else
+            echo "no uri to test yet" > "$R/wgtest.txt"
+          fi
+
+      - name: Commit
+        if: always()
+        run: |
+          set +e
+          DEST="$GITHUB_WORKSPACE/analysis-solarvpn/report"
+          mkdir -p "$DEST"
+          cd /tmp/sv
+          cp solarvpn-hunt.json "$DEST/" 2>/dev/null
+          cp solarvpn-uris.txt "$DEST/" 2>/dev/null
+          cp apk-entries.txt "$DEST/" 2>/dev/null
+          cp pack-list.txt "$DEST/" 2>/dev/null
+          cp structure.txt "$DEST/" 2>/dev/null
+          cp api-surface.txt "$DEST/" 2>/dev/null
+          cp api-probe.txt "$DEST/" 2>/dev/null
+          cp api-paths.txt "$DEST/" 2>/dev/null
+          cp solar-tree.txt "$DEST/" 2>/dev/null
+          cp api-internals.txt "$DEST/" 2>/dev/null
+          cp api-utls.log "$DEST/" 2>/dev/null
+          cp go-build.log "$DEST/" 2>/dev/null
+          cp go-tidy.log "$DEST/" 2>/dev/null
+          cp api-key-src.txt "$DEST/" 2>/dev/null
+          cp api-key-candidates.txt "$DEST/" 2>/dev/null
+          cp api-key-probe.txt "$DEST/" 2>/dev/null
+          cp ua-shape.txt "$DEST/" 2>/dev/null
+          cp api-calls.log "$DEST/" 2>/dev/null
+          cp api-probe2.log "$DEST/" 2>/dev/null
+          cp api-register.log "$DEST/" 2>/dev/null
+          cp solarvpn-servers.json "$DEST/" 2>/dev/null
+          cp wgtest.txt "$DEST/" 2>/dev/null
+          cd "$GITHUB_WORKSPACE"
+          git config user.name "amtunnel-ci"
+          git config user.email "ci@users.noreply.github.com"
+          git add analysis-solarvpn
+          git diff --cached --quiet && echo "nothing to commit" && exit 0
+          git commit -m "solarvpn: apk structure and wireguard hunt [skip ci]"
+          git pull --rebase --autostash origin arena/0470648d-am-mst
+          git push origin HEAD
+
+# run also on manual dispatch from the Actions tab

@@ -1,0 +1,1772 @@
+{
+  "format": "residential-vpn-static-triage/1",
+  "source": "decoded Android APK",
+  "files_scanned": 1906,
+  "sensitive_values": "not emitted",
+  "candidate_findings": {
+    "urls": [
+      "http://ns.adobe.com/xap/1.0/",
+      "http://schemas.android.com/apk/res/android",
+      "http://www.apache.org/licenses/",
+      "http://www.unicode.org/copyright.html",
+      "http://www.w3.org/2000/svg",
+      "http://www.w3.org/2000/xmlns/",
+      "http://www.w3.org/XML/1998/namespace",
+      "https://android.googlesource.com/toolchain/llvm-project",
+      "https://api.flutter.dev/flutter/dart-ui/ChannelBuffers-class.html",
+      "https://api.flutter.dev/flutter/material/Scaffold/of.html",
+      "https://crbug.com/388824130",
+      "https://dartbug.com/52121",
+      "https://developer.android.com/guide/topics/permissions/overview",
+      "https://developer.android.com/reference/android/view/View",
+      "https://developer.android.com/training/articles/direct-boot",
+      "https://docs.flutter.dev/deployment/android",
+      "https://docs.flutter.dev/perf/impeller",
+      "https://docs.flutter.dev/release/breaking-changes/android-surface-plugins",
+      "https://docs.flutter.dev/release/breaking-changes/network-policy-ios-android",
+      "https://docs.rs/rustls/latest/rustls/manual/_03_howto/index.html",
+      "https://github.com/HatScripts/circle-flags",
+      "https://github.com/bluefireteam/audioplayers/blob/main/troubleshooting.md",
+      "https://github.com/dart-lang/sdk/blob/master/runtime/docs/compiler/aot/entry_point_pragma.md",
+      "https://github.com/flutter/flutter/issues",
+      "https://github.com/flutter/flutter/issues/165510",
+      "https://github.com/flutter/flutter/issues/new?[redacted]",
+      "https://github.com/vercel/geist-font",
+      "https://llvm.googlesource.com/a/llvm-project",
+      "https://openfontlicense.org",
+      "https://pub.dev/",
+      "https://residential-vpn.b-cdn.net/version.json",
+      "https://residentialvpn.io/privacy-policy",
+      "https://residentialvpn.io/sdk",
+      "https://residentialvpn.io/terms",
+      "https://www.w3.org/Style/CSS/Test/Fonts/Ahem/",
+      "https://youtrack.jetbrains.com/issue/KT-46465",
+      "https://youtrack.jetbrains.com/issue/KT-55980"
+    ],
+    "domains": [
+      "1000.xyz",
+      "1049.xyz",
+      "107.xyz",
+      "1139.xyz",
+      "1141.xyz",
+      "1142.xyz",
+      "1240.xyz",
+      "1357.xyz",
+      "1871.xyz",
+      "1873.xyz",
+      "1874.xyz",
+      "2435.xyz",
+      "2437.xyz",
+      "2438.xyz",
+      "2461.xyz",
+      "2462.xyz",
+      "2464.xyz",
+      "2467.xyz",
+      "318.xyz",
+      "333.xyz",
+      "3412.xyz",
+      "3413.xyz",
+      "539.xyz",
+      "657.xyz",
+      "80.xyz",
+      "83.xyz",
+      "932.xyz",
+      "a.xyz",
+      "android.googlesource.com",
+      "api.flutter.dev",
+      "b.xyz",
+      "c.xyz",
+      "color.xyz",
+      "crbug.com",
+      "d.xyz",
+      "dartbug.com",
+      "developer.android.com",
+      "docs.flutter.dev",
+      "e.xyz",
+      "f.xyz",
+      "github.com",
+      "info.color.xyz",
+      "io.residentialvpn.app",
+      "l.xyz",
+      "llvm.googlesource.com",
+      "ns.adobe.com",
+      "openfontlicense.org",
+      "openssl.org",
+      "plugins.flutter.io",
+      "pub.dev",
+      "residential-vpn.b-cdn.net",
+      "residentialvpn.io",
+      "s.xyz",
+      "shifter.io",
+      "thrum.residentialvpn.io",
+      "www.apache.org",
+      "www.unicode.org",
+      "www.w3.org",
+      "yaml.org",
+      "youtrack.jetbrains.com"
+    ],
+    "ip_ports": [],
+    "api_paths": [
+      "/V0",
+      "/V1",
+      "/V1b2",
+      "/connectM3{",
+      "/proxy.json",
+      "/v1/connM3",
+      "/v1/connect/v1/termsanswered",
+      "/v1/connectwss/v1/terms",
+      "/v1/terms",
+      "/v6"
+    ],
+    "protocol_markers": [
+      "PROXY",
+      "Proxy",
+      "RESIDENTIAL",
+      "Residential",
+      "SOCKS5",
+      "Socks",
+      "Socks5",
+      "proxy",
+      "residential",
+      "socks",
+      "socks5",
+      "tUIc",
+      "wireguard"
+    ]
+  },
+  "findings_by_file": {
+    "AndroidManifest.xml": {
+      "urls": [
+        "http://schemas.android.com/apk/res/android"
+      ],
+      "domains": [
+        "io.residentialvpn.app"
+      ]
+    },
+    "original/META-INF/AL2.0": {
+      "urls": [
+        "http://www.apache.org/licenses/"
+      ],
+      "domains": [
+        "www.apache.org"
+      ]
+    },
+    "original/META-INF/androidx/annotation/annotation/LICENSE.txt": {
+      "urls": [
+        "http://www.apache.org/licenses/"
+      ],
+      "domains": [
+        "www.apache.org"
+      ]
+    },
+    "original/META-INF/androidx/room/room-common/LICENSE.txt": {
+      "urls": [
+        "http://www.apache.org/licenses/"
+      ],
+      "domains": [
+        "www.apache.org"
+      ]
+    },
+    "lib/armeabi-v7a/libapp.so": {
+      "domains": [
+        "api.flutter.dev",
+        "docs.flutter.dev",
+        "io.residentialvpn.app",
+        "plugins.flutter.io",
+        "pub.dev",
+        "residential-vpn.b-cdn.net",
+        "residentialvpn.io",
+        "shifter.io",
+        "thrum.residentialvpn.io"
+      ],
+      "urls": [
+        "https://api.flutter.dev/flutter/dart-ui/ChannelBuffers-class.html",
+        "https://api.flutter.dev/flutter/material/Scaffold/of.html",
+        "https://docs.flutter.dev/release/breaking-changes/network-policy-ios-android",
+        "https://pub.dev/",
+        "https://residential-vpn.b-cdn.net/version.json",
+        "https://residentialvpn.io/privacy-policy",
+        "https://residentialvpn.io/sdk",
+        "https://residentialvpn.io/terms"
+      ],
+      "api_paths": [
+        "/proxy.json"
+      ]
+    },
+    "lib/armeabi-v7a/libflutter.so": {
+      "urls": [
+        "http://www.unicode.org/copyright.html",
+        "http://www.w3.org/2000/xmlns/",
+        "http://www.w3.org/XML/1998/namespace",
+        "https://android.googlesource.com/toolchain/llvm-project",
+        "https://dartbug.com/52121",
+        "https://docs.flutter.dev/perf/impeller",
+        "https://docs.flutter.dev/release/breaking-changes/android-surface-plugins",
+        "https://github.com/dart-lang/sdk/blob/master/runtime/docs/compiler/aot/entry_point_pragma.md",
+        "https://github.com/flutter/flutter/issues",
+        "https://github.com/flutter/flutter/issues/new?[redacted]",
+        "https://llvm.googlesource.com/a/llvm-project",
+        "https://www.w3.org/Style/CSS/Test/Fonts/Ahem/"
+      ],
+      "domains": [
+        "1000.xyz",
+        "1049.xyz",
+        "107.xyz",
+        "1139.xyz",
+        "1141.xyz",
+        "1142.xyz",
+        "1240.xyz",
+        "1357.xyz",
+        "1871.xyz",
+        "1873.xyz",
+        "1874.xyz",
+        "2435.xyz",
+        "2437.xyz",
+        "2438.xyz",
+        "2461.xyz",
+        "2462.xyz",
+        "2464.xyz",
+        "2467.xyz",
+        "318.xyz",
+        "333.xyz",
+        "3412.xyz",
+        "3413.xyz",
+        "539.xyz",
+        "657.xyz",
+        "80.xyz",
+        "83.xyz",
+        "932.xyz",
+        "a.xyz",
+        "android.googlesource.com",
+        "b.xyz",
+        "c.xyz",
+        "color.xyz",
+        "d.xyz",
+        "dartbug.com",
+        "docs.flutter.dev",
+        "e.xyz",
+        "f.xyz",
+        "github.com",
+        "info.color.xyz",
+        "l.xyz",
+        "llvm.googlesource.com",
+        "openssl.org",
+        "s.xyz",
+        "www.unicode.org",
+        "www.w3.org"
+      ],
+      "api_paths": [
+        "/V0",
+        "/V1",
+        "/V1b2",
+        "/v6"
+      ]
+    },
+    "lib/armeabi-v7a/libsdk_ffi.so": {
+      "api_paths": [
+        "/v1/connectwss/v1/terms",
+        "/v1/terms"
+      ],
+      "urls": [
+        "https://android.googlesource.com/toolchain/llvm-project",
+        "https://docs.rs/rustls/latest/rustls/manual/_03_howto/index.html"
+      ],
+      "domains": [
+        "android.googlesource.com",
+        "openssl.org"
+      ]
+    },
+    "lib/armeabi-v7a/libhev-socks5-tunnel.so": {
+      "domains": [
+        "android.googlesource.com",
+        "yaml.org"
+      ],
+      "urls": [
+        "https://android.googlesource.com/toolchain/llvm-project"
+      ]
+    },
+    "lib/armeabi-v7a/libdartjni.so": {
+      "urls": [
+        "https://android.googlesource.com/toolchain/llvm-project"
+      ],
+      "domains": [
+        "android.googlesource.com"
+      ]
+    },
+    "lib/arm64-v8a/libapp.so": {
+      "domains": [
+        "api.flutter.dev",
+        "docs.flutter.dev",
+        "io.residentialvpn.app",
+        "plugins.flutter.io",
+        "pub.dev",
+        "residential-vpn.b-cdn.net",
+        "residentialvpn.io",
+        "shifter.io",
+        "thrum.residentialvpn.io"
+      ],
+      "urls": [
+        "https://api.flutter.dev/flutter/dart-ui/ChannelBuffers-class.html",
+        "https://api.flutter.dev/flutter/material/Scaffold/of.html",
+        "https://docs.flutter.dev/release/breaking-changes/network-policy-ios-android",
+        "https://pub.dev/",
+        "https://residential-vpn.b-cdn.net/version.json",
+        "https://residentialvpn.io/privacy-policy",
+        "https://residentialvpn.io/sdk",
+        "https://residentialvpn.io/terms"
+      ],
+      "api_paths": [
+        "/proxy.json"
+      ]
+    },
+    "lib/arm64-v8a/libflutter.so": {
+      "urls": [
+        "http://www.unicode.org/copyright.html",
+        "http://www.w3.org/2000/xmlns/",
+        "http://www.w3.org/XML/1998/namespace",
+        "https://android.googlesource.com/toolchain/llvm-project",
+        "https://dartbug.com/52121",
+        "https://docs.flutter.dev/perf/impeller",
+        "https://docs.flutter.dev/release/breaking-changes/android-surface-plugins",
+        "https://github.com/dart-lang/sdk/blob/master/runtime/docs/compiler/aot/entry_point_pragma.md",
+        "https://github.com/flutter/flutter/issues",
+        "https://github.com/flutter/flutter/issues/new?[redacted]",
+        "https://llvm.googlesource.com/a/llvm-project",
+        "https://www.w3.org/Style/CSS/Test/Fonts/Ahem/"
+      ],
+      "domains": [
+        "1000.xyz",
+        "1049.xyz",
+        "107.xyz",
+        "1139.xyz",
+        "1141.xyz",
+        "1142.xyz",
+        "1240.xyz",
+        "1357.xyz",
+        "1871.xyz",
+        "1873.xyz",
+        "1874.xyz",
+        "2435.xyz",
+        "2437.xyz",
+        "2438.xyz",
+        "2461.xyz",
+        "2462.xyz",
+        "2464.xyz",
+        "2467.xyz",
+        "318.xyz",
+        "333.xyz",
+        "3412.xyz",
+        "3413.xyz",
+        "539.xyz",
+        "657.xyz",
+        "80.xyz",
+        "83.xyz",
+        "932.xyz",
+        "a.xyz",
+        "android.googlesource.com",
+        "b.xyz",
+        "c.xyz",
+        "color.xyz",
+        "d.xyz",
+        "dartbug.com",
+        "docs.flutter.dev",
+        "e.xyz",
+        "f.xyz",
+        "github.com",
+        "info.color.xyz",
+        "l.xyz",
+        "llvm.googlesource.com",
+        "openssl.org",
+        "s.xyz",
+        "www.unicode.org",
+        "www.w3.org"
+      ],
+      "api_paths": [
+        "/V0",
+        "/V1",
+        "/V1b2",
+        "/v6"
+      ]
+    },
+    "lib/arm64-v8a/libsdk_ffi.so": {
+      "api_paths": [
+        "/v1/connect/v1/termsanswered",
+        "/v1/terms"
+      ],
+      "urls": [
+        "https://android.googlesource.com/toolchain/llvm-project",
+        "https://docs.rs/rustls/latest/rustls/manual/_03_howto/index.html"
+      ],
+      "domains": [
+        "android.googlesource.com",
+        "openssl.org"
+      ]
+    },
+    "lib/arm64-v8a/libhev-socks5-tunnel.so": {
+      "domains": [
+        "android.googlesource.com",
+        "yaml.org"
+      ],
+      "urls": [
+        "https://android.googlesource.com/toolchain/llvm-project"
+      ]
+    },
+    "lib/arm64-v8a/libdartjni.so": {
+      "urls": [
+        "https://android.googlesource.com/toolchain/llvm-project"
+      ],
+      "domains": [
+        "android.googlesource.com"
+      ]
+    },
+    "lib/x86_64/libapp.so": {
+      "domains": [
+        "api.flutter.dev",
+        "docs.flutter.dev",
+        "io.residentialvpn.app",
+        "plugins.flutter.io",
+        "pub.dev",
+        "residential-vpn.b-cdn.net",
+        "residentialvpn.io",
+        "shifter.io",
+        "thrum.residentialvpn.io"
+      ],
+      "urls": [
+        "https://api.flutter.dev/flutter/dart-ui/ChannelBuffers-class.html",
+        "https://api.flutter.dev/flutter/material/Scaffold/of.html",
+        "https://docs.flutter.dev/release/breaking-changes/network-policy-ios-android",
+        "https://pub.dev/",
+        "https://residential-vpn.b-cdn.net/version.json",
+        "https://residentialvpn.io/privacy-policy",
+        "https://residentialvpn.io/sdk",
+        "https://residentialvpn.io/terms"
+      ],
+      "api_paths": [
+        "/proxy.json"
+      ]
+    },
+    "lib/x86_64/libflutter.so": {
+      "urls": [
+        "http://www.unicode.org/copyright.html",
+        "http://www.w3.org/2000/xmlns/",
+        "http://www.w3.org/XML/1998/namespace",
+        "https://android.googlesource.com/toolchain/llvm-project",
+        "https://dartbug.com/52121",
+        "https://docs.flutter.dev/perf/impeller",
+        "https://docs.flutter.dev/release/breaking-changes/android-surface-plugins",
+        "https://github.com/dart-lang/sdk/blob/master/runtime/docs/compiler/aot/entry_point_pragma.md",
+        "https://github.com/flutter/flutter/issues",
+        "https://github.com/flutter/flutter/issues/new?[redacted]",
+        "https://llvm.googlesource.com/a/llvm-project",
+        "https://www.w3.org/Style/CSS/Test/Fonts/Ahem/"
+      ],
+      "domains": [
+        "1000.xyz",
+        "1049.xyz",
+        "107.xyz",
+        "1139.xyz",
+        "1141.xyz",
+        "1142.xyz",
+        "1240.xyz",
+        "1357.xyz",
+        "1871.xyz",
+        "1873.xyz",
+        "1874.xyz",
+        "2435.xyz",
+        "2437.xyz",
+        "2438.xyz",
+        "2461.xyz",
+        "2462.xyz",
+        "2464.xyz",
+        "2467.xyz",
+        "318.xyz",
+        "333.xyz",
+        "3412.xyz",
+        "3413.xyz",
+        "539.xyz",
+        "657.xyz",
+        "80.xyz",
+        "83.xyz",
+        "932.xyz",
+        "a.xyz",
+        "android.googlesource.com",
+        "b.xyz",
+        "c.xyz",
+        "color.xyz",
+        "d.xyz",
+        "dartbug.com",
+        "docs.flutter.dev",
+        "e.xyz",
+        "f.xyz",
+        "github.com",
+        "info.color.xyz",
+        "l.xyz",
+        "llvm.googlesource.com",
+        "openssl.org",
+        "s.xyz",
+        "www.unicode.org",
+        "www.w3.org"
+      ],
+      "api_paths": [
+        "/V0",
+        "/V1",
+        "/V1b2",
+        "/v6"
+      ]
+    },
+    "lib/x86_64/libsdk_ffi.so": {
+      "api_paths": [
+        "/connectM3{",
+        "/v1/connM3",
+        "/v1/connect/v1/termsanswered",
+        "/v1/terms"
+      ],
+      "urls": [
+        "https://android.googlesource.com/toolchain/llvm-project",
+        "https://docs.rs/rustls/latest/rustls/manual/_03_howto/index.html"
+      ],
+      "domains": [
+        "android.googlesource.com",
+        "openssl.org"
+      ]
+    },
+    "lib/x86_64/libhev-socks5-tunnel.so": {
+      "domains": [
+        "android.googlesource.com",
+        "yaml.org"
+      ],
+      "urls": [
+        "https://android.googlesource.com/toolchain/llvm-project"
+      ]
+    },
+    "lib/x86_64/libdartjni.so": {
+      "urls": [
+        "https://android.googlesource.com/toolchain/llvm-project"
+      ],
+      "domains": [
+        "android.googlesource.com"
+      ]
+    },
+    "smali/g2.smali": {
+      "urls": [
+        "https://github.com/bluefireteam/audioplayers/blob/main/troubleshooting.md"
+      ],
+      "domains": [
+        "github.com"
+      ]
+    },
+    "smali/uz.smali": {
+      "domains": [
+        "plugins.flutter.io"
+      ]
+    },
+    "smali/e0.smali": {
+      "urls": [
+        "https://developer.android.com/guide/topics/permissions/overview",
+        "https://developer.android.com/reference/android/view/View",
+        "https://github.com/flutter/flutter/issues/165510"
+      ],
+      "domains": [
+        "developer.android.com",
+        "github.com"
+      ]
+    },
+    "smali/uy.smali": {
+      "domains": [
+        "io.residentialvpn.app"
+      ]
+    },
+    "smali/cl.smali": {
+      "urls": [
+        "https://github.com/bluefireteam/audioplayers/blob/main/troubleshooting.md"
+      ],
+      "domains": [
+        "github.com"
+      ]
+    },
+    "smali/ob.smali": {
+      "urls": [
+        "http://ns.adobe.com/xap/1.0/"
+      ],
+      "domains": [
+        "ns.adobe.com"
+      ]
+    },
+    "smali/gz.smali": {
+      "urls": [
+        "https://crbug.com/388824130"
+      ],
+      "domains": [
+        "crbug.com"
+      ]
+    },
+    "smali/o1.smali": {
+      "domains": [
+        "io.residentialvpn.app"
+      ]
+    },
+    "smali/lk.smali": {
+      "urls": [
+        "https://youtrack.jetbrains.com/issue/KT-55980"
+      ],
+      "domains": [
+        "youtrack.jetbrains.com"
+      ]
+    },
+    "smali/oe.smali": {
+      "urls": [
+        "https://developer.android.com/training/articles/direct-boot"
+      ],
+      "domains": [
+        "developer.android.com"
+      ]
+    },
+    "smali/md.smali": {
+      "urls": [
+        "https://docs.flutter.dev/deployment/android"
+      ],
+      "domains": [
+        "docs.flutter.dev"
+      ]
+    },
+    "assets/flutter_assets/shaders/ink_sparkle.frag": {
+      "domains": [
+        "color.xyz"
+      ]
+    },
+    "assets/flutter_assets/packages/material_ui/shaders/ink_sparkle.frag": {
+      "domains": [
+        "color.xyz"
+      ]
+    },
+    "assets/flutter_assets/packages/residential_vpn_core/assets/flags/ly.svg": {
+      "urls": [
+        "http://www.w3.org/2000/svg"
+      ],
+      "domains": [
+        "www.w3.org"
+      ]
+    },
+    "assets/flutter_assets/packages/residential_vpn_core/assets/flags/gy.svg": {
+      "urls": [
+        "http://www.w3.org/2000/svg"
+      ],
+      "domains": [
+        "www.w3.org"
+      ]
+    },
+    "assets/flutter_assets/packages/residential_vpn_core/assets/flags/in.svg": {
+      "urls": [
+        "http://www.w3.org/2000/svg"
+      ],
+      "domains": [
+        "www.w3.org"
+      ]
+    },
+    "assets/flutter_assets/packages/residential_vpn_core/assets/flags/de.svg": {
+      "urls": [
+        "http://www.w3.org/2000/svg"
+      ],
+      "domains": [
+        "www.w3.org"
+      ]
+    },
+    "assets/flutter_assets/packages/residential_vpn_core/assets/flags/ps.svg": {
+      "urls": [
+        "http://www.w3.org/2000/svg"
+      ],
+      "domains": [
+        "www.w3.org"
+      ]
+    },
+    "assets/flutter_assets/packages/residential_vpn_core/assets/flags/vi.svg": {
+      "urls": [
+        "http://www.w3.org/2000/svg"
+      ],
+      "domains": [
+        "www.w3.org"
+      ]
+    },
+    "assets/flutter_assets/packages/residential_vpn_core/assets/flags/no.svg": {
+      "urls": [
+        "http://www.w3.org/2000/svg"
+      ],
+      "domains": [
+        "www.w3.org"
+      ]
+    },
+    "assets/flutter_assets/packages/residential_vpn_core/assets/flags/mx.svg": {
+      "urls": [
+        "http://www.w3.org/2000/svg"
+      ],
+      "domains": [
+        "www.w3.org"
+      ]
+    },
+    "assets/flutter_assets/packages/residential_vpn_core/assets/flags/by.svg": {
+      "urls": [
+        "http://www.w3.org/2000/svg"
+      ],
+      "domains": [
+        "www.w3.org"
+      ]
+    },
+    "assets/flutter_assets/packages/residential_vpn_core/assets/flags/ke.svg": {
+      "urls": [
+        "http://www.w3.org/2000/svg"
+      ],
+      "domains": [
+        "www.w3.org"
+      ]
+    },
+    "assets/flutter_assets/packages/residential_vpn_core/assets/flags/am.svg": {
+      "urls": [
+        "http://www.w3.org/2000/svg"
+      ],
+      "domains": [
+        "www.w3.org"
+      ]
+    },
+    "assets/flutter_assets/packages/residential_vpn_core/assets/flags/gt.svg": {
+      "urls": [
+        "http://www.w3.org/2000/svg"
+      ],
+      "domains": [
+        "www.w3.org"
+      ]
+    },
+    "assets/flutter_assets/packages/residential_vpn_core/assets/flags/ro.svg": {
+      "urls": [
+        "http://www.w3.org/2000/svg"
+      ],
+      "domains": [
+        "www.w3.org"
+      ]
+    },
+    "assets/flutter_assets/packages/residential_vpn_core/assets/flags/bg.svg": {
+      "urls": [
+        "http://www.w3.org/2000/svg"
+      ],
+      "domains": [
+        "www.w3.org"
+      ]
+    },
+    "assets/flutter_assets/packages/residential_vpn_core/assets/flags/vn.svg": {
+      "urls": [
+        "http://www.w3.org/2000/svg"
+      ],
+      "domains": [
+        "www.w3.org"
+      ]
+    },
+    "assets/flutter_assets/packages/residential_vpn_core/assets/flags/nz.svg": {
+      "urls": [
+        "http://www.w3.org/2000/svg"
+      ],
+      "domains": [
+        "www.w3.org"
+      ]
+    },
+    "assets/flutter_assets/packages/residential_vpn_core/assets/flags/mo.svg": {
+      "urls": [
+        "http://www.w3.org/2000/svg"
+      ],
+      "domains": [
+        "www.w3.org"
+      ]
+    },
+    "assets/flutter_assets/packages/residential_vpn_core/assets/flags/gr.svg": {
+      "urls": [
+        "http://www.w3.org/2000/svg"
+      ],
+      "domains": [
+        "www.w3.org"
+      ]
+    },
+    "assets/flutter_assets/packages/residential_vpn_core/assets/flags/ba.svg": {
+      "urls": [
+        "http://www.w3.org/2000/svg"
+      ],
+      "domains": [
+        "www.w3.org"
+      ]
+    },
+    "assets/flutter_assets/packages/residential_vpn_core/assets/flags/ca.svg": {
+      "urls": [
+        "http://www.w3.org/2000/svg"
+      ],
+      "domains": [
+        "www.w3.org"
+      ]
+    },
+    "assets/flutter_assets/packages/residential_vpn_core/assets/flags/jp.svg": {
+      "urls": [
+        "http://www.w3.org/2000/svg"
+      ],
+      "domains": [
+        "www.w3.org"
+      ]
+    },
+    "assets/flutter_assets/packages/residential_vpn_core/assets/flags/mn.svg": {
+      "urls": [
+        "http://www.w3.org/2000/svg"
+      ],
+      "domains": [
+        "www.w3.org"
+      ]
+    },
+    "assets/flutter_assets/packages/residential_vpn_core/assets/flags/se.svg": {
+      "urls": [
+        "http://www.w3.org/2000/svg"
+      ],
+      "domains": [
+        "www.w3.org"
+      ]
+    },
+    "assets/flutter_assets/packages/residential_vpn_core/assets/flags/ir.svg": {
+      "urls": [
+        "http://www.w3.org/2000/svg"
+      ],
+      "domains": [
+        "www.w3.org"
+      ]
+    },
+    "assets/flutter_assets/packages/residential_vpn_core/assets/flags/ve.svg": {
+      "urls": [
+        "http://www.w3.org/2000/svg"
+      ],
+      "domains": [
+        "www.w3.org"
+      ]
+    },
+    "assets/flutter_assets/packages/residential_vpn_core/assets/flags/ao.svg": {
+      "urls": [
+        "http://www.w3.org/2000/svg"
+      ],
+      "domains": [
+        "www.w3.org"
+      ]
+    },
+    "assets/flutter_assets/packages/residential_vpn_core/assets/flags/gh.svg": {
+      "urls": [
+        "http://www.w3.org/2000/svg"
+      ],
+      "domains": [
+        "www.w3.org"
+      ]
+    },
+    "assets/flutter_assets/packages/residential_vpn_core/assets/flags/my.svg": {
+      "urls": [
+        "http://www.w3.org/2000/svg"
+      ],
+      "domains": [
+        "www.w3.org"
+      ]
+    },
+    "assets/flutter_assets/packages/residential_vpn_core/assets/flags/lt.svg": {
+      "urls": [
+        "http://www.w3.org/2000/svg"
+      ],
+      "domains": [
+        "www.w3.org"
+      ]
+    },
+    "assets/flutter_assets/packages/residential_vpn_core/assets/flags/il.svg": {
+      "urls": [
+        "http://www.w3.org/2000/svg"
+      ],
+      "domains": [
+        "www.w3.org"
+      ]
+    },
+    "assets/flutter_assets/packages/residential_vpn_core/assets/flags/hr.svg": {
+      "urls": [
+        "http://www.w3.org/2000/svg"
+      ],
+      "domains": [
+        "www.w3.org"
+      ]
+    },
+    "assets/flutter_assets/packages/residential_vpn_core/assets/flags/hu.svg": {
+      "urls": [
+        "http://www.w3.org/2000/svg"
+      ],
+      "domains": [
+        "www.w3.org"
+      ]
+    },
+    "assets/flutter_assets/packages/residential_vpn_core/assets/flags/lv.svg": {
+      "urls": [
+        "http://www.w3.org/2000/svg"
+      ],
+      "domains": [
+        "www.w3.org"
+      ]
+    },
+    "assets/flutter_assets/packages/residential_vpn_core/assets/flags/zw.svg": {
+      "urls": [
+        "http://www.w3.org/2000/svg"
+      ],
+      "domains": [
+        "www.w3.org"
+      ]
+    },
+    "assets/flutter_assets/packages/residential_vpn_core/assets/flags/za.svg": {
+      "urls": [
+        "http://www.w3.org/2000/svg"
+      ],
+      "domains": [
+        "www.w3.org"
+      ]
+    },
+    "assets/flutter_assets/packages/residential_vpn_core/assets/flags/ec.svg": {
+      "urls": [
+        "http://www.w3.org/2000/svg"
+      ],
+      "domains": [
+        "www.w3.org"
+      ]
+    },
+    "assets/flutter_assets/packages/residential_vpn_core/assets/flags/mt.svg": {
+      "urls": [
+        "http://www.w3.org/2000/svg"
+      ],
+      "domains": [
+        "www.w3.org"
+      ]
+    },
+    "assets/flutter_assets/packages/residential_vpn_core/assets/flags/sy.svg": {
+      "urls": [
+        "http://www.w3.org/2000/svg"
+      ],
+      "domains": [
+        "www.w3.org"
+      ]
+    },
+    "assets/flutter_assets/packages/residential_vpn_core/assets/flags/uz.svg": {
+      "urls": [
+        "http://www.w3.org/2000/svg"
+      ],
+      "domains": [
+        "www.w3.org"
+      ]
+    },
+    "assets/flutter_assets/packages/residential_vpn_core/assets/flags/cr.svg": {
+      "urls": [
+        "http://www.w3.org/2000/svg"
+      ],
+      "domains": [
+        "www.w3.org"
+      ]
+    },
+    "assets/flutter_assets/packages/residential_vpn_core/assets/flags/jm.svg": {
+      "urls": [
+        "http://www.w3.org/2000/svg"
+      ],
+      "domains": [
+        "www.w3.org"
+      ]
+    },
+    "assets/flutter_assets/packages/residential_vpn_core/assets/flags/sv.svg": {
+      "urls": [
+        "http://www.w3.org/2000/svg"
+      ],
+      "domains": [
+        "www.w3.org"
+      ]
+    },
+    "assets/flutter_assets/packages/residential_vpn_core/assets/flags/qa.svg": {
+      "urls": [
+        "http://www.w3.org/2000/svg"
+      ],
+      "domains": [
+        "www.w3.org"
+      ]
+    },
+    "assets/flutter_assets/packages/residential_vpn_core/assets/flags/ma.svg": {
+      "urls": [
+        "http://www.w3.org/2000/svg"
+      ],
+      "domains": [
+        "www.w3.org"
+      ]
+    },
+    "assets/flutter_assets/packages/residential_vpn_core/assets/flags/pe.svg": {
+      "urls": [
+        "http://www.w3.org/2000/svg"
+      ],
+      "domains": [
+        "www.w3.org"
+      ]
+    },
+    "assets/flutter_assets/packages/residential_vpn_core/assets/flags/sg.svg": {
+      "urls": [
+        "http://www.w3.org/2000/svg"
+      ],
+      "domains": [
+        "www.w3.org"
+      ]
+    },
+    "assets/flutter_assets/packages/residential_vpn_core/assets/flags/si.svg": {
+      "urls": [
+        "http://www.w3.org/2000/svg"
+      ],
+      "domains": [
+        "www.w3.org"
+      ]
+    },
+    "assets/flutter_assets/packages/residential_vpn_core/assets/flags/et.svg": {
+      "urls": [
+        "http://www.w3.org/2000/svg"
+      ],
+      "domains": [
+        "www.w3.org"
+      ]
+    },
+    "assets/flutter_assets/packages/residential_vpn_core/assets/flags/mk.svg": {
+      "urls": [
+        "http://www.w3.org/2000/svg"
+      ],
+      "domains": [
+        "www.w3.org"
+      ]
+    },
+    "assets/flutter_assets/packages/residential_vpn_core/assets/flags/cn.svg": {
+      "urls": [
+        "http://www.w3.org/2000/svg"
+      ],
+      "domains": [
+        "www.w3.org"
+      ]
+    },
+    "assets/flutter_assets/packages/residential_vpn_core/assets/flags/ph.svg": {
+      "urls": [
+        "http://www.w3.org/2000/svg"
+      ],
+      "domains": [
+        "www.w3.org"
+      ]
+    },
+    "assets/flutter_assets/packages/residential_vpn_core/assets/flags/bd.svg": {
+      "urls": [
+        "http://www.w3.org/2000/svg"
+      ],
+      "domains": [
+        "www.w3.org"
+      ]
+    },
+    "assets/flutter_assets/packages/residential_vpn_core/assets/flags/pk.svg": {
+      "urls": [
+        "http://www.w3.org/2000/svg"
+      ],
+      "domains": [
+        "www.w3.org"
+      ]
+    },
+    "assets/flutter_assets/packages/residential_vpn_core/assets/flags/tr.svg": {
+      "urls": [
+        "http://www.w3.org/2000/svg"
+      ],
+      "domains": [
+        "www.w3.org"
+      ]
+    },
+    "assets/flutter_assets/packages/residential_vpn_core/assets/flags/id.svg": {
+      "urls": [
+        "http://www.w3.org/2000/svg"
+      ],
+      "domains": [
+        "www.w3.org"
+      ]
+    },
+    "assets/flutter_assets/packages/residential_vpn_core/assets/flags/kr.svg": {
+      "urls": [
+        "http://www.w3.org/2000/svg"
+      ],
+      "domains": [
+        "www.w3.org"
+      ]
+    },
+    "assets/flutter_assets/packages/residential_vpn_core/assets/flags/pt.svg": {
+      "urls": [
+        "http://www.w3.org/2000/svg"
+      ],
+      "domains": [
+        "www.w3.org"
+      ]
+    },
+    "assets/flutter_assets/packages/residential_vpn_core/assets/flags/ge.svg": {
+      "urls": [
+        "http://www.w3.org/2000/svg"
+      ],
+      "domains": [
+        "www.w3.org"
+      ]
+    },
+    "assets/flutter_assets/packages/residential_vpn_core/assets/flags/ie.svg": {
+      "urls": [
+        "http://www.w3.org/2000/svg"
+      ],
+      "domains": [
+        "www.w3.org"
+      ]
+    },
+    "assets/flutter_assets/packages/residential_vpn_core/assets/flags/kg.svg": {
+      "urls": [
+        "http://www.w3.org/2000/svg"
+      ],
+      "domains": [
+        "www.w3.org"
+      ]
+    },
+    "assets/flutter_assets/packages/residential_vpn_core/assets/flags/be.svg": {
+      "urls": [
+        "http://www.w3.org/2000/svg"
+      ],
+      "domains": [
+        "www.w3.org"
+      ]
+    },
+    "assets/flutter_assets/packages/residential_vpn_core/assets/flags/kw.svg": {
+      "urls": [
+        "http://www.w3.org/2000/svg"
+      ],
+      "domains": [
+        "www.w3.org"
+      ]
+    },
+    "assets/flutter_assets/packages/residential_vpn_core/assets/flags/gd.svg": {
+      "urls": [
+        "http://www.w3.org/2000/svg"
+      ],
+      "domains": [
+        "www.w3.org"
+      ]
+    },
+    "assets/flutter_assets/packages/residential_vpn_core/assets/flags/ky.svg": {
+      "urls": [
+        "http://www.w3.org/2000/svg"
+      ],
+      "domains": [
+        "www.w3.org"
+      ]
+    },
+    "assets/flutter_assets/packages/residential_vpn_core/assets/flags/tt.svg": {
+      "urls": [
+        "http://www.w3.org/2000/svg"
+      ],
+      "domains": [
+        "www.w3.org"
+      ]
+    },
+    "assets/flutter_assets/packages/residential_vpn_core/assets/flags/ng.svg": {
+      "urls": [
+        "http://www.w3.org/2000/svg"
+      ],
+      "domains": [
+        "www.w3.org"
+      ]
+    },
+    "assets/flutter_assets/packages/residential_vpn_core/assets/flags/fr.svg": {
+      "urls": [
+        "http://www.w3.org/2000/svg"
+      ],
+      "domains": [
+        "www.w3.org"
+      ]
+    },
+    "assets/flutter_assets/packages/residential_vpn_core/assets/flags/np.svg": {
+      "urls": [
+        "http://www.w3.org/2000/svg"
+      ],
+      "domains": [
+        "www.w3.org"
+      ]
+    },
+    "assets/flutter_assets/packages/residential_vpn_core/assets/flags/tn.svg": {
+      "urls": [
+        "http://www.w3.org/2000/svg"
+      ],
+      "domains": [
+        "www.w3.org"
+      ]
+    },
+    "assets/flutter_assets/packages/residential_vpn_core/assets/flags/ar.svg": {
+      "urls": [
+        "http://www.w3.org/2000/svg"
+      ],
+      "domains": [
+        "www.w3.org"
+      ]
+    },
+    "assets/flutter_assets/packages/residential_vpn_core/assets/flags/dz.svg": {
+      "urls": [
+        "http://www.w3.org/2000/svg"
+      ],
+      "domains": [
+        "www.w3.org"
+      ]
+    },
+    "assets/flutter_assets/packages/residential_vpn_core/assets/flags/az.svg": {
+      "urls": [
+        "http://www.w3.org/2000/svg"
+      ],
+      "domains": [
+        "www.w3.org"
+      ]
+    },
+    "assets/flutter_assets/packages/residential_vpn_core/assets/flags/us.svg": {
+      "urls": [
+        "http://www.w3.org/2000/svg"
+      ],
+      "domains": [
+        "www.w3.org"
+      ]
+    },
+    "assets/flutter_assets/packages/residential_vpn_core/assets/flags/it.svg": {
+      "urls": [
+        "http://www.w3.org/2000/svg"
+      ],
+      "domains": [
+        "www.w3.org"
+      ]
+    },
+    "assets/flutter_assets/packages/residential_vpn_core/assets/flags/ae.svg": {
+      "urls": [
+        "http://www.w3.org/2000/svg"
+      ],
+      "domains": [
+        "www.w3.org"
+      ]
+    },
+    "assets/flutter_assets/packages/residential_vpn_core/assets/flags/co.svg": {
+      "urls": [
+        "http://www.w3.org/2000/svg"
+      ],
+      "domains": [
+        "www.w3.org"
+      ]
+    },
+    "assets/flutter_assets/packages/residential_vpn_core/assets/flags/kz.svg": {
+      "urls": [
+        "http://www.w3.org/2000/svg"
+      ],
+      "domains": [
+        "www.w3.org"
+      ]
+    },
+    "assets/flutter_assets/packages/residential_vpn_core/assets/flags/ni.svg": {
+      "urls": [
+        "http://www.w3.org/2000/svg"
+      ],
+      "domains": [
+        "www.w3.org"
+      ]
+    },
+    "assets/flutter_assets/packages/residential_vpn_core/assets/flags/bs.svg": {
+      "urls": [
+        "http://www.w3.org/2000/svg"
+      ],
+      "domains": [
+        "www.w3.org"
+      ]
+    },
+    "assets/flutter_assets/packages/residential_vpn_core/assets/flags/tw.svg": {
+      "urls": [
+        "http://www.w3.org/2000/svg"
+      ],
+      "domains": [
+        "www.w3.org"
+      ]
+    },
+    "assets/flutter_assets/packages/residential_vpn_core/assets/flags/hn.svg": {
+      "urls": [
+        "http://www.w3.org/2000/svg"
+      ],
+      "domains": [
+        "www.w3.org"
+      ]
+    },
+    "assets/flutter_assets/packages/residential_vpn_core/assets/flags/al.svg": {
+      "urls": [
+        "http://www.w3.org/2000/svg"
+      ],
+      "domains": [
+        "www.w3.org"
+      ]
+    },
+    "assets/flutter_assets/packages/residential_vpn_core/assets/flags/cl.svg": {
+      "urls": [
+        "http://www.w3.org/2000/svg"
+      ],
+      "domains": [
+        "www.w3.org"
+      ]
+    },
+    "assets/flutter_assets/packages/residential_vpn_core/assets/flags/sa.svg": {
+      "urls": [
+        "http://www.w3.org/2000/svg"
+      ],
+      "domains": [
+        "www.w3.org"
+      ]
+    },
+    "assets/flutter_assets/packages/residential_vpn_core/assets/flags/ee.svg": {
+      "urls": [
+        "http://www.w3.org/2000/svg"
+      ],
+      "domains": [
+        "www.w3.org"
+      ]
+    },
+    "assets/flutter_assets/packages/residential_vpn_core/assets/flags/do.svg": {
+      "urls": [
+        "http://www.w3.org/2000/svg"
+      ],
+      "domains": [
+        "www.w3.org"
+      ]
+    },
+    "assets/flutter_assets/packages/residential_vpn_core/assets/flags/lk.svg": {
+      "urls": [
+        "http://www.w3.org/2000/svg"
+      ],
+      "domains": [
+        "www.w3.org"
+      ]
+    },
+    "assets/flutter_assets/packages/residential_vpn_core/assets/flags/ga.svg": {
+      "urls": [
+        "http://www.w3.org/2000/svg"
+      ],
+      "domains": [
+        "www.w3.org"
+      ]
+    },
+    "assets/flutter_assets/packages/residential_vpn_core/assets/flags/bb.svg": {
+      "urls": [
+        "http://www.w3.org/2000/svg"
+      ],
+      "domains": [
+        "www.w3.org"
+      ]
+    },
+    "assets/flutter_assets/packages/residential_vpn_core/assets/flags/pr.svg": {
+      "urls": [
+        "http://www.w3.org/2000/svg"
+      ],
+      "domains": [
+        "www.w3.org"
+      ]
+    },
+    "assets/flutter_assets/packages/residential_vpn_core/assets/flags/iq.svg": {
+      "urls": [
+        "http://www.w3.org/2000/svg"
+      ],
+      "domains": [
+        "www.w3.org"
+      ]
+    },
+    "assets/flutter_assets/packages/residential_vpn_core/assets/flags/mz.svg": {
+      "urls": [
+        "http://www.w3.org/2000/svg"
+      ],
+      "domains": [
+        "www.w3.org"
+      ]
+    },
+    "assets/flutter_assets/packages/residential_vpn_core/assets/flags/th.svg": {
+      "urls": [
+        "http://www.w3.org/2000/svg"
+      ],
+      "domains": [
+        "www.w3.org"
+      ]
+    },
+    "assets/flutter_assets/packages/residential_vpn_core/assets/flags/au.svg": {
+      "urls": [
+        "http://www.w3.org/2000/svg"
+      ],
+      "domains": [
+        "www.w3.org"
+      ]
+    },
+    "assets/flutter_assets/packages/residential_vpn_core/assets/flags/nl.svg": {
+      "urls": [
+        "http://www.w3.org/2000/svg"
+      ],
+      "domains": [
+        "www.w3.org"
+      ]
+    },
+    "assets/flutter_assets/packages/residential_vpn_core/assets/flags/bo.svg": {
+      "urls": [
+        "http://www.w3.org/2000/svg"
+      ],
+      "domains": [
+        "www.w3.org"
+      ]
+    },
+    "assets/flutter_assets/packages/residential_vpn_core/assets/flags/mv.svg": {
+      "urls": [
+        "http://www.w3.org/2000/svg"
+      ],
+      "domains": [
+        "www.w3.org"
+      ]
+    },
+    "assets/flutter_assets/packages/residential_vpn_core/assets/flags/cz.svg": {
+      "urls": [
+        "http://www.w3.org/2000/svg"
+      ],
+      "domains": [
+        "www.w3.org"
+      ]
+    },
+    "assets/flutter_assets/packages/residential_vpn_core/assets/flags/jo.svg": {
+      "urls": [
+        "http://www.w3.org/2000/svg"
+      ],
+      "domains": [
+        "www.w3.org"
+      ]
+    },
+    "assets/flutter_assets/packages/residential_vpn_core/assets/flags/bz.svg": {
+      "urls": [
+        "http://www.w3.org/2000/svg"
+      ],
+      "domains": [
+        "www.w3.org"
+      ]
+    },
+    "assets/flutter_assets/packages/residential_vpn_core/assets/flags/gb.svg": {
+      "urls": [
+        "http://www.w3.org/2000/svg"
+      ],
+      "domains": [
+        "www.w3.org"
+      ]
+    },
+    "assets/flutter_assets/packages/residential_vpn_core/assets/flags/bh.svg": {
+      "urls": [
+        "http://www.w3.org/2000/svg"
+      ],
+      "domains": [
+        "www.w3.org"
+      ]
+    },
+    "assets/flutter_assets/packages/residential_vpn_core/assets/flags/ua.svg": {
+      "urls": [
+        "http://www.w3.org/2000/svg"
+      ],
+      "domains": [
+        "www.w3.org"
+      ]
+    },
+    "assets/flutter_assets/packages/residential_vpn_core/assets/flags/br.svg": {
+      "urls": [
+        "http://www.w3.org/2000/svg"
+      ],
+      "domains": [
+        "www.w3.org"
+      ]
+    },
+    "assets/flutter_assets/packages/residential_vpn_core/assets/flags/rs.svg": {
+      "urls": [
+        "http://www.w3.org/2000/svg"
+      ],
+      "domains": [
+        "www.w3.org"
+      ]
+    },
+    "assets/flutter_assets/packages/residential_vpn_core/assets/flags/es.svg": {
+      "urls": [
+        "http://www.w3.org/2000/svg"
+      ],
+      "domains": [
+        "www.w3.org"
+      ]
+    },
+    "assets/flutter_assets/packages/residential_vpn_core/assets/flags/om.svg": {
+      "urls": [
+        "http://www.w3.org/2000/svg"
+      ],
+      "domains": [
+        "www.w3.org"
+      ]
+    },
+    "assets/flutter_assets/packages/residential_vpn_core/assets/flags/ru.svg": {
+      "urls": [
+        "http://www.w3.org/2000/svg"
+      ],
+      "domains": [
+        "www.w3.org"
+      ]
+    },
+    "assets/flutter_assets/packages/residential_vpn_core/assets/flags/LICENSE": {
+      "urls": [
+        "https://github.com/HatScripts/circle-flags"
+      ],
+      "domains": [
+        "github.com"
+      ]
+    },
+    "assets/flutter_assets/packages/residential_vpn_core/assets/flags/uy.svg": {
+      "urls": [
+        "http://www.w3.org/2000/svg"
+      ],
+      "domains": [
+        "www.w3.org"
+      ]
+    },
+    "assets/flutter_assets/packages/residential_vpn_core/assets/flags/eg.svg": {
+      "urls": [
+        "http://www.w3.org/2000/svg"
+      ],
+      "domains": [
+        "www.w3.org"
+      ]
+    },
+    "assets/flutter_assets/packages/residential_vpn_core/assets/flags/lb.svg": {
+      "urls": [
+        "http://www.w3.org/2000/svg"
+      ],
+      "domains": [
+        "www.w3.org"
+      ]
+    },
+    "assets/flutter_assets/packages/residential_vpn_core/assets/flags/kh.svg": {
+      "urls": [
+        "http://www.w3.org/2000/svg"
+      ],
+      "domains": [
+        "www.w3.org"
+      ]
+    },
+    "assets/flutter_assets/packages/residential_vpn_core/assets/flags/sk.svg": {
+      "urls": [
+        "http://www.w3.org/2000/svg"
+      ],
+      "domains": [
+        "www.w3.org"
+      ]
+    },
+    "assets/flutter_assets/packages/residential_vpn_core/assets/flags/md.svg": {
+      "urls": [
+        "http://www.w3.org/2000/svg"
+      ],
+      "domains": [
+        "www.w3.org"
+      ]
+    },
+    "assets/flutter_assets/packages/residential_vpn_core/assets/flags/fi.svg": {
+      "urls": [
+        "http://www.w3.org/2000/svg"
+      ],
+      "domains": [
+        "www.w3.org"
+      ]
+    },
+    "assets/flutter_assets/packages/residential_vpn_core/assets/flags/pl.svg": {
+      "urls": [
+        "http://www.w3.org/2000/svg"
+      ],
+      "domains": [
+        "www.w3.org"
+      ]
+    },
+    "assets/flutter_assets/packages/residential_vpn_core/assets/flags/at.svg": {
+      "urls": [
+        "http://www.w3.org/2000/svg"
+      ],
+      "domains": [
+        "www.w3.org"
+      ]
+    },
+    "assets/flutter_assets/packages/residential_vpn_core/assets/flags/hk.svg": {
+      "urls": [
+        "http://www.w3.org/2000/svg"
+      ],
+      "domains": [
+        "www.w3.org"
+      ]
+    },
+    "assets/flutter_assets/packages/residential_vpn_core/assets/flags/cg.svg": {
+      "urls": [
+        "http://www.w3.org/2000/svg"
+      ],
+      "domains": [
+        "www.w3.org"
+      ]
+    },
+    "assets/flutter_assets/packages/residential_vpn_core/assets/flags/kn.svg": {
+      "urls": [
+        "http://www.w3.org/2000/svg"
+      ],
+      "domains": [
+        "www.w3.org"
+      ]
+    },
+    "assets/flutter_assets/packages/residential_vpn_core/assets/fonts/OFL.txt": {
+      "urls": [
+        "https://github.com/vercel/geist-font",
+        "https://openfontlicense.org"
+      ],
+      "domains": [
+        "github.com",
+        "openfontlicense.org"
+      ]
+    },
+    "assets/flutter_assets/packages/residential_vpn_core/assets/brand/residential-vpn-logo.svg": {
+      "urls": [
+        "http://www.w3.org/2000/svg"
+      ],
+      "domains": [
+        "www.w3.org"
+      ]
+    },
+    "assets/flutter_assets/packages/residential_vpn_core/assets/brand/residential-vpn-icon.svg": {
+      "urls": [
+        "http://www.w3.org/2000/svg"
+      ],
+      "domains": [
+        "www.w3.org"
+      ]
+    },
+    "kotlin/kotlin.kotlin_builtins": {
+      "urls": [
+        "https://youtrack.jetbrains.com/issue/KT-46465"
+      ],
+      "domains": [
+        "youtrack.jetbrains.com"
+      ]
+    },
+    "res/mipmap-anydpi/ic_launcher.xml": {
+      "urls": [
+        "http://schemas.android.com/apk/res/android"
+      ]
+    },
+    "res/drawable/ic_launcher_monochrome.xml": {
+      "urls": [
+        "http://schemas.android.com/apk/res/android"
+      ]
+    },
+    "res/drawable/ic_notification.xml": {
+      "urls": [
+        "http://schemas.android.com/apk/res/android"
+      ]
+    },
+    "res/drawable/sdk_notification_icon.xml": {
+      "urls": [
+        "http://schemas.android.com/apk/res/android"
+      ]
+    },
+    "res/drawable/launch_background.xml": {
+      "urls": [
+        "http://schemas.android.com/apk/res/android"
+      ]
+    }
+  },
+  "credential_bearing_files": [
+    {
+      "path": "lib/armeabi-v7a/libapp.so",
+      "finding": "contains credential-like field names (values intentionally suppressed)"
+    },
+    {
+      "path": "lib/armeabi-v7a/libflutter.so",
+      "finding": "contains credential-like field names (values intentionally suppressed)"
+    },
+    {
+      "path": "lib/armeabi-v7a/libsdk_ffi.so",
+      "finding": "contains credential-like field names (values intentionally suppressed)"
+    },
+    {
+      "path": "lib/armeabi-v7a/libhev-socks5-tunnel.so",
+      "finding": "contains credential-like field names (values intentionally suppressed)"
+    },
+    {
+      "path": "lib/arm64-v8a/libapp.so",
+      "finding": "contains credential-like field names (values intentionally suppressed)"
+    },
+    {
+      "path": "lib/arm64-v8a/libflutter.so",
+      "finding": "contains credential-like field names (values intentionally suppressed)"
+    },
+    {
+      "path": "lib/arm64-v8a/libsdk_ffi.so",
+      "finding": "contains credential-like field names (values intentionally suppressed)"
+    },
+    {
+      "path": "lib/arm64-v8a/libhev-socks5-tunnel.so",
+      "finding": "contains credential-like field names (values intentionally suppressed)"
+    },
+    {
+      "path": "lib/x86_64/libapp.so",
+      "finding": "contains credential-like field names (values intentionally suppressed)"
+    },
+    {
+      "path": "lib/x86_64/libflutter.so",
+      "finding": "contains credential-like field names (values intentionally suppressed)"
+    },
+    {
+      "path": "lib/x86_64/libsdk_ffi.so",
+      "finding": "contains credential-like field names (values intentionally suppressed)"
+    },
+    {
+      "path": "lib/x86_64/libhev-socks5-tunnel.so",
+      "finding": "contains credential-like field names (values intentionally suppressed)"
+    },
+    {
+      "path": "smali/g1.smali",
+      "finding": "contains credential-like field names (values intentionally suppressed)"
+    },
+    {
+      "path": "smali/c1.smali",
+      "finding": "contains credential-like field names (values intentionally suppressed)"
+    },
+    {
+      "path": "smali/uz.smali",
+      "finding": "contains credential-like field names (values intentionally suppressed)"
+    },
+    {
+      "path": "smali/ie.smali",
+      "finding": "contains credential-like field names (values intentionally suppressed)"
+    },
+    {
+      "path": "smali/bn.smali",
+      "finding": "contains credential-like field names (values intentionally suppressed)"
+    },
+    {
+      "path": "smali/fn.smali",
+      "finding": "contains credential-like field names (values intentionally suppressed)"
+    },
+    {
+      "path": "smali/f1.smali",
+      "finding": "contains credential-like field names (values intentionally suppressed)"
+    },
+    {
+      "path": "smali/sc.smali",
+      "finding": "contains credential-like field names (values intentionally suppressed)"
+    },
+    {
+      "path": "smali/ew.smali",
+      "finding": "contains credential-like field names (values intentionally suppressed)"
+    },
+    {
+      "path": "smali/ox.smali",
+      "finding": "contains credential-like field names (values intentionally suppressed)"
+    },
+    {
+      "path": "smali/js.smali",
+      "finding": "contains credential-like field names (values intentionally suppressed)"
+    },
+    {
+      "path": "smali/io/flutter/view/b.smali",
+      "finding": "contains credential-like field names (values intentionally suppressed)"
+    },
+    {
+      "path": "smali/io/flutter/view/AccessibilityViewEmbedder.smali",
+      "finding": "contains credential-like field names (values intentionally suppressed)"
+    }
+  ]
+}
