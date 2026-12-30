@@ -74,6 +74,7 @@ jobs:
             echo; echo '## decoded assets'; find /tmp/resvpn/apktool/assets -type f -printf '%P %s bytes\n' 2>/dev/null | head -200
           } > analysis-residential/report/android-structure.txt
           python3 tools/residential_vpn_inspect.py /tmp/resvpn/apktool --out analysis-residential/report/static-triage.json
+          cp /tmp/resvpn/apktool/assets/flutter_assets/packages/residential_vpn_core/assets/data/countries.json analysis-residential/report/countries.json 2>/dev/null || true
           {
             echo '## URLs / domains / endpoints / protocols (credential values suppressed)'
             python3 - <<'PY'
@@ -83,6 +84,10 @@ jobs:
           for k,v in p['candidate_findings'].items():
               print(f'\n### {k} ({len(v)})')
               print('\n'.join(v[:250]))
+          print('\\n### Relevant candidate source files')
+          for path,findings in p.get('findings_by_file',{}).items():
+              if any(k in findings for k in ('urls','domains','ip_ports','api_paths')):
+                  print(path, json.dumps(findings,ensure_ascii=False))
           print('\ncredential-like fields in files:',len(p['credential_bearing_files']))
           for x in p['credential_bearing_files'][:250]: print(x['path']+': '+x['finding'])
           PY
